@@ -35,7 +35,7 @@
     "gate": "R4 distribution decision and at least 14 days of valid signals; this does not block on-site evidence, comparison or recommendations"
   },
   "delivery": {
-    "updatedOn": "2026-11-28",
+    "updatedOn": "2026-11-29",
     "ownerAutomation": "ai-best-tool-cluster",
     "cooldownScope": "Only discretionary edits to the released paths; never a product-wide or cluster-wide stop",
     "items": [
@@ -404,11 +404,20 @@
         "commit": "035ab9d0cc6ed9585be924df9ec6e80841974675",
         "monitorPublishedOn": "2026-11-12",
         "releasedOn": null,
-        "nextReviewDate": "2026-11-26",
-        "lastReviewedOn": "2026-11-19",
-        "latestMaintenanceArtifact": "docs/AUTOMATION_DUE_REVIEW_2026-11-19_CN.md",
-        "latestMaintenanceCommit": "402606883610a9cbb57ef6f9dfbfca7b0c80101d",
-        "currentReviewAction": "Actual scoped pricing/agents/approval/usage review completed Nov19 with same-QA exact-manifest PASS, generic rollback/commit/postcheck and full three-language content acceptance; original detail/pricing/limits protected, maintenance freshness and next review only. Next actual Tool review Nov26. Its separate two directional relations were subsequently reviewed, published and accepted under gumloop-conditional-comparison-manual-replay, nextNov26; do not repeat either completed unit. Original intake below is historical.",
+        "nextReviewDate": "2026-12-06",
+        "lastReviewedOn": "2026-11-29",
+        "latestMaintenanceCompletedOn": "2026-11-29",
+        "latestMaintenanceProductionWrites": 1,
+        "ownerAutomation": "ai-best-tool-cluster",
+        "productionUrls": [
+          "https://aibesttool.com/ai/gumloop",
+          "https://aibesttool.com/cn/ai/gumloop",
+          "https://aibesttool.com/tw/ai/gumloop"
+        ],
+        "latestMaintenanceArtifact": ".local/gsc/operations/gumloop-facts-2026-11-29.json",
+        "latestMaintenanceCommit": null,
+        "latestMaintenancePatchSha256": "488cd64f5f115abfdc753bc573e030949e34108e6e90ed5faa482fc3d1724558",
+        "currentReviewAction": "Nov26-due facts actually reviewed Nov29 against current official pricing and full Agent documentation: paid trial, model/tool/compute/orchestration costs, account selection and read versus write/delete/unknown-risk approval presets, Enterprise-specific deployment and Agent/legacy distinction. Existing body, six limits and pricing remain accurate; only original en/zh scoped freshness, maintenanceReview and nextDec06 updated. No rollover/overage claim inferred from FAQ headings, no account/checkout/reliability test. Same independent QA approved exact patch488cd64f; original generic fresh preflight0/realrollback0/commit1/postcheck0 and full protected postimage PASS. One actual EN/CN/TW sample passed full new freshness and original body/summary/title/pricing/limits/audiences, labelled primary official source, no404/selfcanonical/noindex and expired recommendations hidden; sitemap154 excluded. TW freshness retains existing English fallback. Pure database maintenance with no runtime or asset deployment; record commit reuses this acceptance. Two Gumloop recommendations remain Nov26 overdue/hidden and require their own actual review; other due tools, including n8n Nov29, remain with the same daily owner. No intake/index/relationship/GSC/build/TypeScript/full tests or new automation. Original creation fields below remain historical.",
         "toolId": "9e1d9c9c-f26e-4f98-a28e-f3547bbac2f2",
         "candidateId": "03cca389-cce1-43bc-ad1f-84e41a2e6047",
         "artifact": "docs/DAILY_GUMLOOP_DELIVERY_AND_CATCHUP_2026-11-12_CN.md",
