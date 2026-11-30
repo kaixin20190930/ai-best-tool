@@ -35,7 +35,7 @@
     "gate": "R4 distribution decision and at least 14 days of valid signals; this does not block on-site evidence, comparison or recommendations"
   },
   "delivery": {
-    "updatedOn": "2026-11-29",
+    "updatedOn": "2026-11-30",
     "ownerAutomation": "ai-best-tool-cluster",
     "cooldownScope": "Only discretionary edits to the released paths; never a product-wide or cluster-wide stop",
     "items": [
@@ -258,7 +258,14 @@
         "status": "production_verified",
         "dueOn": "2026-11-15",
         "completedOn": "2026-11-15",
-        "nextReviewDate": "2026-11-29",
+        "nextReviewDate": "2026-12-14",
+        "lastReviewedOn": "2026-11-30",
+        "latestMaintenanceCompletedOn": "2026-11-30",
+        "latestMaintenanceProductionWrites": 1,
+        "ownerAutomation": "ai-best-tool-cluster",
+        "latestMaintenanceArtifact": ".local/gsc/operations/n8n-facts-2026-11-30.json",
+        "latestMaintenancePatchSha256": "948d1f5d133d620a0b89f587e663390ca95085257f24600a1981c4638802a14a",
+        "currentReviewAction": "Nov29-due four-source fact review completed Nov30: original annual pricing and internal-author versus outside-client license boundary remain supported. Original EN/CN/ZH detail now clarifies queue binary database default, licensed S3/Azure options and same-path shared filesystem volume across relevant instances; no deployment or account test. Same independent exact-manifest QA, original generic freshpreflight0/realrollback0/commit1/postcheck0 and full protected postimage verified. Once actual EN/CN/TW HTML validates all twelve original/updated paragraphs, actual title/summary, four official sources, official destination/no404/canonical and original EN/CN index versus TW noindex; sitemap154 retains only approved EN/CN n8n URLs. Initial TW paragraph FAIL preserved: verifier used presenter Chinese fallback instead of actual route English detail override. Same original HTML corrected offline with all necessary assertions retained and reviewed by the same QA, no resampling or production retry. Original static card, market/editorial dates, assets, recommendations and index state protected. Next actual fact review Dec14 by existing daily owner; other overdue tools/reasons remain pending. Pure database content maintenance, no runtime deployment/build/TypeScript/full tests/new GSC/Coverage/automation or release clock. Historical original delivery fields below are not a repeated intake/publication.",
         "toolId": "23bb3601-a5ac-42c3-bff3-64b06a063959",
         "artifact": "docs/N8N_FRESHNESS_SCHEDULED_2026-11-15_CN.md",
         "trigger": {
