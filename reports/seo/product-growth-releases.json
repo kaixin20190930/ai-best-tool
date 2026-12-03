@@ -35,7 +35,7 @@
     "gate": "R4 distribution decision and at least 14 days of valid signals; this does not block on-site evidence, comparison or recommendations"
   },
   "delivery": {
-    "updatedOn": "2026-11-30",
+    "updatedOn": "2026-12-02",
     "ownerAutomation": "ai-best-tool-cluster",
     "cooldownScope": "Only discretionary edits to the released paths; never a product-wide or cluster-wide stop",
     "items": [
@@ -44,7 +44,13 @@
         "status": "production_verified",
         "commit": "402606883610a9cbb57ef6f9dfbfca7b0c80101d",
         "completedOn": "2026-11-19",
-        "nextReviewDate": "2026-11-26",
+        "nextReviewDate": "2026-12-04",
+        "supersededByLatestObjectReviews": [
+          "activepieces-manual-creation-review",
+          "gumloop-updated-daily-manual-replay",
+          "automation-conditional-comparison-manual-replay"
+        ],
+        "currentReviewAction": "Historical Nov19 combined unit remains complete. Subsequent actual Tool reviews are Activepieces Nov28/nextDec05 and Gumloop Nov29/nextDec06. Its two AP conditional reasons were actually reviewed Dec01, resumed after interrupted Git authorization and deployed/accepted Dec02; nextDec04. Use those object-specific records, not this aggregate historical Nov26 date, to avoid duplicate Tool maintenance or republication. Other overdue independent objects remain pending.",
         "ownerAutomation": "ai-best-tool-cluster",
         "artifact": "docs/AUTOMATION_DUE_REVIEW_2026-11-19_CN.md",
         "trigger": {
@@ -394,12 +400,17 @@
         "status": "production_verified",
         "commit": "a6cbc3d9e4d9c1e3d2c28509635bd95a52dd9d6d",
         "completedOn": "2026-11-12",
-        "nextReviewDate": "2026-11-26",
-        "lastReviewedOn": "2026-11-19",
+        "nextReviewDate": "2026-12-04",
+        "lastReviewedOn": "2026-12-01",
+        "latestReviewCompletedOn": "2026-12-02",
+        "ownerAutomation": "ai-best-tool-cluster",
+        "latestReviewProductionWrites": 0,
+        "productionUrls": ["https://aibesttool.com/ai/activepieces", "https://aibesttool.com/cn/ai/activepieces", "https://aibesttool.com/tw/ai/activepieces"],
         "reviewStatus": "reviewed_production_verified",
-        "latestReviewArtifact": "docs/AUTOMATION_DUE_REVIEW_2026-11-19_CN.md",
-        "latestReviewCommit": "402606883610a9cbb57ef6f9dfbfca7b0c80101d",
-        "currentReviewAction": "Nov19 actual scheduled source/directional review, same independent QA, exact config production READY and once-only three-language link acceptance completed for these two AP reasons only; see automation-due-review-scheduled-2026-11-19. Next actual evidence review Nov26; original commit/acceptance below remain historical, no duplicate intake or Tool publication.",
+        "latestReviewArtifact": ".local/gsc/operations/activepieces-relations-2026-12-01.json",
+        "latestReviewCommit": "1f376910773a99e7e115e90aa2a3e9d2c1314f9f",
+        "latestReviewDeploymentId": "dpl_FZydesUAAi7M19QdemNu8a5HPDGU",
+        "currentReviewAction": "Two overdue AP directional reasons actually reviewed Dec01 using unexpired APNov28/MakeNov27/GumloopNov29 fact packets and original twelve official-source fingerprints/times; reuse is not new sampling. Make reason adds credit expiry/exhaustion/full-queue recovery boundaries; Gumloop adds account ownership, unknown-risk approvals and layered costs. Shared AI/agents/approval are not exclusive; no tested cost or reliability advantage. Exact configb64edc7c independently QA_PASS, unrelated definitions byte-protected. Dec02 current three Tool inputs/eligibility remained unchanged after interrupted Git request; same QA/config resumed without repeat research or signing. Business commit1f376910 production READY with formal domain, then once nine actual locale pages PASS: AP three complete reasons/native localized decision links and original content; Make/Gumloop six target titles/summaries/anchors/official/canonical/noindex. Sitemap154 excludes all three monitor objects. TW reasons remain English fallback, relation dates live in configuration and page fact dates unchanged. DB/intake/Tool-publication/index/Research writes0; no GSC/local build/TypeScript/full tests/new automation. Next actual reason review Dec04, earliest supporting Make review; original Tool dates Dec04/05/06 unchanged. BardeenDec01, RelevanceDec02 and other overdue independent maintenance/reasons remain pending with existing daily owner. Historical initial publication below is not repeated or counted as growth.",
         "toolId": "7d89de9d-8281-4b93-bff7-0d1bf299388e",
         "relatedToolSlugs": ["make", "gumloop"],
         "artifact": "docs/AUTOMATION_CONDITIONAL_COMPARISON_2026-11-12_CN.md",
