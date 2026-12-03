@@ -9,17 +9,28 @@
       "releasedOn": "2026-11-05",
       "commit": "7d050803",
       "contentCooldownUntil": "2026-11-19",
-      "paths": ["/ai/n8n", "/cn/ai/n8n"]
+      "paths": [
+        "/ai/n8n",
+        "/cn/ai/n8n"
+      ]
     },
     {
       "id": "automation-comparison",
       "releasedOn": "2026-11-05",
       "commit": "7a769177",
       "contentCooldownUntil": "2026-11-19",
-      "paths": ["/guides/ai-tools-for-automation-comparison", "/cn/guides/ai-tools-for-automation-comparison"]
+      "paths": [
+        "/guides/ai-tools-for-automation-comparison",
+        "/cn/guides/ai-tools-for-automation-comparison"
+      ]
     }
   ],
-  "milestoneDays": [3, 7, 14, 28],
+  "milestoneDays": [
+    3,
+    7,
+    14,
+    28
+  ],
   "lindy": {
     "status": "hold_monitor",
     "releasedOn": null,
@@ -35,7 +46,7 @@
     "gate": "R4 distribution decision and at least 14 days of valid signals; this does not block on-site evidence, comparison or recommendations"
   },
   "delivery": {
-    "updatedOn": "2026-12-02",
+    "updatedOn": "2026-12-03",
     "ownerAutomation": "ai-best-tool-cluster",
     "cooldownScope": "Only discretionary edits to the released paths; never a product-wide or cluster-wide stop",
     "items": [
@@ -88,10 +99,17 @@
         "toolId": "6375624c-f221-431f-aad2-eee83cd5aac4",
         "candidateId": "4d8b93f4-8179-426b-a940-d3bc5af7c874",
         "artifact": "docs/OWNER_PRODUCT_CATALOG_DEDUPE_2026-11-19_CN.md",
-        "trigger": {"kind": "manual_user_request", "requestedOn": "2026-11-19"},
+        "trigger": {
+          "kind": "manual_user_request",
+          "requestedOn": "2026-11-19"
+        },
         "deploymentId": "dpl_5qnHKiFJJwrMfhbwmVZwPgQz2zyA",
         "productionWrites": 5,
-        "productionUrls": ["https://aibesttool.com/ai/moxion", "https://aibesttool.com/cn/ai/moxion", "https://aibesttool.com/tw/ai/moxion"],
+        "productionUrls": [
+          "https://aibesttool.com/ai/moxion",
+          "https://aibesttool.com/cn/ai/moxion",
+          "https://aibesttool.com/tw/ai/moxion"
+        ],
         "nextAction": "Explicit owner-portfolio intake exception, not an expansion of the current daily Automation cluster. Current normalized identity/name/alias/candidate dedupe clear; distinct from MossImage. Current official homepage/pricing/privacy support full EN/CN/TW source-based editorial and ownership disclosure, no hands-on or free-Pro claims. Generic enqueue1/import3; same independent QA binds exact actual draft/preimage/content/media. Asset commit exact production READY/formal aliases; fresh preflight0/real rollback0/tool commit1/postcheck0/idempotent replay0. Actual three-language 04:06Z acceptance PASS full content/audiences/limits/pricing/disclosure/official ordinary links(rel=noreferrer, no nofollow/sponsored/ugc)/media200+SHA/editorial label+alt/no404/selfcanonical/noindex-follow; protected Tool/candidate/audit intact. Reused same-day 03:30Z sitemap154 fingerprint, excluded; no new GSC/Inspection/runtime/build/tsc/fulltests/index/market/TaskFit/relation writes or automation, no index release/D+clock or measured growth. Existing daily owner actually reviews material facts and entitlements Dec03 once, not date-only renewal; never duplicate this Tool. Owner batch also reused six existing published entities without mutations and excluded six self/non-AI/out-of-scope sites."
       },
       {
@@ -106,10 +124,17 @@
         "toolId": "b1a5613a-a9de-4ec0-bd7c-18c898ef355b",
         "candidateId": "b573d020-6204-4171-adb4-7c40b1d295c7",
         "artifact": "docs/OWNER_PRODUCT_CATALOG_DEDUPE_2026-11-19_CN.md",
-        "trigger": {"kind": "manual_user_request", "requestedOn": "2026-11-19"},
+        "trigger": {
+          "kind": "manual_user_request",
+          "requestedOn": "2026-11-19"
+        },
         "deploymentId": "dpl_5qnHKiFJJwrMfhbwmVZwPgQz2zyA",
         "productionWrites": 5,
-        "productionUrls": ["https://aibesttool.com/ai/rapcraft", "https://aibesttool.com/cn/ai/rapcraft", "https://aibesttool.com/tw/ai/rapcraft"],
+        "productionUrls": [
+          "https://aibesttool.com/ai/rapcraft",
+          "https://aibesttool.com/cn/ai/rapcraft",
+          "https://aibesttool.com/tw/ai/rapcraft"
+        ],
         "nextAction": "Explicit owner-portfolio intake exception; exact live Tool/candidate/domain/alias dedupe clear. Complementary official homepage/pricing support complete EN/CN/TW lyrics/song/video, own-audio/rights, credits/free-preview capacity and continuity/lip-sync limitations, plus ownership and no-hands-on disclosure. Generic enqueue1/import3; sole current independent QA bound exact draft/preimage/media/content. Shared asset production deployment exact commit READY; fresh preflight0/actual rollback0/publication1/postcheck0/one idempotent replay0. One actual EN/CN/TW acceptance 04:06Z PASS real full content, official ordinary follow links, source, actual media200+SHA/illustration label+alt, no404/selfcanonical/noindex-follow and protected data/audit; same-day sitemap154 reused/excluded. No runtime/full tests/build/tsc, GSC/Inspection, indexing/market/TaskFit/recommendation writes, extra scheduler, reciprocal links or growth claims. Existing owner actually checks facts/pricing Dec03, preserving current daily Automation scope and reusing this Tool rather than reenqueuing."
       },
       {
@@ -124,10 +149,17 @@
         "toolId": "cb45976e-e6ab-447c-9e1a-57b061160fd9",
         "candidateId": "b568b139-7eed-4f5a-8875-b61e4f013841",
         "artifact": "docs/OWNER_PRODUCT_CATALOG_DEDUPE_2026-11-19_CN.md",
-        "trigger": {"kind": "manual_user_request", "requestedOn": "2026-11-19"},
+        "trigger": {
+          "kind": "manual_user_request",
+          "requestedOn": "2026-11-19"
+        },
         "deploymentId": "dpl_5qnHKiFJJwrMfhbwmVZwPgQz2zyA",
         "productionWrites": 5,
-        "productionUrls": ["https://aibesttool.com/ai/dictotext", "https://aibesttool.com/cn/ai/dictotext", "https://aibesttool.com/tw/ai/dictotext"],
+        "productionUrls": [
+          "https://aibesttool.com/ai/dictotext",
+          "https://aibesttool.com/cn/ai/dictotext",
+          "https://aibesttool.com/tw/ai/dictotext"
+        ],
         "nextAction": "Explicit owner-portfolio intake exception; current domain/name/alias/Tool/candidate dedupe clear. Official homepage/pricing/privacy substantiate full EN/CN/TW local-noise versus cloud-transcription distinction, missing speaker labels, plan/size/minute pools, no next-day queue and expiry/cleanup/provider-log limits; disclose ownership and no account/performance test. Generic enqueue1/import3, exact-object sole independent QA, shared asset exact production READY; fresh preflight0/transaction rollback0/tool publication1/postcheck0/zero-write replay0. One actual three-language 04:06Z acceptance PASS full visible content/pricing/limits/disclosure/ordinary official links/source/media200+SHA+illustration/no404/canonical/noindex-follow, protected content/candidate and QA audit intact. Reused exact same-day sitemap154 exclusion, no additional collection or indexing/market/TaskFit/relation writes, runtime/tests/build/tsc, automation or reciprocal interlinking. Existing owner reviews actual facts Dec03 once without duplicate Tool creation or date-only renewal; monitor is public, not indexed/growth proven."
       },
       {
@@ -143,29 +175,43 @@
         "toolId": "9b7cb3c7-b29f-4da5-9331-505fa15e17ea",
         "candidateId": "11f052af-a965-48ac-8826-f606566bb542",
         "artifact": "docs/SIGOO_PRICING_AND_PUBLICATION_2026-11-19_CN.md",
-        "trigger": {"kind": "manual_user_request", "requestedOn": "2026-11-19"},
+        "trigger": {
+          "kind": "manual_user_request",
+          "requestedOn": "2026-11-19"
+        },
         "deploymentId": "dpl_9WFSDfFRARsXQCaz3qq7WXE3XpAD",
         "productionWrites": 6,
         "resumeProductionWrites": 2,
-        "productionUrls": ["https://aibesttool.com/ai/sigoo", "https://aibesttool.com/cn/ai/sigoo", "https://aibesttool.com/tw/ai/sigoo"],
+        "productionUrls": [
+          "https://aibesttool.com/ai/sigoo",
+          "https://aibesttool.com/cn/ai/sigoo",
+          "https://aibesttool.com/tw/ai/sigoo"
+        ],
         "resolvedBlocker": "Original exact-object QA FAIL preserved. User-authorized minimal nullable-pricing support corrected the actual existing draft to null through a shared real-admin-validated, exact-preimage draft pricing service. Public demo-only free evidence is not a claim of free or paid private Beta. Same QA task issued a new PASS bound to actual corrected draft, current code and evidence; historical selection free is not current Tool pricing and was not reimported.",
         "nextAction": "Explicit manual owner-portfolio continuation, not daily Automation scope expansion. Reused existing candidate/Tool and same-day four official sources; no duplicate enqueue/import or other three published Tools repeated. Shared Admin null handling preserves omitted fields and legacy pricing values; ordinary monitor permits qualified explicit multilingual pricing uncertainty only, paid/payment/other quality gates unchanged; unknown JSON-LD omits unverified free/paid/offer assertions. Runtime de471ca8611f53aeac24d57ca68abd47c699ddeb exact production READY. Pricing real rollback0/commit1/protected postcheck; fresh generic publication preflight0/real rollback0/tool commit1/postcheck0/one idempotent replay0. Two resumed persistent writes, six Sigoo cumulative including prior enqueue1/import3. One actual EN/CN/TW 05:45Z live acceptance PASS: real full content/limits/pricing disclosure, Check website instead of Free/Paid badge, ownership, ordinary official follow links, asset200+QA SHA/editorial label+alt, selfcanonical/noindex-follow/no404, protected Tool/candidate and QA audit intact. Actual published+monitor/null/quality95/reviewDec03, market validation empty; sitemap154/exclusion reused exact same-day03:30Z snapshot, not new sampling. Two direct focused scripts, incremental TypeScript and one local build only; optional local PG fixture unavailable but actual controlled production rollbacks completed. No migration/full tests/new framework/GSC/Inspection/index/TaskFit/relation writes or new schedule, no index release/D+clock or growth claim. Existing daily owner actually reviews current pricing and access facts Dec03, never date-only renewal or duplicate intake."
       },
       {
         "id": "cn-home-localization-repair",
         "status": "production_verified",
-        "lastGoogleReviewedOn": "2026-11-26",
-        "googleReviewStatus": "completed_waiting_postrepair_recrawl",
-        "currentGoogleReviewAction": "Existing daily owner completed the promised single /cn postrepair check Nov26: exactly one real URL Inspection still reports crawled/currently not indexed and last crawl Nov12, before actual Nov19 repair; no postrepair recrawl/indexing evidence or repair-outcome attribution. One current /cn HTML verifies the original four localized task cards, six categories, title/H1/no404/selfcanonical/indexable boundary; no reproduced current defect and no production repair/publication needed. Reused morning observer; Search Analytics not needed, fetch0, other nine Coverage targets not repeated. Private coverage-cn-postrepair-review-2026-11-26.json retains raw response, original source times/fingerprints and limitations. Existing owner checks next necessary /cn evidence Dec03 with original bounded Coverage/D28 overlap, but D28 final page-query remains independently due. Sitewarning and Lindy/Make indexHOLD unchanged; no daily repeat or growth claim. Other Tool/reason maintenance dueNov26 remains separate unfinished work, not renewed by this single-main review.",
+        "lastGoogleReviewedOn": "2026-12-03",
+        "googleReviewStatus": "completed_indexed_after_repair",
+        "currentGoogleReviewAction": "Dec03 original bounded Coverage review confirms /cn Google verdict PASS/Submitted and indexed, self-canonical, last crawl Dec02 22:10:08 UTC (Dec03 06:10 Shanghai), after actual Nov19 repair. One current HTML confirms all original four complete localized task cards, six categories and technical boundaries. Postrepair crawl/index confirmation closes this review path; not proof the repair caused indexing or search growth. No new defect, production repair or deployment. Raw evidence in private coverage-diagnosis-review-2026-12-03.json; source dates preserved, no routine repeat of this now-indexed target, earlier reopen only real anomaly. Site warning and other seven unresolved targets remain. Existing weekly query monitoring continues; fact/index/market gates unchanged.",
         "commit": "c0faac6c16df294068e5d24cb8d1ffe007ff39d4",
         "completedOn": "2026-11-19",
-        "nextReviewDate": "2026-12-03",
+        "nextReviewDate": null,
         "ownerAutomation": "ai-best-tool-cluster",
         "artifact": "docs/COVERAGE_REVIEW_AND_CN_HOME_REPAIR_2026-11-19_CN.md",
-        "trigger": {"kind": "manual_user_request", "requestedOn": "2026-11-19"},
+        "trigger": {
+          "kind": "manual_user_request",
+          "requestedOn": "2026-11-19"
+        },
         "deploymentId": "dpl_GePtR3JpxizHz9hyUhFGG6NrQyEk",
         "productionWrites": 0,
-        "productionUrls": ["https://aibesttool.com/cn", "https://aibesttool.com/tw", "https://aibesttool.com/"],
+        "productionUrls": [
+          "https://aibesttool.com/cn",
+          "https://aibesttool.com/tw",
+          "https://aibesttool.com/"
+        ],
         "nextAction": "Confirmed actual /cn content gaps, not a proven Google exclusion cause: four task cards rendered English-only metadata and six categories bypassed existing zh names. Exact current independent QA passed minimal home-only reuse of existing profile/guide Chinese copy and zh category fallback; EN original objects/copy, links, metadata and index boundaries unchanged. Content c0faac6c exact Git production deployment READY with formal aliases; one actual three-homepage plus sitemap sampling verified full four-card titles/summaries, six category labels/localized links, real H1/title/no404/canonical and original CN/EN indexable versus TW noindex boundaries. Initial root canonical literal trailing-slash verifier FAIL preserved; same saved HTML revalidated using parsed complete URL equivalence, final all assertions PASS with zero new HTTP or repeat publication. Sitemap exact154 URL set and file fingerprint unchanged. Direct home regression, incremental TypeScript and one final local build only; no full tests or added framework/automation. Production database/Tool/index/TaskFit/relation writes0 and no new index release/D+clock. Existing daily owner reviews actual post-repair Google evidence Nov26 once, merging same-day sources; no daily repeat, date-only renewal or growth claim. English fallback tool text and shared cn/tw simplified copy remain explicitly scoped limitations; site warning and D14 waiting_data remain."
       },
       {
@@ -360,7 +406,7 @@
         "status": "production_verified",
         "dueOn": "2026-10-23",
         "completedOn": "2026-11-12",
-        "nextReviewDate": "2026-11-26",
+        "nextReviewDate": "2026-12-17",
         "toolId": "2b5a4ac9-16a2-48f2-b53e-38fc6467aab0",
         "artifact": "docs/PIPEDREAM_FRESHNESS_SCHEDULED_2026-11-12_CN.md",
         "trigger": {
@@ -375,7 +421,9 @@
           "https://aibesttool.com/cn/ai/pipedream",
           "https://aibesttool.com/tw/ai/pipedream"
         ],
-        "nextAction": "Actual scheduled daily heartbeat completed overdue Pipedream maintenance, prioritizing due work over new intake or reciprocal-link quota. Shutdown date was already recorded Oct9; four current official sources and independent exact-manifest QA support new maintenance-mode/no-new-signup eligibility, Apr30 Workflows deletion, FileStore structural-export limits/omissions and account/refund limitations, with unaffected Connect. Only detail.en/cn/zh, maintenanceReview and next_review_date changed; exact protected-row postimage verified. Existing generic fresh preflight0/real rollback0/commit1/postcheck0; one actual EN/CN/TW sample17:04:56 Shanghai PASS title/new paragraphs/date/official links/no404/canonical/noindex, sitemap154/excluded; TW retains English-detail fallback. No runtime/assets/deploy requirement, GSC requests, local build/tsc/full tests, Tool-publication/index/TaskFit/relation writes or new automation. Review actual scoped evidence Nov26 under existing daily owner or reopen on real change. Completed Activepieces/Gumloop/Make and their four new relations deduplicated unchanged. This verifies this scheduled maintenance run, not all future automatic deliveries or measured growth; historical market/security evidence and Coverage/D14/index HOLD unchanged."
+        "nextAction": "Actual scheduled daily heartbeat completed overdue Pipedream maintenance, prioritizing due work over new intake or reciprocal-link quota. Shutdown date was already recorded Oct9; four current official sources and independent exact-manifest QA support new maintenance-mode/no-new-signup eligibility, Apr30 Workflows deletion, FileStore structural-export limits/omissions and account/refund limitations, with unaffected Connect. Only detail.en/cn/zh, maintenanceReview and next_review_date changed; exact protected-row postimage verified. Existing generic fresh preflight0/real rollback0/commit1/postcheck0; one actual EN/CN/TW sample17:04:56 Shanghai PASS title/new paragraphs/date/official links/no404/canonical/noindex, sitemap154/excluded; TW retains English-detail fallback. No runtime/assets/deploy requirement, GSC requests, local build/tsc/full tests, Tool-publication/index/TaskFit/relation writes or new automation. Review actual scoped evidence Nov26 under existing daily owner or reopen on real change. Completed Activepieces/Gumloop/Make and their four new relations deduplicated unchanged. This verifies this scheduled maintenance run, not all future automatic deliveries or measured growth; historical market/security evidence and Coverage/D14/index HOLD unchanged.",
+        "lastReviewedOn": "2026-12-03",
+        "currentReviewAction": "Dec03 actual four-official-source transition/export/Connectbilling review completed. Existing EN/CN/ZH details clarify single-project export/redacted props/reconnection and development versus paid production; shutdown/deletion/Connect exemption retained. Same independent QA, original generic realrollback0/commit1/postcheck0 and once3locale acceptance PASS. Initial TW summary expectation mismatch preserved, corrected offline against actual presenter and same originalHTML, sameQA accepted; no repeated sample or write. Original content/history/market/index protected, monitor/noindex unchanged. Private lindy-pipedream-due-2026-12-03.json, nextDec17."
       },
       {
         "id": "gumloop-conditional-comparison-manual-replay",
@@ -385,13 +433,19 @@
         "latestReviewCommit": "0f115f2a904bd5ef0d7687563ba377fea4bed85c",
         "latestReviewDeploymentId": "dpl_4GSHnyPZ68UT2VAtyKqur7Yy7wXR",
         "latestReviewArtifact": "docs/GUMLOOP_CONDITIONAL_COMPARISON_2026-11-12_CN.md",
-        "latestReviewTrigger": { "kind": "manual_user_request", "requestedOn": "2026-11-19" },
+        "latestReviewTrigger": {
+          "kind": "manual_user_request",
+          "requestedOn": "2026-11-19"
+        },
         "currentReviewAction": "Nov19 actual source and directional review of the two existing Make/Lindy reasons completed after user efficiency request. Four same-day official sources reused, two Lindy sources captured; both-shared AI/agent/approval boundaries and usage/seat tradeoffs clarified without tested-cost claims. Same independent QA PASS, exact production READY and once-only acceptance PASS: Gumloop/Lindy six new locale HTMLs, Make three and sitemap reused with original hashes/times. Zero production DB writes or Tool republication; no GSC/build/tsc/fulltests/index changes. Next actual review Nov26 by existing daily owner. Zapier/Bardeen four expired reasons remain hidden pending separate bounded review; original initial publication below is historical.",
         "commit": "551f8087c4fc7d455071971ba8a7bc4386f3c8de",
         "completedOn": "2026-11-12",
         "nextReviewDate": "2026-11-26",
         "toolId": "9e1d9c9c-f26e-4f98-a28e-f3547bbac2f2",
-        "relatedToolSlugs": ["make", "lindy"],
+        "relatedToolSlugs": [
+          "make",
+          "lindy"
+        ],
         "artifact": "docs/GUMLOOP_CONDITIONAL_COMPARISON_2026-11-12_CN.md",
         "nextAction": "Completed next unfinished Automation conditional comparisons on existing Gumloop page: two new directional overlaps to Make/Lindy. Exact current three Tools published+monitor/quality100/not rejected; scoped facts current through real Nov12 editorial/maintenance evidence, two Lindy official pages read and same-day Gumloop/Make sources reused. Independent exact config QA_PASS; all prior definitions including Activepieces two pairs byte-for-byte unchanged, cooled n8n/maincomparison body untouched. Config551f8087 deployed successfully; one actual EN/CN/TW Gumloop sample passed six native localized links with exact conditional reasons, titles/content/canonical/noindex. Make3 target locale HTMLs reused with original same-day timestamps, Lindy3 target anchor samples read once; sitemap154/exclusion unchanged, no failed/repeated sample. Relationship dates enforced in config, page fact date separate; TW reason English fallback remains. DB/Tool publication/index/TaskFit writes0, no GSC fetch/local build/tsc/full tests/new automation. Existing daily owner reviews the two reasons with Gumloop maintenance Nov19; actual evidence review required before renewing expiry. Do not repeat completed Activepieces/Gumloop comparisons or intake/publication. Manual delivery is not first automatic-trigger proof or growth; Coverage/D14 and index HOLD remain separate."
       },
@@ -405,14 +459,21 @@
         "latestReviewCompletedOn": "2026-12-02",
         "ownerAutomation": "ai-best-tool-cluster",
         "latestReviewProductionWrites": 0,
-        "productionUrls": ["https://aibesttool.com/ai/activepieces", "https://aibesttool.com/cn/ai/activepieces", "https://aibesttool.com/tw/ai/activepieces"],
+        "productionUrls": [
+          "https://aibesttool.com/ai/activepieces",
+          "https://aibesttool.com/cn/ai/activepieces",
+          "https://aibesttool.com/tw/ai/activepieces"
+        ],
         "reviewStatus": "reviewed_production_verified",
         "latestReviewArtifact": ".local/gsc/operations/activepieces-relations-2026-12-01.json",
         "latestReviewCommit": "1f376910773a99e7e115e90aa2a3e9d2c1314f9f",
         "latestReviewDeploymentId": "dpl_FZydesUAAi7M19QdemNu8a5HPDGU",
         "currentReviewAction": "Two overdue AP directional reasons actually reviewed Dec01 using unexpired APNov28/MakeNov27/GumloopNov29 fact packets and original twelve official-source fingerprints/times; reuse is not new sampling. Make reason adds credit expiry/exhaustion/full-queue recovery boundaries; Gumloop adds account ownership, unknown-risk approvals and layered costs. Shared AI/agents/approval are not exclusive; no tested cost or reliability advantage. Exact configb64edc7c independently QA_PASS, unrelated definitions byte-protected. Dec02 current three Tool inputs/eligibility remained unchanged after interrupted Git request; same QA/config resumed without repeat research or signing. Business commit1f376910 production READY with formal domain, then once nine actual locale pages PASS: AP three complete reasons/native localized decision links and original content; Make/Gumloop six target titles/summaries/anchors/official/canonical/noindex. Sitemap154 excludes all three monitor objects. TW reasons remain English fallback, relation dates live in configuration and page fact dates unchanged. DB/intake/Tool-publication/index/Research writes0; no GSC/local build/TypeScript/full tests/new automation. Next actual reason review Dec04, earliest supporting Make review; original Tool dates Dec04/05/06 unchanged. BardeenDec01, RelevanceDec02 and other overdue independent maintenance/reasons remain pending with existing daily owner. Historical initial publication below is not repeated or counted as growth.",
         "toolId": "7d89de9d-8281-4b93-bff7-0d1bf299388e",
-        "relatedToolSlugs": ["make", "gumloop"],
+        "relatedToolSlugs": [
+          "make",
+          "gumloop"
+        ],
         "artifact": "docs/AUTOMATION_CONDITIONAL_COMPARISON_2026-11-12_CN.md",
         "nextAction": "Completed explicit manual replay prioritizing comparisons/conditional recommendations: two new directional overlaps on the existing Activepieces Decision Card, with Make/Gumloop only as support. Current exact three Tools published+monitor/quality100/not rejected; official sources and conditional tradeoffs independently QA_PASS. Existing relationships and cooled n8n/maincomparison body unchanged. Config a6cbc3d9 deployed successfully; one actual EN/CN/TW sample shows six localized native links and exact reasons, self-canonical/noindex, sitemap154/excluded. Six target locale pages reuse same-day PASS HTML/timestamps. Initial verifier wrongly expected obsolete article cards/per-link date labels; FAIL preserved, same saved HTML corrected offline and independently QA_PASS without new HTTP or production changes. Page fact-review date visible; individual relationship dates live in config/eligibility gate, not per-link labels; TW reason retains English fallback. DB/tool-publication/index/TaskFit writes0, no local build/tsc/full tests or new automation. Review these two reasons on Nov19 with existing daily owner and Activepieces/Gumloop maintenance; due-date gate hides them until reviewed/renewed. Do not repeat intake, Tool publication or completed comparisons. This is manual delivery, not first scheduled-trigger proof or measured growth. Coverage/D14 and index HOLD remain separate."
       },
@@ -485,7 +546,11 @@
         "id": "lindy-freshness-identity",
         "status": "production_committed_postcheck_pass",
         "artifact": ".local/gsc/operations/automation-lindy-repair-readiness-2026-11-12.json",
-        "nextAction": "Completed with independent QA and sequential Freshness/identity commits; both postchecks alreadyApplied=true with zero additional writes. Reuse execution records; review pricing on 2026-11-26 unless a real source change occurs."
+        "nextAction": "Completed with independent QA and sequential Freshness/identity commits; both postchecks alreadyApplied=true with zero additional writes. Reuse execution records; review pricing on 2026-11-26 unless a real source change occurs.",
+        "lastReviewedOn": "2026-12-03",
+        "nextReviewDate": "2026-12-17",
+        "maintenanceStatus": "production_verified",
+        "currentReviewAction": "Dec03 actual scoped pricing/usage review completed. Current source-render price variants not turned into one checkout promise. Added personal-cap overshoot, workspace-topup versus personalcap and expired-run completed-step check to existing EN/ZH freshness. Same independent QA, original generic realrollback0/commit1/postcheck0, onceEN/CN/TW full-content/boundary acceptance PASS; index/identity/market/other content protected. Original noindex/indexHOLD remains; no repeated publication or newGSC. Current maintenance private lindy-pipedream-due-2026-12-03.json, nextDec17; other Lindy expired relationships not renewed by facts."
       },
       {
         "id": "automation-reviewed-recommendations",
@@ -502,17 +567,18 @@
       {
         "id": "site-search-health-diagnosis",
         "status": "completed_readonly",
-        "latestBoundedReviewOn": "2026-11-26",
-        "latestBoundedReviewScope": "/cn only; Nov19 original whole ten-target review remains historical and complete",
-        "latestBoundedReviewStatus": "completed_waiting_postrepair_recrawl",
-        "latestBoundedReviewAction": "Nov26 promised /cn-only postrepair Google check completed: one actual Inspection still lastcrawlNov12/crawled-notindexed, earlier than Nov19 repair, and one current CN content/technical sample PASS. No additional Search Analytics fetch, other9 inspections, production changes, index approval or sitehealthy claim. Raw evidence/times/limits in private coverage-cn-postrepair-review-2026-11-26.json. Next necessary /cn evidence Dec03 merged with existing original nine unresolved targets/overlapping D28 sources once; D28 final same-window page-query ledger remains separate. Historical Nov19 nextAction below is superseded only for /cn next node, not re-opened whole diagnosis.",
+        "latestBoundedReviewOn": "2026-12-03",
+        "latestBoundedReviewScope": "Original ten unresolved canonical targets only; indexed four and exclusion three controls not repeated",
+        "latestBoundedReviewStatus": "completed_three_indexed_seven_pending_google",
+        "latestBoundedReviewArtifact": ".local/gsc/operations/coverage-diagnosis-review-2026-12-03.json",
+        "latestBoundedReviewAction": "Promised Dec03 bounded review completed: original ten targets now three indexed, three old crawls, three Google unknown and one crawled/not-indexed without current technical blocker. Newly confirmed relative to original unresolved set: repaired /cn home, English marketing guide and English Automation comparison; comparison evidence reused from morning D28, not another indexed gain. Exactly seven missing Inspection/HTML samples, three same-day observer overlaps and finalNov30 snapshot reused, no new Search Analytics fetch. Original four already-indexed and three normal exclusions not rechecked or counted again. Current reproducible technical/content defects0; /cn four full localized cards/six categories PASS. Independent current-evidence QA; no production fix/deploy/index release. Site warning and old Coverage1690/reasons1691 discrepancy retained. Existing owner reviews only remaining seven Dec17 after an evidence-based fourteen-day interval; three indexed close routine review paths, only real anomaly earlier. D28 ledger remains independent. Other overdue Tool/reason and owner-product maintenance still pending, not completed or date-renewed by this unit.",
         "dueOn": "2026-11-13",
         "nextAction": "Nov12 original diagnosis remains complete (4 canonical already indexed,6 old crawls,3 unknown,1 no current technical blocker,3 expected exclusions); historical Coverage total1690/reasonSum1691 discrepancy retained. User manually completed Nov19 original ten unresolved targets:5 old crawls,3 unknown,2 crawled/notindexed without reproduced current technical blocker, including /cn actually recrawled Nov12 after prior home edits. Six missing real Inspection/technical samples added once; four same-day Inspection/technical sources and successful finalNov16 GSC snapshot reused, no second Search Analytics fetch, indexed4/exclusion3 not repeated. Exact independent QA_PASS; current sampled technical blockers0, site warning unchanged, not indexing/growth success. Confirmed /cn language-content defects were separately repaired/deployed/accepted as cn-home-localization-repair, not index approval. Nov19 review is completed with Google business outcome waiting_data, do not repeat daily. Existing daily owner reviews /cn post-repair Google evidence Nov26 once; other nine original unresolved targets Dec3 with original D28 overlap and actual source/timestamps, only real anomaly earlier. No bulk index release, new automation or product-wide stop.",
         "completedOn": "2026-11-12",
-        "lastReviewedOn": "2026-11-19",
-        "reviewStatus": "completed_waiting_google",
-        "nextReviewDate": "2026-12-03",
-        "remainingTargetsReviewDate": "2026-12-03",
+        "lastReviewedOn": "2026-12-03",
+        "reviewStatus": "completed_seven_waiting_google",
+        "nextReviewDate": "2026-12-17",
+        "remainingTargetsReviewDate": "2026-12-17",
         "artifact": "docs/COVERAGE_DIAGNOSIS_2026-11-12_CN.md",
         "reviewArtifact": "docs/COVERAGE_REVIEW_AND_CN_HOME_REPAIR_2026-11-19_CN.md"
       },
