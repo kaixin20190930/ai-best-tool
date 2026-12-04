@@ -55,13 +55,13 @@
         "status": "production_verified",
         "commit": "402606883610a9cbb57ef6f9dfbfca7b0c80101d",
         "completedOn": "2026-11-19",
-        "nextReviewDate": "2026-12-04",
+        "nextReviewDate": "2026-12-05",
         "supersededByLatestObjectReviews": [
           "activepieces-manual-creation-review",
           "gumloop-updated-daily-manual-replay",
           "automation-conditional-comparison-manual-replay"
         ],
-        "currentReviewAction": "Historical Nov19 combined unit remains complete. Subsequent actual Tool reviews are Activepieces Nov28/nextDec05 and Gumloop Nov29/nextDec06. Its two AP conditional reasons were actually reviewed Dec01, resumed after interrupted Git authorization and deployed/accepted Dec02; nextDec04. Use those object-specific records, not this aggregate historical Nov26 date, to avoid duplicate Tool maintenance or republication. Other overdue independent objects remain pending.",
+        "currentReviewAction": "Historical Nov19 combined unit remains complete; do not rerun it. Latest actual Make fact review Dec04/nextDec11, APfactsNov28/nextDec05, GLfactsNov29/nextDec06. AP two reasons actually reviewed Dec04/published/accepted, nextDec05; use object-specific delivery, not old combined dates.",
         "ownerAutomation": "ai-best-tool-cluster",
         "artifact": "docs/AUTOMATION_DUE_REVIEW_2026-11-19_CN.md",
         "trigger": {
@@ -279,21 +279,26 @@
         ],
         "nextAction": "Actual scheduled Relevance AI full new-tool delivery completed: eight known maintenance dates future, bounded unfinished Automation queue empty and exact current name/title/alias/domain/indexIdentity/candidate-normalized-URL dedupe clear. Six current complementary official sources, genuine EN/CN/TW and original neutral editorial SVG; paid-plan/Free-retirement, AI versus mandatory handoff, human review, Actions versus Vendor Credits and Enterprise scope limited without account/quote/performance/security claims. Generic enqueue1/import3 actual rollback/postchecks; same sole independent QA binds this actual draft and preimage, no old signature. Asset5eff13ab Vercel success/liveSHA; fresh tool preflight0/real rollback0/commit1/postcheck0/idempotent replay0. One actual three-language acceptance09:23Z PASS realtitle/summary/full detail/audiences/sixlimits/pricing/primary evidence source/destination/media200+SHA+illustrationlabel+alt/no404/selfcanonical/noindex/sitemap exclusion154 unchanged; protected Tool/candidate and report-bound audit intact. Private initial draft-readback wrong slug assumption preserved/corrected by exact Tool ID, no production defect or repeat intake/write/sample. GSC/Inspection/Coverage collection0, no runtime/localbuild/tsc/fulltests/new agent/framework/automation or index/market/TaskFit/relation writes, no index release/D+clock or measured growth. Existing daily owner actually reviews Nov25 facts and entitlements; original Nov19Coverage/D14/tools/relationships, Nov20/23/26/29 retained.",
         "maintenanceStatus": "production_verified",
-        "latestMaintenanceWrites": 1
+        "latestMaintenanceWrites": 1,
+        "verifiedUrls": [
+          "https://aibesttool.com/ai/relevance-ai",
+          "https://aibesttool.com/cn/ai/relevance-ai",
+          "https://aibesttool.com/tw/ai/relevance-ai"
+        ]
       },
       {
         "id": "bardeen-conditional-comparison-scheduled",
         "status": "production_verified",
         "reviewStatus": "reviewed_production_verified",
-        "lastReviewedOn": "2026-12-03",
+        "lastReviewedOn": "2026-12-04",
         "latestReviewCompletedOn": "2026-11-23",
         "latestReviewCommit": "7f5baa2bb6b91270eec1725aa0b54220584088e6",
         "latestReviewDeploymentId": "dpl_6Vbe8m9KAY2iA6BpHaFC12nFQjxg",
         "latestReviewArtifact": "docs/BARDEEN_CONDITIONAL_COMPARISON_2026-11-17_CN.md",
-        "currentReviewAction": "Dec03 actual directional review of both existing reasons completed, shared official evidence reused with original timestamps. Current exact independent QA and production commit7039d2e3 READY/formal domain; once9 changed locale pages PASS complete reasons/native localized links/original content and frozen boundaries. Make/AP unchanged6 and already acceptedLindy3 target evidence reused, not new sampling. No duplicated Tool/database/index/Research write; TW reasons retain English fallback. Bardeen wholefactsDec01 and other separate overdue items are not renewed by these recommendations.",
+        "currentReviewAction": "Dec04 actual due directional review completed with current Make facts and valid shared support sources. Accurate existing reason text retained; dates reflect actual per-relation review, not price-only renewal. Non-due Bardeen→Gumloop/Gumloop→Lindy reasons retain Dec03 review and Dec06 expiry. Exact independent QA, commit9ed5d74a production READY/formal domain and once18 changed locale acceptance PASS full reasons/native links/original content and frozen boundaries. n8n support reused today original HTML/headers; verifier-only pilot-title/default-index corrections preserved and sameQA accepted, no new sample or publication. No DB/index/Research/newTool writes for relations; TW reasons remain existing English fallback.",
         "commit": "bdb5e53f61b9caef9253bb69aab23e4c241efbb5",
         "completedOn": "2026-11-17",
-        "nextReviewDate": "2026-12-04",
+        "nextReviewDate": "2026-12-06",
         "toolId": "9e5fb82e-b711-4403-8a6f-619982789c67",
         "relatedToolSlugs": [
           "make",
@@ -314,11 +319,11 @@
         "configSha256": "b6d20b5af082145906c8ece1d08e8cfae61c3232d8b00e08a6d8a054edeb9e0a",
         "nextAction": "Completed actual scheduled conditional comparison on existing Bardeen page: two new directional overlaps to Make/Gumloop. Eight known maintenance dates future, bounded unfinished Automation queue empty and existing delivery complete; prioritize concrete user decision gap, not a full-market rejection of new tools. Three exact saved Tools published+monitor/quality100/not rejected. Four current official sources actually read and sole independent exact-config QA_PASS; all old definitions byte-for-byte unchanged, cooled n8n/main comparison untouched. Ordinary Git commit bdb5e53f reached Vercel success, one actual EN/CN/TW Bardeen sample verified six localized native links/full conditional reasons plus original fact date Nov16; six actual target locale pages passed title/summary/decision anchors/no404/selfcanonical/noindex, sitemap154/excluded unchanged. No failed or repeated sample, Tool intake/republish/DB/index/TaskFit/relation-RPC writes0, GSC0, runtime/build/tsc/fulltests/new agent/automation0. Reasons are source-based editorial preference, both AI/agents not exclusive, no cost/accuracy/reliability/closed-browser guarantee. TW reasons use existing English fallback, not new translation; relation dates in config, not per-link labels. Existing daily owner actually reviews both reasons Nov19 with Gumloop/relationships, expiry preserved until fresh evidence; Bardeen whole-tool Nov23 and all original Coverage/D14/Nov20/26/29 nodes unchanged. No index release/D+ clock or measured growth.",
         "relationshipReviewDates": {
-          "make": "2026-12-04",
+          "make": "2026-12-11",
           "gumloop": "2026-12-06"
         },
-        "currentContentCommit": "7039d2e35024aa1c9536ed3be95381b01a02a95f",
-        "currentDeployment": "dpl_BqppK7ngSgLYNTwdohNYBXMYTBzX",
+        "currentContentCommit": "9ed5d74a953d2a0f60a2a36702fa6f0f5e4af2b3",
+        "currentDeployment": "dpl_AzKFg7HQxtshrcLU7pUvWJZNfL6j",
         "latestProductionWrites": 0,
         "verifiedUrls": [
           "https://aibesttool.com/ai/bardeen",
@@ -355,7 +360,12 @@
         ],
         "nextAction": "Actual scheduled new Tool Bardeen completed bounded current identity/title/domain/indexIdentity/candidate-normalized-URL dedupe; known seven maintenance dates future, bounded unfinished Automation queue empty. Four complementary current official sources and true EN/CN/TW content describe current lead research/AI qualification, human review, browser/source-access and credit/account limitations; free allowance renewal cadence remains unknown, no fixed checkout/performance/security/unattended promise. Original owned editorial SVG8dabecd8 deployed and live SHA verified. Generic enqueue1/import3 actual rollback/postchecks, sole new exact-object publication QA, fresh Tool preflight0/real rollback0/commit1/postcheck0/idempotent replay0. One actual localized online acceptance PASS realtitle/summary/detail/fit/notfit/sixlimits/pricing/primary evidence-panel official source/destination/media200SHA+editorial label and alt/no404/canonical/noindex/sitemap exclusion; protected Tool/candidate and report-bound audit unchanged. No old intake/comparison repeated, GSC0, runtime/localbuild/tsc/fulltests/new framework/agent/automation0; market/index/TaskFit/relation writes0, no release/D+clock. Review current plan credits/free renewal, chosen runtime and product identity Nov23 through existing daily owner or earlier real change; other Nov19/20/26/29 nodes remain. This actual automatic new-tool delivery is not measured growth or blanket future success.",
         "maintenanceStatus": "production_verified",
-        "latestMaintenanceWrites": 1
+        "latestMaintenanceWrites": 1,
+        "verifiedUrls": [
+          "https://aibesttool.com/ai/bardeen",
+          "https://aibesttool.com/cn/ai/bardeen",
+          "https://aibesttool.com/tw/ai/bardeen"
+        ]
       },
       {
         "id": "n8n-freshness-scheduled",
@@ -390,16 +400,16 @@
         "id": "zapier-conditional-comparison-scheduled",
         "status": "production_verified",
         "reviewStatus": "reviewed_production_verified",
-        "lastReviewedOn": "2026-12-03",
+        "lastReviewedOn": "2026-12-04",
         "latestReviewCompletedOn": "2026-11-22",
         "latestReviewCommit": "7130fdf86ab1cc73652a822d75d80087f94b278e",
         "latestReviewDeploymentId": "dpl_8DPE6aoVWsEd5YHXU9Ndmzrj4RaU",
         "latestReviewArtifact": "docs/ZAPIER_CONDITIONAL_COMPARISON_2026-11-14_CN.md",
-        "currentReviewAction": "Dec03 actual directional review of both existing reasons completed, shared official evidence reused with original timestamps. Current exact independent QA and production commit7039d2e3 READY/formal domain; once9 changed locale pages PASS complete reasons/native localized links/original content and frozen boundaries. Make/AP unchanged6 and already acceptedLindy3 target evidence reused, not new sampling. No duplicated Tool/database/index/Research write; TW reasons retain English fallback. Bardeen wholefactsDec01 and other separate overdue items are not renewed by these recommendations.",
+        "currentReviewAction": "Dec04 actual due directional review completed with current Make facts and valid shared support sources. Accurate existing reason text retained; dates reflect actual per-relation review, not price-only renewal. Non-due Bardeen→Gumloop/Gumloop→Lindy reasons retain Dec03 review and Dec06 expiry. Exact independent QA, commit9ed5d74a production READY/formal domain and once18 changed locale acceptance PASS full reasons/native links/original content and frozen boundaries. n8n support reused today original HTML/headers; verifier-only pilot-title/default-index corrections preserved and sameQA accepted, no new sample or publication. No DB/index/Research/newTool writes for relations; TW reasons remain existing English fallback.",
         "commit": "7383792958b78659af6badb685b871923d258989",
         "preparedOn": "2026-11-14",
         "lastAttemptAt": "2026-11-15T12:24:00.732Z",
-        "nextReviewDate": "2026-12-04",
+        "nextReviewDate": "2026-12-05",
         "toolId": "342075a5-bc38-42e4-b26e-6c01efc318b9",
         "relatedToolSlugs": [
           "make",
@@ -423,11 +433,11 @@
           "https://aibesttool.com/tw/ai/zapier"
         ],
         "relationshipReviewDates": {
-          "make": "2026-12-04",
-          "activepieces": "2026-12-04"
+          "make": "2026-12-10",
+          "activepieces": "2026-12-05"
         },
-        "currentContentCommit": "7039d2e35024aa1c9536ed3be95381b01a02a95f",
-        "currentDeployment": "dpl_BqppK7ngSgLYNTwdohNYBXMYTBzX",
+        "currentContentCommit": "9ed5d74a953d2a0f60a2a36702fa6f0f5e4af2b3",
+        "currentDeployment": "dpl_AzKFg7HQxtshrcLU7pUvWJZNfL6j",
         "latestProductionWrites": 0,
         "verifiedUrls": [
           "https://aibesttool.com/ai/zapier",
@@ -495,7 +505,7 @@
         "id": "gumloop-conditional-comparison-manual-replay",
         "status": "production_verified",
         "reviewStatus": "reviewed_production_verified",
-        "lastReviewedOn": "2026-12-03",
+        "lastReviewedOn": "2026-12-04",
         "latestReviewCommit": "0f115f2a904bd5ef0d7687563ba377fea4bed85c",
         "latestReviewDeploymentId": "dpl_4GSHnyPZ68UT2VAtyKqur7Yy7wXR",
         "latestReviewArtifact": "docs/GUMLOOP_CONDITIONAL_COMPARISON_2026-11-12_CN.md",
@@ -503,10 +513,10 @@
           "kind": "manual_user_request",
           "requestedOn": "2026-11-19"
         },
-        "currentReviewAction": "Dec03 actual directional review of both existing reasons completed, shared official evidence reused with original timestamps. Current exact independent QA and production commit7039d2e3 READY/formal domain; once9 changed locale pages PASS complete reasons/native localized links/original content and frozen boundaries. Make/AP unchanged6 and already acceptedLindy3 target evidence reused, not new sampling. No duplicated Tool/database/index/Research write; TW reasons retain English fallback. Bardeen wholefactsDec01 and other separate overdue items are not renewed by these recommendations.",
+        "currentReviewAction": "Dec04 actual due directional review completed with current Make facts and valid shared support sources. Accurate existing reason text retained; dates reflect actual per-relation review, not price-only renewal. Non-due Bardeen→Gumloop/Gumloop→Lindy reasons retain Dec03 review and Dec06 expiry. Exact independent QA, commit9ed5d74a production READY/formal domain and once18 changed locale acceptance PASS full reasons/native links/original content and frozen boundaries. n8n support reused today original HTML/headers; verifier-only pilot-title/default-index corrections preserved and sameQA accepted, no new sample or publication. No DB/index/Research/newTool writes for relations; TW reasons remain existing English fallback.",
         "commit": "551f8087c4fc7d455071971ba8a7bc4386f3c8de",
         "completedOn": "2026-11-12",
-        "nextReviewDate": "2026-12-04",
+        "nextReviewDate": "2026-12-06",
         "toolId": "9e1d9c9c-f26e-4f98-a28e-f3547bbac2f2",
         "relatedToolSlugs": [
           "make",
@@ -515,11 +525,11 @@
         "artifact": "docs/GUMLOOP_CONDITIONAL_COMPARISON_2026-11-12_CN.md",
         "nextAction": "Completed next unfinished Automation conditional comparisons on existing Gumloop page: two new directional overlaps to Make/Lindy. Exact current three Tools published+monitor/quality100/not rejected; scoped facts current through real Nov12 editorial/maintenance evidence, two Lindy official pages read and same-day Gumloop/Make sources reused. Independent exact config QA_PASS; all prior definitions including Activepieces two pairs byte-for-byte unchanged, cooled n8n/maincomparison body untouched. Config551f8087 deployed successfully; one actual EN/CN/TW Gumloop sample passed six native localized links with exact conditional reasons, titles/content/canonical/noindex. Make3 target locale HTMLs reused with original same-day timestamps, Lindy3 target anchor samples read once; sitemap154/exclusion unchanged, no failed/repeated sample. Relationship dates enforced in config, page fact date separate; TW reason English fallback remains. DB/Tool publication/index/TaskFit writes0, no GSC fetch/local build/tsc/full tests/new automation. Existing daily owner reviews the two reasons with Gumloop maintenance Nov19; actual evidence review required before renewing expiry. Do not repeat completed Activepieces/Gumloop comparisons or intake/publication. Manual delivery is not first automatic-trigger proof or growth; Coverage/D14 and index HOLD remain separate.",
         "relationshipReviewDates": {
-          "make": "2026-12-04",
+          "make": "2026-12-06",
           "lindy": "2026-12-06"
         },
-        "currentContentCommit": "7039d2e35024aa1c9536ed3be95381b01a02a95f",
-        "currentDeployment": "dpl_BqppK7ngSgLYNTwdohNYBXMYTBzX",
+        "currentContentCommit": "9ed5d74a953d2a0f60a2a36702fa6f0f5e4af2b3",
+        "currentDeployment": "dpl_AzKFg7HQxtshrcLU7pUvWJZNfL6j",
         "latestProductionWrites": 0,
         "verifiedUrls": [
           "https://aibesttool.com/ai/gumloop",
@@ -532,8 +542,8 @@
         "status": "production_verified",
         "commit": "a6cbc3d9e4d9c1e3d2c28509635bd95a52dd9d6d",
         "completedOn": "2026-11-12",
-        "nextReviewDate": "2026-12-04",
-        "lastReviewedOn": "2026-12-01",
+        "nextReviewDate": "2026-12-05",
+        "lastReviewedOn": "2026-12-04",
         "latestReviewCompletedOn": "2026-12-02",
         "ownerAutomation": "ai-best-tool-cluster",
         "latestReviewProductionWrites": 0,
@@ -546,14 +556,26 @@
         "latestReviewArtifact": ".local/gsc/operations/activepieces-relations-2026-12-01.json",
         "latestReviewCommit": "1f376910773a99e7e115e90aa2a3e9d2c1314f9f",
         "latestReviewDeploymentId": "dpl_FZydesUAAi7M19QdemNu8a5HPDGU",
-        "currentReviewAction": "Two overdue AP directional reasons actually reviewed Dec01 using unexpired APNov28/MakeNov27/GumloopNov29 fact packets and original twelve official-source fingerprints/times; reuse is not new sampling. Make reason adds credit expiry/exhaustion/full-queue recovery boundaries; Gumloop adds account ownership, unknown-risk approvals and layered costs. Shared AI/agents/approval are not exclusive; no tested cost or reliability advantage. Exact configb64edc7c independently QA_PASS, unrelated definitions byte-protected. Dec02 current three Tool inputs/eligibility remained unchanged after interrupted Git request; same QA/config resumed without repeat research or signing. Business commit1f376910 production READY with formal domain, then once nine actual locale pages PASS: AP three complete reasons/native localized decision links and original content; Make/Gumloop six target titles/summaries/anchors/official/canonical/noindex. Sitemap154 excludes all three monitor objects. TW reasons remain English fallback, relation dates live in configuration and page fact dates unchanged. DB/intake/Tool-publication/index/Research writes0; no GSC/local build/TypeScript/full tests/new automation. Next actual reason review Dec04, earliest supporting Make review; original Tool dates Dec04/05/06 unchanged. BardeenDec01, RelevanceDec02 and other overdue independent maintenance/reasons remain pending with existing daily owner. Historical initial publication below is not repeated or counted as growth.",
+        "currentReviewAction": "Dec04 actual due directional review completed with current Make facts and valid shared support sources. Accurate existing reason text retained; dates reflect actual per-relation review, not price-only renewal. Non-due Bardeen→Gumloop/Gumloop→Lindy reasons retain Dec03 review and Dec06 expiry. Exact independent QA, commit9ed5d74a production READY/formal domain and once18 changed locale acceptance PASS full reasons/native links/original content and frozen boundaries. n8n support reused today original HTML/headers; verifier-only pilot-title/default-index corrections preserved and sameQA accepted, no new sample or publication. No DB/index/Research/newTool writes for relations; TW reasons remain existing English fallback.",
         "toolId": "7d89de9d-8281-4b93-bff7-0d1bf299388e",
         "relatedToolSlugs": [
           "make",
           "gumloop"
         ],
         "artifact": "docs/AUTOMATION_CONDITIONAL_COMPARISON_2026-11-12_CN.md",
-        "nextAction": "Completed explicit manual replay prioritizing comparisons/conditional recommendations: two new directional overlaps on the existing Activepieces Decision Card, with Make/Gumloop only as support. Current exact three Tools published+monitor/quality100/not rejected; official sources and conditional tradeoffs independently QA_PASS. Existing relationships and cooled n8n/maincomparison body unchanged. Config a6cbc3d9 deployed successfully; one actual EN/CN/TW sample shows six localized native links and exact reasons, self-canonical/noindex, sitemap154/excluded. Six target locale pages reuse same-day PASS HTML/timestamps. Initial verifier wrongly expected obsolete article cards/per-link date labels; FAIL preserved, same saved HTML corrected offline and independently QA_PASS without new HTTP or production changes. Page fact-review date visible; individual relationship dates live in config/eligibility gate, not per-link labels; TW reason retains English fallback. DB/tool-publication/index/TaskFit writes0, no local build/tsc/full tests or new automation. Review these two reasons on Nov19 with existing daily owner and Activepieces/Gumloop maintenance; due-date gate hides them until reviewed/renewed. Do not repeat intake, Tool publication or completed comparisons. This is manual delivery, not first scheduled-trigger proof or measured growth. Coverage/D14 and index HOLD remain separate."
+        "nextAction": "Completed explicit manual replay prioritizing comparisons/conditional recommendations: two new directional overlaps on the existing Activepieces Decision Card, with Make/Gumloop only as support. Current exact three Tools published+monitor/quality100/not rejected; official sources and conditional tradeoffs independently QA_PASS. Existing relationships and cooled n8n/maincomparison body unchanged. Config a6cbc3d9 deployed successfully; one actual EN/CN/TW sample shows six localized native links and exact reasons, self-canonical/noindex, sitemap154/excluded. Six target locale pages reuse same-day PASS HTML/timestamps. Initial verifier wrongly expected obsolete article cards/per-link date labels; FAIL preserved, same saved HTML corrected offline and independently QA_PASS without new HTTP or production changes. Page fact-review date visible; individual relationship dates live in config/eligibility gate, not per-link labels; TW reason retains English fallback. DB/tool-publication/index/TaskFit writes0, no local build/tsc/full tests or new automation. Review these two reasons on Nov19 with existing daily owner and Activepieces/Gumloop maintenance; due-date gate hides them until reviewed/renewed. Do not repeat intake, Tool publication or completed comparisons. This is manual delivery, not first scheduled-trigger proof or measured growth. Coverage/D14 and index HOLD remain separate.",
+        "relationshipReviewDates": {
+          "make": "2026-12-05",
+          "gumloop": "2026-12-05"
+        },
+        "currentContentCommit": "9ed5d74a953d2a0f60a2a36702fa6f0f5e4af2b3",
+        "currentDeployment": "dpl_AzKFg7HQxtshrcLU7pUvWJZNfL6j",
+        "latestProductionWrites": 0,
+        "verifiedUrls": [
+          "https://aibesttool.com/ai/activepieces",
+          "https://aibesttool.com/cn/ai/activepieces",
+          "https://aibesttool.com/tw/ai/activepieces"
+        ]
       },
       {
         "id": "gumloop-updated-daily-manual-replay",
@@ -595,7 +617,12 @@
         "completedOn": "2026-11-12",
         "nextReviewDate": "2026-12-11",
         "maintenanceStatus": "production_verified",
-        "latestMaintenanceWrites": 1
+        "latestMaintenanceWrites": 1,
+        "verifiedUrls": [
+          "https://aibesttool.com/ai/make",
+          "https://aibesttool.com/cn/ai/make",
+          "https://aibesttool.com/tw/ai/make"
+        ]
       },
       {
         "id": "activepieces-manual-creation-review",
@@ -637,7 +664,32 @@
         "status": "production_verified",
         "commit": "cc757dbff90fda0f20629592e31aa1b8035480f6",
         "artifact": "docs/PRODUCT_GROWTH_OPERATIONS_ACCEPTANCE_2026-11-12_CN.md",
-        "nextAction": "Completed: four actual production pages and eight localized decision links verified with health, noindex, canonical and sitemap boundaries. Review relationship reasons on 2026-11-26; reopen earlier only for changed evidence or a real anomaly."
+        "nextAction": "Completed: four actual production pages and eight localized decision links verified with health, noindex, canonical and sitemap boundaries. Review relationship reasons on 2026-11-26; reopen earlier only for changed evidence or a real anomaly.",
+        "lastReviewedOn": "2026-12-04",
+        "nextReviewDate": "2026-12-11",
+        "reviewStatus": "reviewed_production_verified",
+        "reviewedRelations": {
+          "lindy": {
+            "n8n": "2026-12-14",
+            "make": "2026-12-11"
+          },
+          "make": {
+            "n8n": "2026-12-11",
+            "lindy": "2026-12-11"
+          }
+        },
+        "currentContentCommit": "9ed5d74a953d2a0f60a2a36702fa6f0f5e4af2b3",
+        "currentDeployment": "dpl_AzKFg7HQxtshrcLU7pUvWJZNfL6j",
+        "latestProductionWrites": 0,
+        "verifiedUrls": [
+          "https://aibesttool.com/ai/lindy",
+          "https://aibesttool.com/cn/ai/lindy",
+          "https://aibesttool.com/tw/ai/lindy",
+          "https://aibesttool.com/ai/make",
+          "https://aibesttool.com/cn/ai/make",
+          "https://aibesttool.com/tw/ai/make"
+        ],
+        "currentReviewAction": "Dec04 actually reviewed the four existing Lindy→n8n/Make and Make→n8n/Lindy reasons that had expired Nov26. Added directional license/hosting/operations, different billing units, personal caps/pause/recovery boundaries; no exclusive AI/approval or measured cost/reliability advantage. Same independent QA, exact production READY and final once locale acceptance PASS. Existing target/source/quality gates, expiry hiding and index boundaries preserved. No new relation type, Tool publication, Research RPC or index authorization; other historical relationships not blanket renewed."
       },
       {
         "id": "lindy-index-distribution",
