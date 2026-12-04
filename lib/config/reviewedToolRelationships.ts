@@ -34,8 +34,8 @@ export const REVIEWED_TOOL_RELATIONSHIPS: Record<string, ReviewedToolRelationshi
     {
       "relatedToolSlug": "make",
       "relationshipType": "overlaps",
-      "reviewedAt": "2026-12-03",
-      "reviewDueAt": "2026-12-04",
+      "reviewedAt": "2026-12-04",
+      "reviewDueAt": "2026-12-11",
       "rationale": {
         "cn": "需要可视化跨应用 scenario 和运行级积分归因时比较 Make；重点是网页线索采集、AI 筛选和补全导出时继续评估 Bardeen。Bardeen 多步动作可分别按输出行累积积分，补全计量另有区别，未用积分在计费期末到期，不能只按最终线索数估算。Make 额度耗尽会暂停 scenario，webhook 队列满后拒绝超限请求；先核对重试和恢复路径。两者都有 AI；用同一任务核对连接器、来源权限及平台和模型费用。未实测成本优劣、可靠性或关闭浏览器后的执行。",
         "en": "Compare Make for visual cross-app scenarios and run-level credit attribution; evaluate Bardeen for web lead sourcing, AI qualification, and enriched exports. Bardeen steps can each accumulate credits by output row, enrichment is metered differently, and unused credits expire at the billing-period end: do not estimate usage from final leads alone. Make pauses scenarios when credits run out and rejects excess requests when the webhook queue is full; check retry and recovery paths first. Both offer AI. Pilot the same task to check connectors, source permissions, and platform and model charges. Relative cost, reliability, and execution with the browser closed have not been tested."
@@ -58,8 +58,8 @@ export const REVIEWED_TOOL_RELATIONSHIPS: Record<string, ReviewedToolRelationshi
     {
       "relatedToolSlug": "make",
       "relationshipType": "overlaps",
-      "reviewedAt": "2026-12-03",
-      "reviewDueAt": "2026-12-04",
+      "reviewedAt": "2026-12-04",
+      "reviewDueAt": "2026-12-10",
       "rationale": {
         "cn": "重视托管 scenario 画布及流程和 AI Agent 的运行级积分历史时比较 Make。Zapier 也有分支、AI 和运行记录；Next Gen/SDK 已自 12 月 1 日开始任务计费，但 Next Gen 逐运行任务数及平台外 SDK 逐脚本明细仍不可查，不能套用 Classic 的用量可见性。Make 积分到期、额度耗尽暂停及队列上限也影响恢复。先用同一流程核对连接器、账号、人工审核、失败恢复和平台及模型费用；未实测成本或可靠性。",
         "en": "Compare Make when a managed scenario canvas and run-level credit history for scenarios and AI agents matter. Zapier also offers branching, AI, and run records. Next Gen/SDK task billing has applied since December 1, but Next Gen per-run task counts and external SDK per-script breakdowns remain unavailable; do not assume Classic usage visibility carries over. Make credit expiry, exhaustion pauses, and queue limits also affect recovery. Pilot the same workflow to check connectors, accounts, human review, failure recovery, and platform and model charges; cost and reliability have not been tested."
@@ -68,8 +68,8 @@ export const REVIEWED_TOOL_RELATIONSHIPS: Record<string, ReviewedToolRelationshi
     {
       "relatedToolSlug": "activepieces",
       "relationshipType": "overlaps",
-      "reviewedAt": "2026-12-03",
-      "reviewDueAt": "2026-12-04",
+      "reviewedAt": "2026-12-04",
+      "reviewDueAt": "2026-12-05",
       "rationale": {
         "cn": "必须在自己的基础设施运行工作流时比较 Activepieces，先核对版本、许可及数据库、队列、升级和备份责任；不愿自管时评估托管 Zapier，Activepieces 也有托管云。两者都有流程与 AI/Agent，自托管核心不代表全部付费功能免费。Activepieces 免费积分现已统一按月刷新，API/MCP 套餐资格仍有官方跨页冲突；Zapier 的 Next Gen/SDK 任务计费已生效。用同一任务核对连接器权限、人工审核及平台和模型费用，未实测运维、成本或可靠性。",
         "en": "Compare Activepieces when workflows must run on your infrastructure, checking edition, license, and ownership of databases, queues, upgrades, and backups. Evaluate managed Zapier if you do not want to operate it; Activepieces also offers managed cloud. Both offer workflows and AI/agents, and a self-hosted core does not include every paid feature. Activepieces Free credits now consistently refresh monthly, while official API/MCP plan eligibility still conflicts. Zapier Next Gen/SDK task billing is now effective. Pilot the same task to check connector permissions, human review, and platform and model charges; operations, cost, and reliability have not been tested."
@@ -81,24 +81,24 @@ export const REVIEWED_TOOL_RELATIONSHIPS: Record<string, ReviewedToolRelationshi
   // Due review: AUTOMATION_DUE_REVIEW_2026-11-19_CN.md; shared AI/agent capabilities are not exclusive.
   activepieces: [
     {
-      relatedToolSlug: 'make',
-      relationshipType: 'overlaps',
-      reviewedAt: '2026-12-01',
-      reviewDueAt: '2026-12-04',
-      rationale: {
-        cn: '偏好 Make 的托管 scenario 画布与运行级用量历史时比较 Make；必须自行托管时，先核对 Activepieces 的版本范围和运维责任。两者都有流程、AI/Agent 与执行记录，不能把这些当成独有优势。Make 的 credits 在订阅期末到期，额度耗尽会暂停 scenario，webhook 队列满后拒绝超限请求；先用同一流程核对连接器、人工审核及恢复路径，并分开核算平台和模型费用。未实测成本或可靠性。',
-        en: 'Compare Make if you prefer its managed scenario canvas and run-level usage history. If self-hosting is required, check the Activepieces edition and operations ownership first. Both offer workflows, AI/agents, and execution records; these are not exclusive advantages. Make credits expire at the subscription-term end, exhausted credits pause scenarios, and a full webhook queue rejects excess requests. Pilot the same workflow to check connectors, human review, and recovery paths, separating platform and model charges. Cost and reliability have not been tested.',
-      },
+      "relatedToolSlug": "make",
+      "relationshipType": "overlaps",
+      "reviewedAt": "2026-12-04",
+      "reviewDueAt": "2026-12-05",
+      "rationale": {
+        "cn": "偏好 Make 的托管 scenario 画布与运行级用量历史时比较 Make；必须自行托管时，先核对 Activepieces 的版本范围和运维责任。两者都有流程、AI/Agent 与执行记录，不能把这些当成独有优势。Make 的 credits 在订阅期末到期，额度耗尽会暂停 scenario，webhook 队列满后拒绝超限请求；先用同一流程核对连接器、人工审核及恢复路径，并分开核算平台和模型费用。未实测成本或可靠性。",
+        "en": "Compare Make if you prefer its managed scenario canvas and run-level usage history. If self-hosting is required, check the Activepieces edition and operations ownership first. Both offer workflows, AI/agents, and execution records; these are not exclusive advantages. Make credits expire at the subscription-term end, exhausted credits pause scenarios, and a full webhook queue rejects excess requests. Pilot the same workflow to check connectors, human review, and recovery paths, separating platform and model charges. Cost and reliability have not been tested."
+      }
     },
     {
-      relatedToolSlug: 'gumloop',
-      relationshipType: 'overlaps',
-      reviewedAt: '2026-12-01',
-      reviewDueAt: '2026-12-04',
-      rationale: {
-        cn: '需要按连接器区分读取与写入/删除、配置逐工具允许/询问/拒绝规则时比较 Gumloop；其写入审批预设也覆盖未知风险工具，应先确认使用个人、团队还是 Agent 持有的账号。偏好先明确触发、分支、循环及关键审批点时评估 Activepieces 流程。两者都有 Agent 与人工审批，不是能力二选一。用同一任务核对账号权限、审批及模型、工具、计算和编排费用；未实测成本或可靠性，配置审批不等于无人监督保证。',
-        en: 'Compare Gumloop when you need connector read versus write/delete approval presets and per-tool allow/ask/deny rules. Its write-approval preset also covers unknown-risk tools; first check whether personal, team, or agent-owned accounts will be used. Evaluate Activepieces flows when you prefer explicit triggers, branches, loops, and key approval points. Both offer agents and human approvals, not mutually exclusive capabilities. Pilot the same task to check account permissions, approvals, and model, tool, compute, and orchestration charges. Cost and reliability have not been tested; configured approval does not guarantee safe unattended work.',
-      },
+      "relatedToolSlug": "gumloop",
+      "relationshipType": "overlaps",
+      "reviewedAt": "2026-12-04",
+      "reviewDueAt": "2026-12-05",
+      "rationale": {
+        "cn": "需要按连接器区分读取与写入/删除、配置逐工具允许/询问/拒绝规则时比较 Gumloop；其写入审批预设也覆盖未知风险工具，应先确认使用个人、团队还是 Agent 持有的账号。偏好先明确触发、分支、循环及关键审批点时评估 Activepieces 流程。两者都有 Agent 与人工审批，不是能力二选一。用同一任务核对账号权限、审批及模型、工具、计算和编排费用；未实测成本或可靠性，配置审批不等于无人监督保证。",
+        "en": "Compare Gumloop when you need connector read versus write/delete approval presets and per-tool allow/ask/deny rules. Its write-approval preset also covers unknown-risk tools; first check whether personal, team, or agent-owned accounts will be used. Evaluate Activepieces flows when you prefer explicit triggers, branches, loops, and key approval points. Both offer agents and human approvals, not mutually exclusive capabilities. Pilot the same task to check account permissions, approvals, and model, tool, compute, and orchestration charges. Cost and reliability have not been tested; configured approval does not guarantee safe unattended work."
+      }
     },
   ],
   // Due directional review Nov19: GUMLOOP_CONDITIONAL_COMPARISON_2026-11-12_CN.md.
@@ -106,8 +106,8 @@ export const REVIEWED_TOOL_RELATIONSHIPS: Record<string, ReviewedToolRelationshi
     {
       "relatedToolSlug": "make",
       "relationshipType": "overlaps",
-      "reviewedAt": "2026-12-03",
-      "reviewDueAt": "2026-12-04",
+      "reviewedAt": "2026-12-04",
+      "reviewDueAt": "2026-12-06",
       "rationale": {
         "cn": "偏好用 scenario 模块画布检查跨应用步骤和运行级用量历史时比较 Make；需要明确连接账号、读取与写入/删除审批预设及逐工具允许/询问/拒绝规则时评估 Gumloop，其写入审批预设也覆盖未知风险工具。两者都有流程与 AI/Agent，不是固定流程和 Agent 的二选一。Make 额度耗尽会暂停 scenario，webhook 队列满后拒绝超限请求；先核对失败恢复。用同一任务分开核算平台与模型费用，Gumloop 还涉及工具、计算及编排用量；未实测成本或可靠性。",
         "en": "Compare Make if you prefer a scenario module canvas for cross-app steps and run-level usage history. Evaluate Gumloop for explicit connected accounts, read versus write/delete approval presets, and per-tool allow/ask/deny rules; its write-approval preset also covers unknown-risk tools. Both offer workflows and AI/agents, not a choice between fixed flows and agents. Make pauses scenarios when credits run out and rejects excess requests when its webhook queue is full; check failure recovery first. Pilot the same task to separate platform and model charges; Gumloop also meters tool use, compute, and orchestration. Cost and reliability have not been tested."
@@ -128,46 +128,46 @@ export const REVIEWED_TOOL_RELATIONSHIPS: Record<string, ReviewedToolRelationshi
   // Official sources and rationale are recorded in PRODUCT_GROWTH_OPERATIONS_ACCEPTANCE_2026-11-12_CN.md.
   lindy: [
     {
-      relatedToolSlug: 'n8n',
-      relationshipType: 'overlaps',
-      reviewedAt: '2026-11-12',
-      reviewDueAt: '2026-11-26',
-      rationale: {
-        cn: '需要自行托管并维护工作流时比较 n8n；偏向委派团队任务时再评估 Lindy。先用相同任务核对集成、人工审核和运行成本。',
-        en: 'Compare n8n when you need to host and maintain workflows yourself; evaluate Lindy for delegated team tasks. Pilot the same task to check integrations, human review, and running cost.',
-      },
+      "relatedToolSlug": "n8n",
+      "relationshipType": "overlaps",
+      "reviewedAt": "2026-12-04",
+      "reviewDueAt": "2026-12-14",
+      "rationale": {
+        "cn": "必须自行托管工作流并承担数据库、队列、升级和备份责任时比较 n8n；偏好在团队频道或私聊委派研究、跟进和定时例行任务时继续评估 Lindy。两者都有 AI/Agent，工作入口与运维所有权才是取舍。n8n Community 不包含全部付费治理功能；面向外部客户搭建或操作工作流须另核许可，不能把可自托管理解为任意用途免费。Lindy 付费席位共用 credits，任务用量不固定，个人上限也不保证运行中任务立即停止。用同一任务核对连接权限、人工审核、失败恢复及平台、模型和运维费用；未实测成本或可靠性。",
+        "en": "Compare n8n when you must self-host workflows and own databases, queues, upgrades, and backups; evaluate Lindy for research, follow-up, and scheduled routines delegated in team channels or DMs. Both offer AI/agents; entry points and operations ownership are the trade-off. n8n Community does not include every paid governance feature, and workflows built or operated for outside clients require a separate license check: self-hosting does not mean every use is free. Lindy paid seats share credits, task usage varies, and a personal cap does not guarantee an immediate stop for a running task. Pilot the same job to check connection permissions, human review, failure recovery, and platform, model, and operations costs. Cost and reliability have not been tested."
+      }
     },
     {
-      relatedToolSlug: 'make',
-      relationshipType: 'overlaps',
-      reviewedAt: '2026-11-12',
-      reviewDueAt: '2026-11-26',
-      rationale: {
-        cn: '需要在可视化画布定义步骤和查看执行历史时比较 Make；需要委派团队任务时再评估 Lindy。两者都有 AI 能力，先核对控制方式和实际用量。',
-        en: 'Compare Make for defining steps on a visual canvas and inspecting execution history; evaluate Lindy for delegated team tasks. Both offer AI capabilities, so check control and actual usage on one task.',
-      },
+      "relatedToolSlug": "make",
+      "relationshipType": "overlaps",
+      "reviewedAt": "2026-12-04",
+      "reviewDueAt": "2026-12-11",
+      "rationale": {
+        "cn": "需要在托管 scenario 画布定义跨应用步骤并查看运行级积分历史时比较 Make；偏好在团队频道或私聊委派任务时评估 Lindy。两者都有流程、AI/Agent 和执行记录，不是独有能力。Make 的模块、模型用量与 Lindy 席位共享 credits 不能按相同单位直接比价；Make 额度耗尽会暂停 scenario，webhook 队列满后拒绝超限请求。Lindy 个人上限可能被运行中任务超出，充值不自动提高个人上限；暂停或过期任务须先查已完成步骤再重启。用同一任务核对账号、外部写入审批、恢复及实际总费用；未实测成本或可靠性。",
+        "en": "Compare Make for defining cross-app steps on a managed scenario canvas and inspecting run-level credit history; evaluate Lindy when you prefer delegating tasks in team channels or DMs. Both offer workflows, AI/agents, and execution records; these are not exclusive capabilities. Make module and model usage cannot be equated directly with Lindy seat-pooled credits. Make pauses scenarios when credits run out and rejects excess requests when the webhook queue is full. Lindy running tasks may exceed a personal cap, and top-ups do not automatically raise that cap; inspect completed steps before restarting a paused or expired task. Pilot the same job to check accounts, external-write approvals, recovery, and total charges. Cost and reliability have not been tested."
+      }
     },
   ],
   make: [
     {
-      relatedToolSlug: 'n8n',
-      relationshipType: 'overlaps',
-      reviewedAt: '2026-11-12',
-      reviewDueAt: '2026-11-26',
-      rationale: {
-        cn: '需要自行托管时比较 n8n，并计入部署和维护责任；留在 Make 时核对可视化流程、执行历史及所需集成。不要只按标价选择。',
-        en: 'Compare n8n when self-hosting is required, including deployment and maintenance work; for Make, check visual workflows, execution history, and required integrations. Do not choose on list price alone.',
-      },
+      "relatedToolSlug": "n8n",
+      "relationshipType": "overlaps",
+      "reviewedAt": "2026-12-04",
+      "reviewDueAt": "2026-12-11",
+      "rationale": {
+        "cn": "必须自行托管并掌握数据库、队列、升级和备份时比较 n8n，先核对版本及实际用途的许可；自托管核心不包含全部付费治理功能。希望使用托管 scenario 画布和运行级积分历史时继续评估 Make。两者都有流程与 AI/Agent，不能只比较首页标价。Make 的 Stop 要等待当前模块处理完全部 bundles，默认 webhook 200 仅表示入队接收，不代表后续操作完成；先确认已执行步骤，再重试或迁移。用同一任务分开核算平台、模型和运维费用，未实测成本、取消或失败恢复可靠性。",
+        "en": "Compare n8n when you must self-host and own databases, queues, upgrades, and backups, checking the edition and license for your actual use; a self-hosted core does not include every paid governance feature. Evaluate Make if you prefer a managed scenario canvas and run-level credit history. Both offer workflows and AI/agents, so do not compare headline prices alone. Make Stop waits for the current module to finish all its bundles, and a default webhook 200 means queue acceptance rather than completed downstream actions. Check completed steps before retrying or migrating. Pilot the same job and separate platform, model, and operations costs; cost, cancellation, and failure-recovery reliability have not been tested."
+      }
     },
     {
-      relatedToolSlug: 'lindy',
-      relationshipType: 'overlaps',
-      reviewedAt: '2026-11-12',
-      reviewDueAt: '2026-11-26',
-      rationale: {
-        cn: '偏向委派团队任务时比较 Lindy；需要在画布定义流程和查看执行历史时评估 Make。先核对人工审核、连接权限和同一任务的用量。',
-        en: 'Compare Lindy for delegated team tasks; evaluate Make for defining workflows on a canvas and inspecting run history. Check human review, connection permissions, and usage on the same task.',
-      },
+      "relatedToolSlug": "lindy",
+      "relationshipType": "overlaps",
+      "reviewedAt": "2026-12-04",
+      "reviewDueAt": "2026-12-11",
+      "rationale": {
+        "cn": "希望在团队频道或私聊委派研究、跟进和定时例行任务时比较 Lindy；偏好托管 scenario 画布与运行级用量归因时继续评估 Make。两者都有流程与 AI/Agent，工作入口与控制方式才是取舍，外部写入审批仍须按所选连接器核对。Lindy 付费席位共享 credits，个人上限可能被运行中任务超出，充值不自动提高个人上限；Make 也有积分到期、额度耗尽暂停、webhook 满队列拒绝和速率限制。先检查暂停或过期任务及已完成外部写入，再决定恢复或重跑，避免重复执行。用同一任务核对连接账号、外部写入审批及平台和模型总费用；未实测成本或可靠性。",
+        "en": "Compare Lindy when you prefer research, follow-up, and scheduled routines delegated in team channels or DMs; evaluate Make for a managed scenario canvas and run-level usage attribution. Both offer workflows and AI/agents; entry points and control are the trade-off, while external-write approvals still need checks for the chosen connectors. Lindy paid seats share credits, running tasks can exceed a personal cap, and top-ups do not automatically raise that cap. Make also has credit expiry, exhaustion pauses, full-webhook-queue rejection, and rate limits. Inspect paused or expired tasks and completed external writes before resuming or rerunning to avoid duplicate work. Pilot the same task to check connected accounts, external-write approvals, and total platform and model charges; cost and reliability have not been tested."
+      }
     },
   ],
   claude: [
