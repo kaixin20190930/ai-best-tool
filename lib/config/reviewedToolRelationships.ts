@@ -68,8 +68,8 @@ export const REVIEWED_TOOL_RELATIONSHIPS: Record<string, ReviewedToolRelationshi
     {
       "relatedToolSlug": "activepieces",
       "relationshipType": "overlaps",
-      "reviewedAt": "2026-12-04",
-      "reviewDueAt": "2026-12-05",
+      "reviewedAt": "2026-12-05",
+      "reviewDueAt": "2026-12-10",
       "rationale": {
         "cn": "必须在自己的基础设施运行工作流时比较 Activepieces，先核对版本、许可及数据库、队列、升级和备份责任；不愿自管时评估托管 Zapier，Activepieces 也有托管云。两者都有流程与 AI/Agent，自托管核心不代表全部付费功能免费。Activepieces 免费积分现已统一按月刷新，API/MCP 套餐资格仍有官方跨页冲突；Zapier 的 Next Gen/SDK 任务计费已生效。用同一任务核对连接器权限、人工审核及平台和模型费用，未实测运维、成本或可靠性。",
         "en": "Compare Activepieces when workflows must run on your infrastructure, checking edition, license, and ownership of databases, queues, upgrades, and backups. Evaluate managed Zapier if you do not want to operate it; Activepieces also offers managed cloud. Both offer workflows and AI/agents, and a self-hosted core does not include every paid feature. Activepieces Free credits now consistently refresh monthly, while official API/MCP plan eligibility still conflicts. Zapier Next Gen/SDK task billing is now effective. Pilot the same task to check connector permissions, human review, and platform and model charges; operations, cost, and reliability have not been tested."
@@ -83,8 +83,8 @@ export const REVIEWED_TOOL_RELATIONSHIPS: Record<string, ReviewedToolRelationshi
     {
       "relatedToolSlug": "make",
       "relationshipType": "overlaps",
-      "reviewedAt": "2026-12-04",
-      "reviewDueAt": "2026-12-05",
+      "reviewedAt": "2026-12-05",
+      "reviewDueAt": "2026-12-11",
       "rationale": {
         "cn": "偏好 Make 的托管 scenario 画布与运行级用量历史时比较 Make；必须自行托管时，先核对 Activepieces 的版本范围和运维责任。两者都有流程、AI/Agent 与执行记录，不能把这些当成独有优势。Make 的 credits 在订阅期末到期，额度耗尽会暂停 scenario，webhook 队列满后拒绝超限请求；先用同一流程核对连接器、人工审核及恢复路径，并分开核算平台和模型费用。未实测成本或可靠性。",
         "en": "Compare Make if you prefer its managed scenario canvas and run-level usage history. If self-hosting is required, check the Activepieces edition and operations ownership first. Both offer workflows, AI/agents, and execution records; these are not exclusive advantages. Make credits expire at the subscription-term end, exhausted credits pause scenarios, and a full webhook queue rejects excess requests. Pilot the same workflow to check connectors, human review, and recovery paths, separating platform and model charges. Cost and reliability have not been tested."
@@ -93,8 +93,8 @@ export const REVIEWED_TOOL_RELATIONSHIPS: Record<string, ReviewedToolRelationshi
     {
       "relatedToolSlug": "gumloop",
       "relationshipType": "overlaps",
-      "reviewedAt": "2026-12-04",
-      "reviewDueAt": "2026-12-05",
+      "reviewedAt": "2026-12-05",
+      "reviewDueAt": "2026-12-06",
       "rationale": {
         "cn": "需要按连接器区分读取与写入/删除、配置逐工具允许/询问/拒绝规则时比较 Gumloop；其写入审批预设也覆盖未知风险工具，应先确认使用个人、团队还是 Agent 持有的账号。偏好先明确触发、分支、循环及关键审批点时评估 Activepieces 流程。两者都有 Agent 与人工审批，不是能力二选一。用同一任务核对账号权限、审批及模型、工具、计算和编排费用；未实测成本或可靠性，配置审批不等于无人监督保证。",
         "en": "Compare Gumloop when you need connector read versus write/delete approval presets and per-tool allow/ask/deny rules. Its write-approval preset also covers unknown-risk tools; first check whether personal, team, or agent-owned accounts will be used. Evaluate Activepieces flows when you prefer explicit triggers, branches, loops, and key approval points. Both offer agents and human approvals, not mutually exclusive capabilities. Pilot the same task to check account permissions, approvals, and model, tool, compute, and orchestration charges. Cost and reliability have not been tested; configured approval does not guarantee safe unattended work."
