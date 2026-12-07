@@ -44,8 +44,8 @@ export const REVIEWED_TOOL_RELATIONSHIPS: Record<string, ReviewedToolRelationshi
     {
       "relatedToolSlug": "gumloop",
       "relationshipType": "overlaps",
-      "reviewedAt": "2026-12-03",
-      "reviewDueAt": "2026-12-06",
+      "reviewedAt": "2026-12-06",
+      "reviewDueAt": "2026-12-11",
       "rationale": {
         "cn": "跨应用研究及后续写入需要逐工具允许、询问或拒绝设置时比较 Gumloop，先确认个人、团队或 Agent 持有的连接账号；其写入审批预设也覆盖未知风险工具。重点是网页线索采集、筛选和补全导出时继续评估 Bardeen。两者都有 AI/Agent。Gumloop 用量涉及模型、工具调用、计算及编排费，不能与 Bardeen 动作输出行积分直接等量比较；用同一任务核对来源权限、审批及总费用。未实测准确率或无人值守可靠性，审批设置不等于安全保证。",
         "en": "Compare Gumloop when cross-app research and follow-up writes need per-tool allow, ask, or deny settings, first checking whether personal, team, or agent-owned accounts will be used. Its write-approval preset also covers unknown-risk tools. Evaluate Bardeen for web lead sourcing, qualification, and enriched exports. Both offer AI/agents. Gumloop usage includes models, tool calls, compute, and orchestration fees; do not equate it with Bardeen action-output-row credits. Pilot the same task to check source access, approvals, and total charges. Accuracy and unattended reliability have not been tested; approval settings are not a safety guarantee."
@@ -93,8 +93,8 @@ export const REVIEWED_TOOL_RELATIONSHIPS: Record<string, ReviewedToolRelationshi
     {
       "relatedToolSlug": "gumloop",
       "relationshipType": "overlaps",
-      "reviewedAt": "2026-12-05",
-      "reviewDueAt": "2026-12-06",
+      "reviewedAt": "2026-12-06",
+      "reviewDueAt": "2026-12-12",
       "rationale": {
         "cn": "需要按连接器区分读取与写入/删除、配置逐工具允许/询问/拒绝规则时比较 Gumloop；其写入审批预设也覆盖未知风险工具，应先确认使用个人、团队还是 Agent 持有的账号。偏好先明确触发、分支、循环及关键审批点时评估 Activepieces 流程。两者都有 Agent 与人工审批，不是能力二选一。用同一任务核对账号权限、审批及模型、工具、计算和编排费用；未实测成本或可靠性，配置审批不等于无人监督保证。",
         "en": "Compare Gumloop when you need connector read versus write/delete approval presets and per-tool allow/ask/deny rules. Its write-approval preset also covers unknown-risk tools; first check whether personal, team, or agent-owned accounts will be used. Evaluate Activepieces flows when you prefer explicit triggers, branches, loops, and key approval points. Both offer agents and human approvals, not mutually exclusive capabilities. Pilot the same task to check account permissions, approvals, and model, tool, compute, and orchestration charges. Cost and reliability have not been tested; configured approval does not guarantee safe unattended work."
@@ -106,8 +106,8 @@ export const REVIEWED_TOOL_RELATIONSHIPS: Record<string, ReviewedToolRelationshi
     {
       "relatedToolSlug": "make",
       "relationshipType": "overlaps",
-      "reviewedAt": "2026-12-04",
-      "reviewDueAt": "2026-12-06",
+      "reviewedAt": "2026-12-06",
+      "reviewDueAt": "2026-12-11",
       "rationale": {
         "cn": "偏好用 scenario 模块画布检查跨应用步骤和运行级用量历史时比较 Make；需要明确连接账号、读取与写入/删除审批预设及逐工具允许/询问/拒绝规则时评估 Gumloop，其写入审批预设也覆盖未知风险工具。两者都有流程与 AI/Agent，不是固定流程和 Agent 的二选一。Make 额度耗尽会暂停 scenario，webhook 队列满后拒绝超限请求；先核对失败恢复。用同一任务分开核算平台与模型费用，Gumloop 还涉及工具、计算及编排用量；未实测成本或可靠性。",
         "en": "Compare Make if you prefer a scenario module canvas for cross-app steps and run-level usage history. Evaluate Gumloop for explicit connected accounts, read versus write/delete approval presets, and per-tool allow/ask/deny rules; its write-approval preset also covers unknown-risk tools. Both offer workflows and AI/agents, not a choice between fixed flows and agents. Make pauses scenarios when credits run out and rejects excess requests when its webhook queue is full; check failure recovery first. Pilot the same task to separate platform and model charges; Gumloop also meters tool use, compute, and orchestration. Cost and reliability have not been tested."
@@ -116,8 +116,8 @@ export const REVIEWED_TOOL_RELATIONSHIPS: Record<string, ReviewedToolRelationshi
     {
       "relatedToolSlug": "lindy",
       "relationshipType": "overlaps",
-      "reviewedAt": "2026-12-03",
-      "reviewDueAt": "2026-12-06",
+      "reviewedAt": "2026-12-06",
+      "reviewDueAt": "2026-12-13",
       "rationale": {
         "cn": "希望在团队频道或私聊委派研究、跟进和定时例行任务时比较 Lindy；偏好明确设置连接器账号及逐工具允许/询问/拒绝规则时评估 Gumloop。两者都有 Agent 和审批，工作入口及控制粒度是比较维度，不是独有能力。Lindy 活跃付费席位共用 credits；个人用量上限不是运行中任务的严格止损，充值也不自动提高个人上限。先检查暂停或过期任务的状态再重启，避免重复执行。用同一任务核对外部写入审批及实际用量；试用、上限和审批均不保证长期免费、固定成本或无人监督安全。",
         "en": "Compare Lindy for research, follow-up, and scheduled routines delegated in team channels or DMs; evaluate Gumloop if explicit connector accounts and per-tool allow/ask/deny rules are your preference. Both offer agents and approvals; entry points and control granularity are comparison dimensions, not exclusive capabilities. Lindy active paid seats share credits; a personal cap is not a strict stop-loss for an in-progress task, and top-ups do not automatically raise that cap. Check paused or expired task status before restarting to avoid duplicate work. Pilot the same task to check external-write approvals and actual usage; trials, caps, and approval settings do not guarantee ongoing free use, fixed cost, or safe unattended work."

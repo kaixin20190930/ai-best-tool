@@ -46,7 +46,7 @@
     "gate": "R4 distribution decision and at least 14 days of valid signals; this does not block on-site evidence, comparison or recommendations"
   },
   "delivery": {
-    "updatedOn": "2026-12-05",
+    "updatedOn": "2026-12-07",
     "ownerAutomation": "ai-best-tool-cluster",
     "cooldownScope": "Only discretionary edits to the released paths; never a product-wide or cluster-wide stop",
     "items": [
@@ -119,7 +119,9 @@
           "https://aibesttool.com/cn/ai/moxion",
           "https://aibesttool.com/tw/ai/moxion"
         ],
-        "currentReviewAction": "Dec03 two current official sources checked. Moxion confirmed obsolete model entitlement corrected in four-language detail and matching limits; original exact-preimage contract realrollback/independentreadback/commit1/postcheck0. Same sole independent QA, once12 owner locale pages PASS full content/freshness/limitations/official links/canonical/noindex and original keylinks. Sigoo pricing remains unknown/null, not free; public vendor claims are not account tests. No new Tool/index/GSC/runtime change. NextDec17, original initial-publication fields remain historical."
+        "currentReviewAction": "Dec03 two current official sources checked. Moxion confirmed obsolete model entitlement corrected in four-language detail and matching limits; original exact-preimage contract realrollback/independentreadback/commit1/postcheck0. Same sole independent QA, once12 owner locale pages PASS full content/freshness/limitations/official links/canonical/noindex and original keylinks. Sigoo pricing remains unknown/null, not free; public vendor claims are not account tests. No new Tool/index/GSC/runtime change. NextDec17, original initial-publication fields remain historical.",
+        "indexAuthorizationStatus": "pending_external_change_review",
+        "indexAuthorizationNote": "Dec06 pre-batch sitemap added EN/CN Moxion and database showed continue_index before the Automation batch. No separate authorization/release entry is available in this chat ledger. Kept independent for owner clarification; ordinary Automation maintenance does not approve or alter Moxion."
       },
       {
         "id": "owner-catalog-rapcraft",
@@ -329,7 +331,11 @@
           "https://aibesttool.com/ai/bardeen",
           "https://aibesttool.com/cn/ai/bardeen",
           "https://aibesttool.com/tw/ai/bardeen"
-        ]
+        ],
+        "pendingReviewOn": "2026-12-06",
+        "pendingReviewStatus": "independent_qa_pass_pending_deployment",
+        "pendingReviewConfigSha256": "4afcc91c74bdf447a8bebb828e338b2ec2b9e2de9b4d120804434acf78577c18",
+        "pendingReviewAction": "Same exact four-relation config4afcc91c resumed Dec07 after sole QA corrected an overbroad cross-object Moxion dependency. Actual reviewed-at dates remain Dec06, sources and facts unchanged. Await exact production READY and once changed-locale acceptance; no repeated fact writes. Moxion authorization remains independently pending."
       },
       {
         "id": "bardeen-scheduled-new-tool",
@@ -539,7 +545,11 @@
           "https://aibesttool.com/ai/gumloop",
           "https://aibesttool.com/cn/ai/gumloop",
           "https://aibesttool.com/tw/ai/gumloop"
-        ]
+        ],
+        "pendingReviewOn": "2026-12-06",
+        "pendingReviewStatus": "independent_qa_pass_pending_deployment",
+        "pendingReviewConfigSha256": "4afcc91c74bdf447a8bebb828e338b2ec2b9e2de9b4d120804434acf78577c18",
+        "pendingReviewAction": "Same exact four-relation config4afcc91c resumed Dec07 after sole QA corrected an overbroad cross-object Moxion dependency. Actual reviewed-at dates remain Dec06, sources and facts unchanged. Await exact production READY and once changed-locale acceptance; no repeated fact writes. Moxion authorization remains independently pending."
       },
       {
         "id": "automation-conditional-comparison-manual-replay",
@@ -584,7 +594,11 @@
         "relationshipReviewedOn": {
           "make": "2026-12-05",
           "gumloop": "2026-12-05"
-        }
+        },
+        "pendingReviewOn": "2026-12-06",
+        "pendingReviewStatus": "independent_qa_pass_pending_deployment",
+        "pendingReviewConfigSha256": "4afcc91c74bdf447a8bebb828e338b2ec2b9e2de9b4d120804434acf78577c18",
+        "pendingReviewAction": "Same exact four-relation config4afcc91c resumed Dec07 after sole QA corrected an overbroad cross-object Moxion dependency. Actual reviewed-at dates remain Dec06, sources and facts unchanged. Await exact production READY and once changed-locale acceptance; no repeated fact writes. Moxion authorization remains independently pending."
       },
       {
         "id": "gumloop-updated-daily-manual-replay",
@@ -592,9 +606,9 @@
         "commit": "035ab9d0cc6ed9585be924df9ec6e80841974675",
         "monitorPublishedOn": "2026-11-12",
         "releasedOn": null,
-        "nextReviewDate": "2026-12-06",
-        "lastReviewedOn": "2026-11-29",
-        "latestMaintenanceCompletedOn": "2026-11-29",
+        "nextReviewDate": "2026-12-13",
+        "lastReviewedOn": "2026-12-06",
+        "latestMaintenanceCompletedOn": "2026-12-06",
         "latestMaintenanceProductionWrites": 1,
         "ownerAutomation": "ai-best-tool-cluster",
         "productionUrls": [
@@ -602,14 +616,16 @@
           "https://aibesttool.com/cn/ai/gumloop",
           "https://aibesttool.com/tw/ai/gumloop"
         ],
-        "latestMaintenanceArtifact": ".local/gsc/operations/gumloop-facts-2026-11-29.json",
+        "latestMaintenanceArtifact": ".local/gsc/operations/daily-maintenance-2026-12-06.json",
         "latestMaintenanceCommit": null,
-        "latestMaintenancePatchSha256": "488cd64f5f115abfdc753bc573e030949e34108e6e90ed5faa482fc3d1724558",
-        "currentReviewAction": "Nov26-due facts actually reviewed Nov29 against current official pricing and full Agent documentation: paid trial, model/tool/compute/orchestration costs, account selection and read versus write/delete/unknown-risk approval presets, Enterprise-specific deployment and Agent/legacy distinction. Existing body, six limits and pricing remain accurate; only original en/zh scoped freshness, maintenanceReview and nextDec06 updated. No rollover/overage claim inferred from FAQ headings, no account/checkout/reliability test. Same independent QA approved exact patch488cd64f; original generic fresh preflight0/realrollback0/commit1/postcheck0 and full protected postimage PASS. One actual EN/CN/TW sample passed full new freshness and original body/summary/title/pricing/limits/audiences, labelled primary official source, no404/selfcanonical/noindex and expired recommendations hidden; sitemap154 excluded. TW freshness retains existing English fallback. Pure database maintenance with no runtime or asset deployment; record commit reuses this acceptance. Two Gumloop recommendations remain Nov26 overdue/hidden and require their own actual review; other due tools, including n8n Nov29, remain with the same daily owner. No intake/index/relationship/GSC/build/TypeScript/full tests or new automation. Original creation fields below remain historical.",
+        "latestMaintenancePatchSha256": "1d00b8f5a6ec920daddc5434116dd891b2b2af24a5047bb4f8c26cd43412d50f",
+        "currentReviewAction": "Dec06 actual two-official-source facts reviewed and sole independent QA_PASS, original generic rollback0/commit1/postcheck0 completed once; current freshness/maintenance/date only, nextDec13. Once three locale full content/limits/pricing/boundary checks PASS with original Dec06 samples. Initial fixed154 count FAIL and old HOLD retained; same QA Dec07 clarified unrelated preexisting Moxion expansion does not block this ordinary scoped maintenance. Current facts input semantically unchanged; no second write or source fetch. Full global index approval and Moxion release are not claimed.",
         "toolId": "9e1d9c9c-f26e-4f98-a28e-f3547bbac2f2",
         "candidateId": "03cca389-cce1-43bc-ad1f-84e41a2e6047",
         "artifact": "docs/DAILY_GUMLOOP_DELIVERY_AND_CATCHUP_2026-11-12_CN.md",
-        "nextAction": "Completed: current five-source evidence and trilingual content, one independent object-bound QA, owned media deployed, generic enqueue/import/tool rollback-commit-postcheck and zero-write replay. One actual EN/CN/TW acceptance passed title/summary/all limits/media SHA and editorial labeling/official destination/self-canonical/noindex/sitemap0; protected content and candidate unchanged. Do not enqueue or commit again. This proves explicit manual execution of the updated daily prompt, not first scheduled-trigger proof. Review on 2026-11-19 via existing daily owner. No index release/D+ clock, market or Task/Fit approval."
+        "nextAction": "Completed: current five-source evidence and trilingual content, one independent object-bound QA, owned media deployed, generic enqueue/import/tool rollback-commit-postcheck and zero-write replay. One actual EN/CN/TW acceptance passed title/summary/all limits/media SHA and editorial labeling/official destination/self-canonical/noindex/sitemap0; protected content and candidate unchanged. Do not enqueue or commit again. This proves explicit manual execution of the updated daily prompt, not first scheduled-trigger proof. Review on 2026-11-19 via existing daily owner. No index release/D+ clock, market or Task/Fit approval.",
+        "latestMaintenanceWrites": 1,
+        "latestMaintenanceStatus": "scoped_content_verified"
       },
       {
         "id": "make-freshness-catch-up",
