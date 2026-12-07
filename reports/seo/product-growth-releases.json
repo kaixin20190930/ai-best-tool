@@ -51,6 +51,43 @@
     "cooldownScope": "Only discretionary edits to the released paths; never a product-wide or cluster-wide stop",
     "items": [
       {
+        "id": "qoder-manual-full-delivery",
+        "deliveryType": "new_tool",
+        "status": "production_verified",
+        "ownerAutomation": "ai-best-tool-cluster",
+        "trigger": {
+          "kind": "manual_user_replay",
+          "requestedOn": "2026-12-07",
+          "automationId": "ai-best-tool-cluster"
+        },
+        "toolId": "c85f987f-a561-47c5-91e0-c61e0bc44cd7",
+        "candidateId": "26f6e7eb-925f-43fa-80f5-2ed9f4c27b5a",
+        "completedOn": "2026-12-07",
+        "monitorPublishedOn": "2026-12-07",
+        "publishedAt": "2026-12-07T12:21:21.529768+00:00",
+        "acceptedAt": "2026-12-07T12:21:47.442Z",
+        "releasedOn": null,
+        "nextReviewDate": "2026-12-14",
+        "productionUrls": [
+          "https://aibesttool.com/ai/qoder",
+          "https://aibesttool.com/cn/ai/qoder",
+          "https://aibesttool.com/tw/ai/qoder"
+        ],
+        "assetCommit": "8de5eb9ba2cd68db5a1c977382c38d1f8a303a14",
+        "deploymentId": "dpl_7bf2UUUZWRRJwHDb3QcRXbBtqiFc",
+        "contentSelectionHash": "38affb531bff497396e836bae537724310af8e8942f6db395bd28fba3805571a",
+        "productionWrites": 5,
+        "writeBreakdown": {
+          "enqueue": 1,
+          "draftImport": 3,
+          "monitorPublication": 1,
+          "postchecks": 0,
+          "idempotentReplay": 0
+        },
+        "artifact": ".local/gsc/operations/qoder-manual-delivery-2026-12-07.json",
+        "currentReviewAction": "Manual replay of updated weekly5–7 intake: production identity dedupe clear, one Qoder platform/family entity with client-specific limits. Five complementary readable official sources support full EN/CN/TW content, credit/plan/expiry/privacy and untested boundaries; pricing JS shell excluded. Sole current independent QA binds exact real draft/admin/selection/media/preimage. Existing generic enqueue/import/tool realrollback/commit/postcheck complete, publication replay0. Static editorial cover exact deployed READY and real200/SHA; once three public locale samples PASS complete body/audiences/sixlimits/pricing/official links/editorial labelalt/no404/selfcanonical/noindex. Full sitemap156 set unchanged, new Tool excluded; market/index/TaskFit/relationships not approved. Counts as one newly public, production-accepted Tool this week; not Google growth or first scheduled-trigger proof. Existing daily owner reviewsDec14."
+      },
+      {
         "id": "automation-due-review-scheduled-2026-11-19",
         "status": "production_verified",
         "commit": "402606883610a9cbb57ef6f9dfbfca7b0c80101d",
