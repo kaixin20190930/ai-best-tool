@@ -51,6 +51,43 @@
     "cooldownScope": "Only discretionary edits to the released paths; never a product-wide or cluster-wide stop",
     "items": [
       {
+        "id": "tripo-scheduled-full-delivery",
+        "deliveryType": "new_tool",
+        "status": "production_verified",
+        "ownerAutomation": "ai-best-tool-cluster",
+        "trigger": {
+          "kind": "scheduled_heartbeat",
+          "automationId": "ai-best-tool-cluster",
+          "triggeredAt": "2026-12-08T09:02:01.409Z"
+        },
+        "toolId": "6d1ccd23-0f74-4b4c-8ba6-4435b56842dc",
+        "candidateId": "c128603e-046c-4e3c-9387-66fee18700c0",
+        "completedOn": "2026-12-08",
+        "monitorPublishedOn": "2026-12-08",
+        "publishedAt": "2026-12-08T09:12:54.040985+00:00",
+        "acceptedAt": "2026-12-08T09:13:10.722685+00:00",
+        "releasedOn": null,
+        "nextReviewDate": "2026-12-15",
+        "productionUrls": [
+          "https://aibesttool.com/ai/tripo-ai",
+          "https://aibesttool.com/cn/ai/tripo-ai",
+          "https://aibesttool.com/tw/ai/tripo-ai"
+        ],
+        "assetCommit": "5d2e401de7b750bb9a41cf0223b51bfb11ea28db",
+        "deploymentId": "dpl_8NsvHmzqeuQgBHmzyFzQbkJgAWtw",
+        "contentSelectionHash": "5494298b4befe997af4d23daf1727664a3396ac22b0bb92ad9bdf3cfd8e5c9f7",
+        "productionWrites": 5,
+        "writeBreakdown": {
+          "enqueue": 1,
+          "draftImport": 3,
+          "monitorPublication": 1,
+          "postchecks": 0,
+          "idempotentReplay": 0
+        },
+        "artifact": ".local/gsc/operations/daily-catalog-tripo-2026-12-08.json",
+        "currentReviewAction": "Dec08 scheduled new-product delivery complete: one Tripo AI family, identity dedupe clear, six current official sources and full EN/CN/TW editorial content. Free commercial rights, export-count and batch-export source conflicts explicitly retained; annual-equivalent pricing and Studio/API credits distinguished, no hands-on claims. One object/preimage/hash-bound independent QA; original generic real-rollback/commit/postcheck/replay complete, exact cover production READY. Once actual three-language full-content/link/media/canonical/noindex acceptance PASS, sitemap156 set unchanged and new Tool excluded. Counts once as a newly public accepted Tool, not index release or growth; actual fact review Dec15 via existing daily owner."
+      },
+      {
         "id": "qoder-manual-full-delivery",
         "deliveryType": "new_tool",
         "status": "production_verified",
