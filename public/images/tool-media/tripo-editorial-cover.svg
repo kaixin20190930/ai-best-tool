@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
+  <title id="title">From an idea to a reviewed 3D asset</title>
+  <desc id="desc">Original editorial diagram showing input, a conceptual mesh and export review. No vendor logo, product interface, generated model sample or screenshot is depicted.</desc>
+  <rect width="1200" height="675" rx="32" fill="#182334"/>
+  <text x="76" y="100" fill="#f2f5fa" font-family="sans-serif" font-size="38" font-weight="700">An idea. A mesh. A careful handoff.</text>
+  <text x="76" y="148" fill="#b9c9df" font-family="sans-serif" font-size="22">Check the model, export format and usage rights.</text>
+  <path d="M290 330H445M705 330H860" stroke="#9ebae9" stroke-width="6" fill="none"/>
+  <rect x="76" y="245" width="214" height="170" rx="20" fill="#30425e"/>
+  <rect x="445" y="245" width="260" height="170" rx="20" fill="#30425e"/>
+  <rect x="860" y="245" width="264" height="170" rx="20" fill="#30425e"/>
+  <text x="111" y="342" fill="#f2f5fa" font-family="sans-serif" font-size="26">Text / image</text>
+  <path d="M575 272L624 299L624 353L575 380L526 353L526 299Z M526 299L575 326L624 299 M575 326V380 M575 272V326" stroke="#c5d7f2" stroke-width="3" fill="none"/>
+  <text x="884" y="342" fill="#f2f5fa" font-family="sans-serif" font-size="25">Inspect / export</text>
+  <text x="76" y="528" fill="#f2f5fa" font-family="sans-serif" font-size="26">A generated asset still needs a geometry and rights check.</text>
+  <text x="76" y="577" fill="#b9c9df" font-family="sans-serif" font-size="22">Model access, credits and export permission are separate.</text>
+  <text x="76" y="628" fill="#9fb2cd" font-family="sans-serif" font-size="16">AI Best Tool original editorial illustration · Not a product screenshot</text>
+</svg>
