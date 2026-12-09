@@ -46,10 +46,47 @@
     "gate": "R4 distribution decision and at least 14 days of valid signals; this does not block on-site evidence, comparison or recommendations"
   },
   "delivery": {
-    "updatedOn": "2026-12-07",
+    "updatedOn": "2026-12-09",
     "ownerAutomation": "ai-best-tool-cluster",
     "cooldownScope": "Only discretionary edits to the released paths; never a product-wide or cluster-wide stop",
     "items": [
+      {
+        "id": "higgsfield-scheduled-full-delivery",
+        "deliveryType": "new_tool",
+        "status": "production_verified",
+        "ownerAutomation": "ai-best-tool-cluster",
+        "trigger": {
+          "kind": "scheduled_heartbeat",
+          "automationId": "ai-best-tool-cluster",
+          "triggeredAt": "2026-12-09T08:59:18.269Z"
+        },
+        "toolId": "95a5d75a-68a3-429c-90eb-337adac04001",
+        "candidateId": "cb5f89f5-2422-42af-ae23-208228dbfcad",
+        "completedOn": "2026-12-09",
+        "monitorPublishedOn": "2026-12-09",
+        "publishedAt": "2026-12-09T12:00:54.676600+00:00",
+        "acceptedAt": "2026-12-09T12:01:10.909225+00:00",
+        "releasedOn": null,
+        "nextReviewDate": "2026-12-16",
+        "productionUrls": [
+          "https://aibesttool.com/ai/higgsfield",
+          "https://aibesttool.com/cn/ai/higgsfield",
+          "https://aibesttool.com/tw/ai/higgsfield"
+        ],
+        "assetCommit": "19fe1435e734ffefb39da34d0d9edf106ad3547a",
+        "deploymentId": "dpl_AAXcU5GUcCudh78Dkt4QeYm4jKHg",
+        "contentSelectionHash": "5ca8f0fbf074dc475265a63e23fda9111e60ce2746737852d2a4ac4591fba3c1",
+        "productionWrites": 5,
+        "writeBreakdown": {
+          "enqueue": 1,
+          "draftImport": 3,
+          "monitorPublication": 1,
+          "postchecks": 0,
+          "idempotentReplay": 0
+        },
+        "artifact": ".local/gsc/operations/daily-catalog-higgsfield-2026-12-09.json",
+        "currentReviewAction": "Dec09 scheduled Higgsfield delivery complete: one platform entity, current Tool/candidate dedupe clear, three complementary official sources and full EN/CN/TW editorial. Free0 monthly credits, billing periods, selected-model/web/term Unlimited restrictions and input/portrait/third-party rights conditions disclosed; no hands-on quality or cost guarantee. One exact-object independent QA and original generic real-rollback/commit/postcheck/zero-write replay; exact cover deployment READY. Once actual three-language full-content/link/media/selfcanonical/noindex acceptance PASS, sitemap156 set unchanged and new Tool excluded. Counts once as a newly public accepted Tool, not index release/growth; actual fact reviewDec16 via existing daily owner."
+      },
       {
         "id": "tripo-scheduled-full-delivery",
         "deliveryType": "new_tool",
