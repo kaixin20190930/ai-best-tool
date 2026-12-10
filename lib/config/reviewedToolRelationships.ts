@@ -58,8 +58,8 @@ export const REVIEWED_TOOL_RELATIONSHIPS: Record<string, ReviewedToolRelationshi
     {
       "relatedToolSlug": "make",
       "relationshipType": "overlaps",
-      "reviewedAt": "2026-12-04",
-      "reviewDueAt": "2026-12-10",
+      "reviewedAt": "2026-12-10",
+      "reviewDueAt": "2026-12-11",
       "rationale": {
         "cn": "重视托管 scenario 画布及流程和 AI Agent 的运行级积分历史时比较 Make。Zapier 也有分支、AI 和运行记录；Next Gen/SDK 已自 12 月 1 日开始任务计费，但 Next Gen 逐运行任务数及平台外 SDK 逐脚本明细仍不可查，不能套用 Classic 的用量可见性。Make 积分到期、额度耗尽暂停及队列上限也影响恢复。先用同一流程核对连接器、账号、人工审核、失败恢复和平台及模型费用；未实测成本或可靠性。",
         "en": "Compare Make when a managed scenario canvas and run-level credit history for scenarios and AI agents matter. Zapier also offers branching, AI, and run records. Next Gen/SDK task billing has applied since December 1, but Next Gen per-run task counts and external SDK per-script breakdowns remain unavailable; do not assume Classic usage visibility carries over. Make credit expiry, exhaustion pauses, and queue limits also affect recovery. Pilot the same workflow to check connectors, accounts, human review, failure recovery, and platform and model charges; cost and reliability have not been tested."
@@ -68,8 +68,8 @@ export const REVIEWED_TOOL_RELATIONSHIPS: Record<string, ReviewedToolRelationshi
     {
       "relatedToolSlug": "activepieces",
       "relationshipType": "overlaps",
-      "reviewedAt": "2026-12-05",
-      "reviewDueAt": "2026-12-10",
+      "reviewedAt": "2026-12-10",
+      "reviewDueAt": "2026-12-12",
       "rationale": {
         "cn": "必须在自己的基础设施运行工作流时比较 Activepieces，先核对版本、许可及数据库、队列、升级和备份责任；不愿自管时评估托管 Zapier，Activepieces 也有托管云。两者都有流程与 AI/Agent，自托管核心不代表全部付费功能免费。Activepieces 免费积分现已统一按月刷新，API/MCP 套餐资格仍有官方跨页冲突；Zapier 的 Next Gen/SDK 任务计费已生效。用同一任务核对连接器权限、人工审核及平台和模型费用，未实测运维、成本或可靠性。",
         "en": "Compare Activepieces when workflows must run on your infrastructure, checking edition, license, and ownership of databases, queues, upgrades, and backups. Evaluate managed Zapier if you do not want to operate it; Activepieces also offers managed cloud. Both offer workflows and AI/agents, and a self-hosted core does not include every paid feature. Activepieces Free credits now consistently refresh monthly, while official API/MCP plan eligibility still conflicts. Zapier Next Gen/SDK task billing is now effective. Pilot the same task to check connector permissions, human review, and platform and model charges; operations, cost, and reliability have not been tested."
