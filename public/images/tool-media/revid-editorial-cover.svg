@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
+  <title id="title">Video workflow: source, video draft, review and publish</title>
+  <desc id="desc">Original editorial diagram showing permitted source material and a creative brief becoming a video draft, followed by human review and a publishing decision. No vendor logo, product interface, screenshot or generated product sample is depicted.</desc>
+  <rect width="1200" height="675" rx="32" fill="#182334"/>
+  <text x="76" y="100" fill="#f2f5fa" font-family="sans-serif" font-size="38" font-weight="700">From creative brief to reviewed video</text>
+  <text x="76" y="148" fill="#b9c9df" font-family="sans-serif" font-size="22">Generation, editing and publishing need distinct checks</text>
+  <path d="M320 330H448M718 330H846" stroke="#9ebae9" stroke-width="6" fill="none"/>
+  <rect x="76" y="245" width="244" height="170" rx="20" fill="#30425e"/>
+  <rect x="448" y="245" width="270" height="170" rx="20" fill="#30425e"/>
+  <rect x="846" y="245" width="278" height="170" rx="20" fill="#30425e"/>
+  <text x="106" y="312" fill="#f2f5fa" font-family="sans-serif" font-size="26" font-weight="700">Source + brief</text>
+  <text x="106" y="354" fill="#b9c9df" font-family="sans-serif" font-size="20">Permissions + budget</text>
+  <text x="478" y="312" fill="#f2f5fa" font-family="sans-serif" font-size="26" font-weight="700">Video draft</text>
+  <text x="478" y="354" fill="#b9c9df" font-family="sans-serif" font-size="20">Generate / edit</text>
+  <text x="876" y="312" fill="#f2f5fa" font-family="sans-serif" font-size="26" font-weight="700">Review + publish</text>
+  <text x="876" y="354" fill="#b9c9df" font-family="sans-serif" font-size="20">Quality + destination</text>
+  <text x="76" y="528" fill="#d5e0ee" font-family="sans-serif" font-size="26">A generated video does not guarantee reach or engagement.</text>
+  <text x="76" y="577" fill="#b9c9df" font-family="sans-serif" font-size="22">Check credit costs, project visibility and channel permissions.</text>
+  <text x="76" y="628" fill="#9fb2cd" font-family="sans-serif" font-size="16">AI Best Tool original editorial illustration · Not a product screenshot</text>
+</svg>
