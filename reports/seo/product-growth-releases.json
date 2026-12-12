@@ -46,10 +46,47 @@
     "gate": "R4 distribution decision and at least 14 days of valid signals; this does not block on-site evidence, comparison or recommendations"
   },
   "delivery": {
-    "updatedOn": "2026-12-11",
+    "updatedOn": "2026-12-12",
     "ownerAutomation": "ai-best-tool-cluster",
     "cooldownScope": "Only discretionary edits to the released paths; never a product-wide or cluster-wide stop",
     "items": [
+      {
+        "id": "revid-scheduled-full-delivery",
+        "deliveryType": "new_tool",
+        "status": "production_verified",
+        "ownerAutomation": "ai-best-tool-cluster",
+        "trigger": {
+          "kind": "scheduled_heartbeat",
+          "automationId": "ai-best-tool-cluster",
+          "triggeredAt": "2026-12-12T09:00:15.873Z"
+        },
+        "toolId": "c7438041-8f24-4c55-b157-1d6b5fe884b7",
+        "candidateId": "2cf0faf0-58dd-4e8d-bf68-8f1857290ea2",
+        "completedOn": "2026-12-12",
+        "monitorPublishedOn": "2026-12-12",
+        "publishedAt": "2026-12-12T09:12:25.306295+00:00",
+        "acceptedAt": "2026-12-12T09:13:58.197971+00:00",
+        "releasedOn": null,
+        "nextReviewDate": "2026-12-19",
+        "productionUrls": [
+          "https://aibesttool.com/ai/revid-ai",
+          "https://aibesttool.com/cn/ai/revid-ai",
+          "https://aibesttool.com/tw/ai/revid-ai"
+        ],
+        "assetCommit": "cc7ea59247b7d5c21cde73ba6e9e40e351bbca80",
+        "deploymentId": "dpl_3sShqrfMQjKhDpVVpj8MFvjjNqPj",
+        "contentSelectionHash": "c7b645ca6ea548e756f0238594d85f001b1fe093793793be99a36f39bc2d2976",
+        "productionWrites": 5,
+        "writeBreakdown": {
+          "enqueue": 1,
+          "draftImport": 3,
+          "monitorPublication": 1,
+          "postchecks": 0,
+          "idempotentReplay": 0
+        },
+        "artifact": ".local/gsc/operations/daily-delivery-2026-12-12.json",
+        "currentReviewAction": "Dec12 Revid AI complete after Krea legacy-intake hold: real three-language video-workflow content and original editorial cover; paid main access/limited trial, monthly credits, active-plan export/API, project visibility and rights limits explicit. Same sole final QA and original controlled intake/import/publication/realrollback/postcheck/zero-write replay PASS. Once three-language actual content/source/cover/canonical/noindex acceptance, sitemap156 unchanged/excluded. Next actual fact reviewDec19; counts one newly public Tool, not indexing or search growth."
+      },
       {
         "id": "solvely-scheduled-full-delivery",
         "deliveryType": "new_tool",
@@ -240,13 +277,13 @@
         "status": "production_verified",
         "commit": "402606883610a9cbb57ef6f9dfbfca7b0c80101d",
         "completedOn": "2026-11-19",
-        "nextReviewDate": "2026-12-12",
+        "nextReviewDate": "2026-12-13",
         "supersededByLatestObjectReviews": [
           "activepieces-manual-creation-review",
           "gumloop-updated-daily-manual-replay",
           "automation-conditional-comparison-manual-replay"
         ],
-        "currentReviewAction": "Historical combined Nov19 unit is superseded; do not replay. Current MakefactsDec11/nextDec18, APfactsDec05/nextDec12, GLfactsDec06/nextDec13. AP→Make actualDec11/nextDec12, AP→Gumloop previousDec06/nextDec12. Follow current per-object delivery and actually due full review; old combined marker is not a new job.",
+        "currentReviewAction": "Historical combined Nov19 unit superseded; never replay whole batch. Current APfactsDec12/nextDec19, MakefactsDec11/nextDec18, GLfactsDec06/nextDec13. AP→Make actualDec12/nextDec18, AP→Gumloop actualDec12/nextDec13. Follow latest per-object facts/reasons.",
         "ownerAutomation": "ai-best-tool-cluster",
         "artifact": "docs/AUTOMATION_DUE_REVIEW_2026-11-19_CN.md",
         "trigger": {
@@ -601,16 +638,16 @@
         "id": "zapier-conditional-comparison-scheduled",
         "status": "production_verified",
         "reviewStatus": "reviewed_production_verified",
-        "lastReviewedOn": "2026-12-11",
-        "latestReviewCompletedOn": "2026-12-11",
-        "latestReviewCommit": "af1cd6678b09d7d951b5c7f22513c3846f1471a1",
-        "latestReviewDeploymentId": "dpl_2uxRqT78u7FZvngLvTZurEWciiG1",
-        "latestReviewArtifact": ".local/gsc/operations/daily-delivery-2026-12-11.json",
-        "currentReviewAction": "Dec11 due directional reasons actually reviewed using current facts and valid support evidence; accurate text/non-due definitions protected. Same sole QA, exact af1cd667 READY and affected three-language native links/full reasons/boundary acceptance PASS; original audience-verifier FAIL corrected offline under same QA, no resample. No Tool/Research/index write; per-relation dates below, earliest 2026-12-12.",
+        "lastReviewedOn": "2026-12-12",
+        "latestReviewCompletedOn": "2026-12-12",
+        "latestReviewCommit": "d7bddce6734f83dcaa6ab261df25aa227153e369",
+        "latestReviewDeploymentId": "dpl_FsqrFBKbX1SjnPyLMDaKGXhJ5NUw",
+        "latestReviewArtifact": ".local/gsc/operations/daily-delivery-2026-12-12.json",
+        "currentReviewAction": "Dec12 AP→Make/Gumloop and Zapier→AP due directional reasons actually reviewed with current AP facts and valid original support evidence; accurate text and non-due Zapier→Make protected. Only6dates changed. Same sole QA, exact d7bddce6 production READY, once6main locale full content/native full reasons and6same-day Make/GL support reuse PASS, complete sitemap156 set unchanged. TW existing English reason fallback retained; next per-relation dates below, no Tool/Research/index write.",
         "commit": "7383792958b78659af6badb685b871923d258989",
         "preparedOn": "2026-11-14",
         "lastAttemptAt": "2026-11-15T12:24:00.732Z",
-        "nextReviewDate": "2026-12-12",
+        "nextReviewDate": "2026-12-17",
         "toolId": "342075a5-bc38-42e4-b26e-6c01efc318b9",
         "relatedToolSlugs": [
           "make",
@@ -637,7 +674,7 @@
           "make": "2026-12-11",
           "activepieces": "2026-12-12"
         },
-        "currentContentCommit": "af1cd6678b09d7d951b5c7f22513c3846f1471a1",
+        "currentContentCommit": "d7bddce6734f83dcaa6ab261df25aa227153e369",
         "currentDeployment": "dpl_72P3NruWJm9s8AV5BTa2NTDGmq5R",
         "latestProductionWrites": 0,
         "verifiedUrls": [
@@ -650,11 +687,11 @@
           "activepieces": "2026-12-10"
         },
         "latestReviewProductionWrites": 0,
-        "latestReviewAcceptedAt": "2026-12-11T12:06:34.052645+00:00",
+        "latestReviewAcceptedAt": "2026-12-12T09:13:58.197971+00:00",
         "reviewedRelations": {
           "zapier": {
             "make": "2026-12-17",
-            "activepieces": "2026-12-12"
+            "activepieces": "2026-12-17"
           }
         }
       },
@@ -770,9 +807,9 @@
         "status": "production_verified",
         "commit": "a6cbc3d9e4d9c1e3d2c28509635bd95a52dd9d6d",
         "completedOn": "2026-11-12",
-        "nextReviewDate": "2026-12-12",
-        "lastReviewedOn": "2026-12-11",
-        "latestReviewCompletedOn": "2026-12-11",
+        "nextReviewDate": "2026-12-13",
+        "lastReviewedOn": "2026-12-12",
+        "latestReviewCompletedOn": "2026-12-12",
         "ownerAutomation": "ai-best-tool-cluster",
         "latestReviewProductionWrites": 0,
         "productionUrls": [
@@ -781,10 +818,10 @@
           "https://aibesttool.com/tw/ai/activepieces"
         ],
         "reviewStatus": "reviewed_production_verified",
-        "latestReviewArtifact": ".local/gsc/operations/daily-delivery-2026-12-11.json",
-        "latestReviewCommit": "af1cd6678b09d7d951b5c7f22513c3846f1471a1",
-        "latestReviewDeploymentId": "dpl_2uxRqT78u7FZvngLvTZurEWciiG1",
-        "currentReviewAction": "Dec11 due directional reasons actually reviewed using current facts and valid support evidence; accurate text/non-due definitions protected. Same sole QA, exact af1cd667 READY and affected three-language native links/full reasons/boundary acceptance PASS; original audience-verifier FAIL corrected offline under same QA, no resample. No Tool/Research/index write; per-relation dates below, earliest 2026-12-12.",
+        "latestReviewArtifact": ".local/gsc/operations/daily-delivery-2026-12-12.json",
+        "latestReviewCommit": "d7bddce6734f83dcaa6ab261df25aa227153e369",
+        "latestReviewDeploymentId": "dpl_FsqrFBKbX1SjnPyLMDaKGXhJ5NUw",
+        "currentReviewAction": "Dec12 AP→Make/Gumloop and Zapier→AP due directional reasons actually reviewed with current AP facts and valid original support evidence; accurate text and non-due Zapier→Make protected. Only6dates changed. Same sole QA, exact d7bddce6 production READY, once6main locale full content/native full reasons and6same-day Make/GL support reuse PASS, complete sitemap156 set unchanged. TW existing English reason fallback retained; next per-relation dates below, no Tool/Research/index write.",
         "toolId": "7d89de9d-8281-4b93-bff7-0d1bf299388e",
         "relatedToolSlugs": [
           "make",
@@ -796,7 +833,7 @@
           "make": "2026-12-11",
           "gumloop": "2026-12-12"
         },
-        "currentContentCommit": "af1cd6678b09d7d951b5c7f22513c3846f1471a1",
+        "currentContentCommit": "d7bddce6734f83dcaa6ab261df25aa227153e369",
         "currentDeployment": "dpl_FZ9F5Gku5DNcSMxhNxdejmd4ec9m",
         "latestProductionWrites": 0,
         "verifiedUrls": [
@@ -809,11 +846,11 @@
           "make": "2026-12-05",
           "gumloop": "2026-12-06"
         },
-        "latestReviewAcceptedAt": "2026-12-11T12:06:34.052645+00:00",
+        "latestReviewAcceptedAt": "2026-12-12T09:13:58.197971+00:00",
         "reviewedRelations": {
           "activepieces": {
-            "make": "2026-12-12",
-            "gumloop": "2026-12-12"
+            "make": "2026-12-18",
+            "gumloop": "2026-12-13"
           }
         }
       },
@@ -875,9 +912,9 @@
         "commit": "4b8f3fedca68b7ba34e9f2aa74c2b8ee6d4467fe",
         "monitorPublishedOn": "2026-11-12",
         "releasedOn": null,
-        "nextReviewDate": "2026-12-12",
-        "lastReviewedOn": "2026-12-05",
-        "latestMaintenanceCompletedOn": "2026-12-05",
+        "nextReviewDate": "2026-12-19",
+        "lastReviewedOn": "2026-12-12",
+        "latestMaintenanceCompletedOn": "2026-12-12",
         "latestMaintenanceProductionWrites": 1,
         "ownerAutomation": "ai-best-tool-cluster",
         "productionUrls": [
@@ -885,16 +922,17 @@
           "https://aibesttool.com/cn/ai/activepieces",
           "https://aibesttool.com/tw/ai/activepieces"
         ],
-        "latestMaintenanceArtifact": ".local/gsc/operations/daily-maintenance-2026-12-05.json",
+        "latestMaintenanceArtifact": ".local/gsc/operations/daily-delivery-2026-12-12.json",
         "latestMaintenanceCommit": null,
         "latestMaintenancePatchSha256": "7482af5377cbf56e7946691ca9c349201408eb116c9779ee912cf5048b650823",
-        "currentReviewAction": "Dec05 actual four-official-source fact review, sole independent QA, existing generic real rollback0/commit1/postcheck0 and once EN/CN/TW full-content acceptance PASS. Existing accurate body, pricing and all limits preserved; only current freshness/maintenance evidence/date updated. Monthly Free credits, API/MCP qualification ambiguity, Community/self-hosting, approvals and BYOK caveats retained; account/cost/reliability untested. Published+monitor/noindex and sitemap exclusion unchanged. Next actual fact review Dec12; conditional reasons separately reviewed/published.",
+        "currentReviewAction": "Dec12 actual four-source fact review retained correct full body/pricing/six limits/trueTW and historical claim dates. Only existing scoped freshness/maintenance metadata/date changed. Same sole QA, original realrollback/commit1/postcheck0 and complete protected postimage PASS; once actual EN/CN/TW full-content/boundary acceptance PASS. Next factsDec19; conditional reasons reviewed separately in same unit.",
         "toolId": "7d89de9d-8281-4b93-bff7-0d1bf299388e",
         "candidateId": "5692e4a0-fbd9-4b08-bca3-13eb1e11e0d0",
         "artifact": "docs/MANUAL_TOOL_CREATION_ACCEPTANCE_2026-11-12_CN.md",
         "nextAction": "Completed: shared collaborator QA compatibility and editorial-cover wording independently approved and deployed; exact existing Tool published via generic rollback/commit/postcheck with report-bound audit, repeat commit zero-write. EN/CN/TW actual pages, media SHA, primary official link, self-canonical/noindex and sitemap exclusion verified. Existing daily owner reviews this Tool on 2026-11-19; reopen earlier only for new evidence/anomalies. No duplicate intake, index release/D+ clock, market validation or Task/Fit approval. Manual replay is not automatic daily-trigger acceptance.",
         "currentContentCommit": "cee975594eae2e240e4a250a84b7266236259b12",
-        "currentDeployment": "dpl_HZgrjc3X6qTHSCcthyeE5gaVL42U"
+        "currentDeployment": "dpl_HZgrjc3X6qTHSCcthyeE5gaVL42U",
+        "latestMaintenanceAcceptedAt": "2026-12-12T09:13:58.197971+00:00"
       },
       {
         "id": "lindy-freshness-identity",
@@ -971,6 +1009,19 @@
         "id": "make-index-distribution",
         "status": "held",
         "nextAction": "Reconsider after R4 distribution decision and valid feedback; continue bounded on-site support independently."
+      },
+      {
+        "id": "krea-existing-candidate-preparation",
+        "deliveryType": "candidate_preparation",
+        "status": "blocked_existing_intake_contract",
+        "ownerAutomation": "ai-best-tool-cluster",
+        "candidateId": "9fe844c9-5229-4421-8436-96b79648cda9",
+        "toolId": null,
+        "nextReviewDate": null,
+        "productionWrites": 0,
+        "artifact": ".local/gsc/operations/krea-preparation-blocker-2026-12-12.json",
+        "blocker": "Same Krea/Krea2 unaudited RSS candidate already exists; current generic enqueue refuses overwrite. No confirmed existing same-ID exact-preimage complete-preparation path, no new entity or forged enqueue audit.",
+        "nextAction": "When the existing Admin/generic same-ID preparation or legacy-import/edit path is confirmed, resume this candidate with retained official evidence/private illustration. No daily repeated research for unchanged blocker; use qualified replacements for public delivery."
       }
     ]
   }
