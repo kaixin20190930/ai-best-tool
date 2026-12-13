@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
+  <title id="title">AI chat workflow: prompt, model reply, verify and decide</title>
+  <desc id="desc">Original editorial diagram showing a user prompt, an AI model reply and human verification. No vendor logo, product interface, screenshot or tested conversation is depicted.</desc>
+  <rect width="1200" height="675" rx="32" fill="#182334"/>
+  <text x="76" y="100" fill="#f2f5fa" font-family="sans-serif" font-size="38" font-weight="700">Choose a model, then review its answer</text>
+  <text x="76" y="148" fill="#b9c9df" font-family="sans-serif" font-size="22">Consider usage limits, data handling and the task at hand</text>
+  <path d="M320 330H448M718 330H846" stroke="#9ebae9" stroke-width="6" fill="none"/>
+  <rect x="76" y="245" width="244" height="170" rx="20" fill="#30425e"/>
+  <rect x="448" y="245" width="270" height="170" rx="20" fill="#30425e"/>
+  <rect x="846" y="245" width="278" height="170" rx="20" fill="#30425e"/>
+  <text x="106" y="312" fill="#f2f5fa" font-family="sans-serif" font-size="26" font-weight="700">Your prompt</text>
+  <text x="106" y="354" fill="#b9c9df" font-family="sans-serif" font-size="20">Question + context</text>
+  <text x="478" y="312" fill="#f2f5fa" font-family="sans-serif" font-size="26" font-weight="700">Model reply</text>
+  <text x="478" y="354" fill="#b9c9df" font-family="sans-serif" font-size="20">Draft / explanation</text>
+  <text x="876" y="312" fill="#f2f5fa" font-family="sans-serif" font-size="26" font-weight="700">Verify + decide</text>
+  <text x="876" y="354" fill="#b9c9df" font-family="sans-serif" font-size="20">Facts + intended use</text>
+  <text x="76" y="528" fill="#d5e0ee" font-family="sans-serif" font-size="26">Privacy policies and model accuracy are separate questions.</text>
+  <text x="76" y="577" fill="#b9c9df" font-family="sans-serif" font-size="22">Review provider exceptions, history settings and plan limits.</text>
+  <text x="76" y="628" fill="#9fb2cd" font-family="sans-serif" font-size="16">AI Best Tool original editorial illustration · Not a product screenshot</text>
+</svg>
