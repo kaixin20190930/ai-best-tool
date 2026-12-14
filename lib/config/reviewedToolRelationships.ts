@@ -130,8 +130,8 @@ export const REVIEWED_TOOL_RELATIONSHIPS: Record<string, ReviewedToolRelationshi
     {
       "relatedToolSlug": "n8n",
       "relationshipType": "overlaps",
-      "reviewedAt": "2026-12-04",
-      "reviewDueAt": "2026-12-14",
+      "reviewedAt": "2026-12-14",
+      "reviewDueAt": "2026-12-17",
       "rationale": {
         "cn": "必须自行托管工作流并承担数据库、队列、升级和备份责任时比较 n8n；偏好在团队频道或私聊委派研究、跟进和定时例行任务时继续评估 Lindy。两者都有 AI/Agent，工作入口与运维所有权才是取舍。n8n Community 不包含全部付费治理功能；面向外部客户搭建或操作工作流须另核许可，不能把可自托管理解为任意用途免费。Lindy 付费席位共用 credits，任务用量不固定，个人上限也不保证运行中任务立即停止。用同一任务核对连接权限、人工审核、失败恢复及平台、模型和运维费用；未实测成本或可靠性。",
         "en": "Compare n8n when you must self-host workflows and own databases, queues, upgrades, and backups; evaluate Lindy for research, follow-up, and scheduled routines delegated in team channels or DMs. Both offer AI/agents; entry points and operations ownership are the trade-off. n8n Community does not include every paid governance feature, and workflows built or operated for outside clients require a separate license check: self-hosting does not mean every use is free. Lindy paid seats share credits, task usage varies, and a personal cap does not guarantee an immediate stop for a running task. Pilot the same job to check connection permissions, human review, failure recovery, and platform, model, and operations costs. Cost and reliability have not been tested."
@@ -152,8 +152,8 @@ export const REVIEWED_TOOL_RELATIONSHIPS: Record<string, ReviewedToolRelationshi
     {
       "relatedToolSlug": "n8n",
       "relationshipType": "overlaps",
-      "reviewedAt": "2026-12-11",
-      "reviewDueAt": "2026-12-14",
+      "reviewedAt": "2026-12-14",
+      "reviewDueAt": "2026-12-18",
       "rationale": {
         "cn": "必须自行托管并掌握数据库、队列、升级和备份时比较 n8n，先核对版本及实际用途的许可；自托管核心不包含全部付费治理功能。希望使用托管 scenario 画布和运行级积分历史时继续评估 Make。两者都有流程与 AI/Agent，不能只比较首页标价。Make 的 Stop 要等待当前模块处理完全部 bundles，默认 webhook 200 仅表示入队接收，不代表后续操作完成；先确认已执行步骤，再重试或迁移。用同一任务分开核算平台、模型和运维费用，未实测成本、取消或失败恢复可靠性。",
         "en": "Compare n8n when you must self-host and own databases, queues, upgrades, and backups, checking the edition and license for your actual use; a self-hosted core does not include every paid governance feature. Evaluate Make if you prefer a managed scenario canvas and run-level credit history. Both offer workflows and AI/agents, so do not compare headline prices alone. Make Stop waits for the current module to finish all its bundles, and a default webhook 200 means queue acceptance rather than completed downstream actions. Check completed steps before retrying or migrating. Pilot the same job and separate platform, model, and operations costs; cost, cancellation, and failure-recovery reliability have not been tested."
