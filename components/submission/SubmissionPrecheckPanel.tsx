@@ -21,32 +21,45 @@ export default function SubmissionPrecheckPanel({
   const [busy, setBusy] = useState(false),
     [error, setError] = useState(''),
     [nextAt, setNextAt] = useState('');
-  const requestKey = useRef<string>();
+  const requestKey = useRef<{ snapshotHash: string; key: string }>();
+  const activeRunKey = useRef<string>();
+  const currentSnapshot = useRef(precheck.snapshotHash);
+  currentSnapshot.current = precheck.snapshotHash;
   const zh = locale === 'cn' || locale === 'tw';
   const state = effectivePrecheckState(precheck),
     issues = [...(precheck?.result?.issues || []), ...(precheck?.result?.holds || [])];
   async function run() {
+    const snapshotHash = precheck.snapshotHash;
+    if (!requestKey.current || requestKey.current.snapshotHash !== snapshotHash)
+      requestKey.current = { snapshotHash, key: crypto.randomUUID() };
+    const request = requestKey.current;
+    activeRunKey.current = request.key;
     setBusy(true);
     setError('');
     try {
-      requestKey.current = requestKey.current || crypto.randomUUID();
-      const response = await precheckOwnSubmission(id, precheck.snapshotHash, requestKey.current);
+      const response = await precheckOwnSubmission(id, snapshotHash, request.key);
+      if (currentSnapshot.current !== snapshotHash || activeRunKey.current !== request.key) return;
       if (response.success) {
         onChange(response.precheck);
-        requestKey.current = undefined;
+        if (requestKey.current?.snapshotHash === snapshotHash && requestKey.current?.key === request.key)
+          requestKey.current = undefined;
         setNextAt('');
       } else {
         setError(response.error || 'Precheck unavailable');
         setNextAt(response.nextAt || '');
       }
     } catch {
-      setError(
-        zh
-          ? '连接中断；保留原稿，再次点击会复用同一请求，不重复扣次数。'
-          : 'Connection interrupted. Your draft is retained; retry reuses this request key.',
-      );
+      if (currentSnapshot.current === snapshotHash && activeRunKey.current === request.key)
+        setError(
+          zh
+            ? '连接中断；保留原稿，同一快照重试复用请求键，新版本使用新键。'
+            : 'Connection interrupted. Retry reuses the key for this snapshot; a new version uses a new key.',
+        );
     } finally {
-      setBusy(false);
+      if (activeRunKey.current === request.key) {
+        activeRunKey.current = undefined;
+        setBusy(false);
+      }
     }
   }
   async function intent(operation: 'confirm' | 'cancel' | 'withdraw') {

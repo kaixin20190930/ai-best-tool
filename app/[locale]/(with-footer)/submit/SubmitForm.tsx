@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 
 import { submissionMaterialGaps } from '@/lib/services/submissionMaterials';
@@ -39,6 +39,7 @@ export default function SubmitForm({
   className?: string;
 }) {
   const search = useSearchParams();
+  const editRevision = useRef(0);
   const [precheck, setPrecheck] = useState<any>(initialPrecheck || null),
     [dirty, setDirty] = useState(false);
   const [values, setValues] = useState<SubmitToolInput>(initialDraft || blank);
@@ -84,25 +85,34 @@ export default function SubmitForm({
       window.location.assign(`/login?${new URLSearchParams({ redirect: target })}`);
       return;
     }
+    const submittedRevision = editRevision.current;
+    const submittedValues = values;
     setBusy(true);
     try {
       const requestReview = (event.nativeEvent as SubmitEvent).submitter?.getAttribute('value') === 'review';
-      const result = await submitTool({ ...values, requestReview });
+      const result = await submitTool({ ...submittedValues, requestReview });
       if (!result.success) {
         setError(result.error || 'Unable to save');
         return;
       }
       setValues((current) => ({ ...current, toolId: result.toolId }));
-      setPrecheck(result.precheck);
-      setDirty(false);
+      const stillCurrent = editRevision.current === submittedRevision;
+      if (stillCurrent) {
+        setPrecheck(result.precheck);
+        setDirty(false);
+      } else setDirty(true);
       setMessage(
-        result.status === 'pending'
+        !stillCurrent
           ? zh
-            ? '旧记录补件已进入原审核队列。'
-            : 'The original legacy submission resumed its review queue.'
-          : zh
-            ? '草稿已保存，可在「我的提交」继续补件；新投稿暂不进入免费公开队列。'
-            : 'Draft saved. Resume it in My submissions; new submissions do not enter a free publication queue.',
+            ? '较早版本已保存；当前后续编辑尚未保存，旧结果和意向不适用于当前内容。'
+            : 'The earlier revision was saved. Your later edits are still unsaved; old results and interest do not approve the current content.'
+          : result.status === 'pending'
+            ? zh
+              ? '旧记录补件已进入原审核队列。'
+              : 'The original legacy submission resumed its review queue.'
+            : zh
+              ? '草稿已保存，可在「我的提交」继续补件；新投稿暂不进入免费公开队列。'
+              : 'Draft saved. Resume it in My submissions; new submissions do not enter a free publication queue.',
       );
       if (localId) localStorage.removeItem(`submission:v1:${localId}`);
       window.history.replaceState(null, '', `/${locale}/submit?draft=${result.toolId}`);
@@ -136,7 +146,14 @@ export default function SubmitForm({
         thumbnailUrl: 'Product screenshot URL',
       };
   return (
-    <form onSubmit={save} onChange={() => setDirty(true)} className={`space-y-5 ${className || ''}`}>
+    <form
+      onSubmit={save}
+      onChange={() => {
+        editRevision.current++;
+        setDirty(true);
+      }}
+      className={`space-y-5 ${className || ''}`}
+    >
       <p>
         {zh
           ? '免费保存材料、检查和补件。新的付费收录、优先审核及前排展示暂未开放；不保证发布、排名或收录。'

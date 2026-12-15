@@ -15,6 +15,7 @@ import {
 import {
   accountLockSql,
   assertDraftCapacity,
+  ENTITY_CLAIM_KEY,
   findEntityConflict,
   isNewUserSubmission,
   normalizePrecheckInput,
@@ -72,6 +73,8 @@ export async function submitTool(
       if (productIdentity(existing.url) !== identity)
         throw new Error('Keep the original product website and path. A different product needs a separate draft.');
     } else {
+      // Same short claim section as final redirect/alias discovery; no network while held.
+      await client.query(accountLockSql, [ENTITY_CLAIM_KEY]);
       const match = await client.query(
         `SELECT id,submitted_by,status FROM tools WHERE ${entityIdentitySql('url')}=$1 LIMIT 1`,
         [identity],
@@ -83,14 +86,6 @@ export async function submitTool(
             : 'This product already has a record. Use the existing listing or contact the owner to correct it.',
         );
     }
-    if (
-      !existing ||
-      (isNewUserSubmission(existing) &&
-        ['archived', 'withdrawn'].includes(
-          effectivePrecheckState(record(record(record(existing.features).submission).precheck)),
-        ))
-    )
-      await assertDraftCapacity(client, user.id, existing?.id);
     if (!existing && (await findEntityConflict(client, undefined, [url])))
       throw new Error(
         'This product already has a record or editorial candidate. Claim/correct the existing product; private record details are not disclosed.',
@@ -140,10 +135,17 @@ export async function submitTool(
       thumbnailUrl: input.thumbnailUrl?.trim() || '',
       ...extra,
     };
-    features.submission.precheck = {
-      ...preparePrecheckSave(existing, canonicalMaterials, now),
-      newUserPolicy: !existing || isNewUserSubmission(existing),
-    };
+    const nextPrecheck = preparePrecheckSave(existing, canonicalMaterials, now);
+    const inactive = ['archived', 'withdrawn', 'rejected', 'duplicate'];
+    const previousState = effectivePrecheckState(record(record(record(existing?.features).submission).precheck));
+    if (
+      !existing ||
+      (isNewUserSubmission(existing) &&
+        inactive.includes(previousState) &&
+        !inactive.includes(effectivePrecheckState(nextPrecheck)))
+    )
+      await assertDraftCapacity(client, user.id, existing?.id);
+    features.submission.precheck = { ...nextPrecheck, newUserPolicy: !existing || isNewUserSubmission(existing) };
     for (const locale of ['cn', 'tw'] as const) {
       if (extra.translations[locale]?.summary) content[locale] = extra.translations[locale].summary;
       if (extra.translations[locale]?.detail) detail[locale] = extra.translations[locale].detail;

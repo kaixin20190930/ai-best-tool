@@ -24,6 +24,7 @@ export class PrecheckPolicyError extends Error {
     super(message);
   }
 }
+export const ENTITY_CLAIM_KEY = 'submission-entity-claim-v1';
 export const accountLockSql = 'SELECT pg_advisory_xact_lock(hashtextextended($1, 0))';
 export function isNewUserSubmission(row: any): boolean {
   return (
@@ -257,7 +258,24 @@ function usage(p: any, now: number): any[] {
     .sort((left: any, right: any) => Date.parse(left.at) - Date.parse(right.at));
 }
 async function saveState(client: PoolClient, row: any, p: any) {
-  const features = { ...record(row.features), submission: { ...record(record(row.features).submission), precheck: p } };
+  const features: Record<string, any> = {
+    ...record(row.features),
+    submission: { ...record(record(row.features).submission), precheck: p },
+  };
+  // Feed accepted observed aliases to the existing publication/enqueue policy consumer too.
+  if (isNewUserSubmission(row) && Array.isArray(p.entityAliases) && p.entityAliases.length) {
+    const identity = record(features.indexIdentity);
+    features.indexIdentity = {
+      ...identity,
+      aliases: Array.from(
+        new Set(
+          [...(Array.isArray(identity.aliases) ? identity.aliases : []), ...p.entityAliases].filter(
+            (value) => typeof value === 'string',
+          ),
+        ),
+      ),
+    };
+  }
   await client.query('UPDATE tools SET features=$2,updated_at=NOW() WHERE id=$1', [row.id, JSON.stringify(features)]);
   row.features = features;
 }
@@ -509,9 +527,11 @@ export async function runOwnedPrecheck(
               message:
                 'Place the shown challenge in the official-site verification file, or await ownership evidence review. Email host is only a signal.',
             });
+          let proposedAliases: string[] | undefined;
           if (main) {
-            p.entityAliases = Array.from(new Set([row.url, main.finalUrl]));
-            if (await findEntityConflict(client, row.id, [main.finalUrl])) {
+            // All networking is finished. Serialize only final conflict/claim persistence with new draft creation.
+            await client.query(accountLockSql, [ENTITY_CLAIM_KEY]);
+            if (await findEntityConflict(client, row.id, [row.url, main.finalUrl])) {
               state = 'duplicate';
               issues.push({
                 code: 'redirect_duplicate',
@@ -520,7 +540,7 @@ export async function runOwnedPrecheck(
                 message:
                   'The final official destination matches an existing product or candidate. No second listing or charge.',
               });
-            }
+            } else proposedAliases = Array.from(new Set([row.url, main.finalUrl]));
             const host = new URL(main.finalUrl).hostname;
             for (const source of sources) {
               const sourceHost = new URL(pages.find((item) => item.url === source)?.finalUrl || source).hostname;
@@ -546,6 +566,8 @@ export async function runOwnedPrecheck(
               message:
                 'Public AI capability evidence could not be established automatically; independent factual review is required.',
             });
+          if (proposedAliases && !issues.length && !holds.length && state !== 'duplicate')
+            p.entityAliases = proposedAliases;
         }
         charged = true;
       } catch (error) {
