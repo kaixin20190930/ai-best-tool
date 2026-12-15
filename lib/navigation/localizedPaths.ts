@@ -70,3 +70,15 @@ export function buildLoginHref(returnPath: string, locale: string) {
   const safePath = safeLocalizedReturnPath(returnPath, locale) || '/';
   return `/login?${new URLSearchParams({ redirect: safePath })}`;
 }
+
+// Authentication may return only to local user-facing surfaces, never a checkout or API side effect.
+export function safeAuthReturnPath(value: unknown): string | undefined {
+  const safe = safeLocalizedReturnPath(value);
+  if (!safe) return undefined;
+  const path = splitLocalePath(safe.split(/[?#]/, 1)[0]).pathname;
+  return /^(?:\/|\/(?:submit|profile|favorites|settings|distribution|developer|claim|owned-tools|admin|ai)(?:\/[^?#]*)?)$/.test(
+    path,
+  )
+    ? safe
+    : undefined;
+}

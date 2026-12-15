@@ -1,7 +1,9 @@
 import { getPool } from '@/db/neon/client';
+import type { PoolClient } from 'pg';
+
 import { evaluateCollectionAdmission } from '@/lib/services/admin/collectionAdmission';
 import { parseOps2Selection, selectionLocalizedField } from '@/lib/services/admin/ops2Selection';
-import type { PoolClient } from 'pg';
+import { assertIndependentEditorial, SUBMISSION_POLICY_VERSION } from '@/lib/services/submissionPolicy';
 
 const collectionSchemaSql = `
 CREATE TABLE IF NOT EXISTS collection_sources (
@@ -248,15 +250,11 @@ function getStringValue(value: unknown): string | undefined {
 }
 
 function getStringList(value: unknown): string[] {
-  return Array.isArray(value)
-    ? value.map(getStringValue).filter((entry): entry is string => Boolean(entry))
-    : [];
+  return Array.isArray(value) ? value.map(getStringValue).filter((entry): entry is string => Boolean(entry)) : [];
 }
 
 function getRecordValue(value: unknown): Record<string, unknown> {
-  return value && typeof value === 'object' && !Array.isArray(value)
-    ? (value as Record<string, unknown>)
-    : {};
+  return value && typeof value === 'object' && !Array.isArray(value) ? (value as Record<string, unknown>) : {};
 }
 
 function parseUrlSafely(url: string | null | undefined, baseUrl?: string): URL | null {
@@ -277,12 +275,13 @@ function getHostnameSafely(url: string | null | undefined): string {
     return parsed.hostname.replace(/^www\./, '');
   }
 
-  return (url || '').replace(/^https?:\/\//i, '').replace(/\/.*$/, '').replace(/^www\./, '');
+  return (url || '')
+    .replace(/^https?:\/\//i, '')
+    .replace(/\/.*$/, '')
+    .replace(/^www\./, '');
 }
 
-function getStoredDetailMetadata(
-  rawPayload: Record<string, unknown> | null | undefined
-): CandidateDetailMetadata {
+function getStoredDetailMetadata(rawPayload: Record<string, unknown> | null | undefined): CandidateDetailMetadata {
   const detailMetadata = rawPayload?.detailMetadata;
 
   if (!detailMetadata || typeof detailMetadata !== 'object') {
@@ -300,9 +299,7 @@ function getStoredDetailMetadata(
   };
 }
 
-function getStoredProductHuntRedirectUrl(
-  rawPayload: Record<string, unknown> | null | undefined
-): string | undefined {
+function getStoredProductHuntRedirectUrl(rawPayload: Record<string, unknown> | null | undefined): string | undefined {
   return getStringValue(rawPayload?.productHuntRedirectUrl);
 }
 
@@ -430,15 +427,11 @@ export function scoreCollectionCandidate(input: {
     qualityScore -= 12;
   }
 
-  const signalReason = aiMatches.length
-    ? `AI signals: ${aiMatches.slice(0, 4).join(', ')}`
-    : 'AI signals: weak';
+  const signalReason = aiMatches.length ? `AI signals: ${aiMatches.slice(0, 4).join(', ')}` : 'AI signals: weak';
   const workflowReason = workflowMatches.length
     ? `workflow signals: ${workflowMatches.slice(0, 3).join(', ')}`
     : 'workflow signals: none';
-  const noiseReason = noiseMatches.length
-    ? `noise: ${noiseMatches.slice(0, 3).join(', ')}`
-    : 'noise: none';
+  const noiseReason = noiseMatches.length ? `noise: ${noiseMatches.slice(0, 3).join(', ')}` : 'noise: none';
   const qualityReason = summary ? 'has summary' : 'missing summary';
 
   return {
@@ -483,7 +476,11 @@ export function inferDraftClassification(input: {
     addUseCase('Creating or editing visual assets');
   }
 
-  if (/(productivity|workflow|automation|dashboard|analytics|product teams?|calendar|task|search|local|mac|recordings|metadata|developer|code|coding|cli)/i.test(text)) {
+  if (
+    /(productivity|workflow|automation|dashboard|analytics|product teams?|calendar|task|search|local|mac|recordings|metadata|developer|code|coding|cli)/i.test(
+      text,
+    )
+  ) {
     categorySlug = 'productivity';
     addTag('productivity');
     addUseCase('Improving daily workflows and team productivity');
@@ -534,9 +531,7 @@ export function inferDraftClassification(input: {
 async function getCategoryIdBySlug(slug: string, client?: PoolClient): Promise<string | null> {
   const pool = client || getPool();
   const storageSlug = resolveCollectionCategorySlug(slug);
-  const result = await pool.query('SELECT id FROM categories WHERE slug = $1 LIMIT 1', [
-    storageSlug,
-  ]);
+  const result = await pool.query('SELECT id FROM categories WHERE slug = $1 LIMIT 1', [storageSlug]);
 
   return result.rows[0]?.id || null;
 }
@@ -579,9 +574,7 @@ function getAttributeValue(tag: string, attribute: string): string {
 
 function getMetaContent(html: string, key: string): string {
   const escapedKey = key.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  const propertyMatch = html.match(
-    new RegExp(`<meta\\b[^>]*(?:property|name)=["']${escapedKey}["'][^>]*>`, 'i')
-  );
+  const propertyMatch = html.match(new RegExp(`<meta\\b[^>]*(?:property|name)=["']${escapedKey}["'][^>]*>`, 'i'));
   const content = propertyMatch ? getAttributeValue(propertyMatch[0], 'content') : '';
 
   if (content) {
@@ -589,7 +582,7 @@ function getMetaContent(html: string, key: string): string {
   }
 
   const reversedMatch = html.match(
-    new RegExp(`<meta\\b[^>]*content=["'][^"']+["'][^>]*(?:property|name)=["']${escapedKey}["'][^>]*>`, 'i')
+    new RegExp(`<meta\\b[^>]*content=["'][^"']+["'][^>]*(?:property|name)=["']${escapedKey}["'][^>]*>`, 'i'),
   );
 
   return reversedMatch ? cleanText(getAttributeValue(reversedMatch[0], 'content')) : '';
@@ -656,8 +649,7 @@ async function fetchCandidateDetailMetadata(url: string): Promise<CandidateDetai
     const response = await fetch(url, {
       headers: {
         accept: 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
-        'user-agent':
-          'AI Best Tool Collector/1.0 (+https://ai-best-tool.local; editorial discovery bot)',
+        'user-agent': 'AI Best Tool Collector/1.0 (+https://ai-best-tool.local; editorial discovery bot)',
       },
       signal: controller.signal,
     });
@@ -668,10 +660,7 @@ async function fetchCandidateDetailMetadata(url: string): Promise<CandidateDetai
 
     const html = await response.text();
     const canonicalUrl = getCanonicalUrl(html, url);
-    const title =
-      getMetaContent(html, 'og:title') ||
-      getMetaContent(html, 'twitter:title') ||
-      getHtmlTitle(html);
+    const title = getMetaContent(html, 'og:title') || getMetaContent(html, 'twitter:title') || getHtmlTitle(html);
     const description =
       getMetaContent(html, 'og:description') ||
       getMetaContent(html, 'twitter:description') ||
@@ -709,9 +698,7 @@ async function createUniqueToolSlug(base: string, client?: PoolClient): Promise<
   let suffix = 2;
 
   while (true) {
-    const existing = await pool.query('SELECT 1 FROM tools WHERE name = $1 LIMIT 1', [
-      candidate,
-    ]);
+    const existing = await pool.query('SELECT 1 FROM tools WHERE name = $1 LIMIT 1', [candidate]);
 
     if (existing.rows.length === 0) {
       return candidate;
@@ -831,30 +818,30 @@ function parseRssCandidates(xml: string, sourceUrl: string): ScrapedCandidate[] 
   const candidates: ScrapedCandidate[] = [];
 
   for (const block of blocks) {
-      const link = toAbsoluteUrl(getXmlLink(block), sourceUrl);
-      const title = getXmlTag(block, 'title');
-      const summary = getRssSummary(block);
-      const productHuntRedirectUrl = getProductHuntRedirectUrl(block, sourceUrl);
-      const publishedAt = getXmlTag(block, 'published');
-      const updatedAt = getXmlTag(block, 'updated');
-      const authorName = getXmlTag(block, 'name');
+    const link = toAbsoluteUrl(getXmlLink(block), sourceUrl);
+    const title = getXmlTag(block, 'title');
+    const summary = getRssSummary(block);
+    const productHuntRedirectUrl = getProductHuntRedirectUrl(block, sourceUrl);
+    const publishedAt = getXmlTag(block, 'published');
+    const updatedAt = getXmlTag(block, 'updated');
+    const authorName = getXmlTag(block, 'name');
 
-      if (!link || !title || !isUsefulCandidateUrl(link, sourceUrl)) {
-        continue;
-      }
+    if (!link || !title || !isUsefulCandidateUrl(link, sourceUrl)) {
+      continue;
+    }
 
-      candidates.push({
-        url: link,
-        title,
-        summary,
-        rawPayload: {
-          parser: 'rss',
-          productHuntRedirectUrl,
-          publishedAt,
-          updatedAt,
-          authorName,
-        },
-      });
+    candidates.push({
+      url: link,
+      title,
+      summary,
+      rawPayload: {
+        parser: 'rss',
+        productHuntRedirectUrl,
+        publishedAt,
+        updatedAt,
+        authorName,
+      },
+    });
   }
 
   return candidates;
@@ -881,8 +868,7 @@ function parseHtmlCandidates(html: string, sourceUrl: string): ScrapedCandidate[
       continue;
     }
     const isDirectoryDetail =
-      parsed.hostname === source.hostname &&
-      /\/(posts?|products?|tool|tools|ai|apps?)\//i.test(parsed.pathname);
+      parsed.hostname === source.hostname && /\/(posts?|products?|tool|tools|ai|apps?)\//i.test(parsed.pathname);
     const isExternal = parsed.hostname !== source.hostname;
 
     if (!isDirectoryDetail && !isExternal) {
@@ -917,15 +903,14 @@ async function fetchSourceCandidates(source: CollectionSource): Promise<ScrapedC
 
     try {
       response = await fetch(source.url, {
-      headers: {
-        accept:
-          source.source_type === 'rss'
-            ? 'application/rss+xml, application/atom+xml, application/xml, text/xml;q=0.9, */*;q=0.8'
-            : 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
-        'user-agent':
-          'AI Best Tool Collector/1.0 (+https://ai-best-tool.local; editorial discovery bot)',
-      },
-      signal: controller.signal,
+        headers: {
+          accept:
+            source.source_type === 'rss'
+              ? 'application/rss+xml, application/atom+xml, application/xml, text/xml;q=0.9, */*;q=0.8'
+              : 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
+          'user-agent': 'AI Best Tool Collector/1.0 (+https://ai-best-tool.local; editorial discovery bot)',
+        },
+        signal: controller.signal,
       });
     } catch (error) {
       const message = error instanceof Error ? error.message : 'Unknown fetch error';
@@ -939,13 +924,9 @@ async function fetchSourceCandidates(source: CollectionSource): Promise<ScrapedC
     const body = await response.text();
     const contentType = response.headers.get('content-type') || '';
     const shouldParseAsRss =
-      source.source_type === 'rss' ||
-      contentType.includes('xml') ||
-      /<(rss|feed)\b/i.test(body.slice(0, 1000));
+      source.source_type === 'rss' || contentType.includes('xml') || /<(rss|feed)\b/i.test(body.slice(0, 1000));
 
-    return shouldParseAsRss
-      ? parseRssCandidates(body, source.url)
-      : parseHtmlCandidates(body, source.url);
+    return shouldParseAsRss ? parseRssCandidates(body, source.url) : parseHtmlCandidates(body, source.url);
   } finally {
     clearTimeout(timeout);
   }
@@ -1009,7 +990,7 @@ export async function listDueCollectionSources(limit = 10): Promise<CollectionSo
       ORDER BY next_run_at ASC, created_at ASC
       LIMIT $1
     `,
-    [limit]
+    [limit],
   );
 
   return result.rows;
@@ -1029,7 +1010,7 @@ export async function listCollectionRuns(limit = 20): Promise<CollectionRun[]> {
       ORDER BY r.created_at DESC
       LIMIT $1
     `,
-    [limit]
+    [limit],
   );
 
   return result.rows;
@@ -1039,7 +1020,7 @@ export async function listCollectionCandidates(
   limit = 50,
   status?: CollectionCandidateStatus | 'all',
   page = 1,
-  scoreFilter: CollectionCandidateScoreFilter = 'all'
+  scoreFilter: CollectionCandidateScoreFilter = 'all',
 ): Promise<{
   candidates: CollectionCandidate[];
   total: number;
@@ -1077,7 +1058,7 @@ export async function listCollectionCandidates(
       FROM collection_candidates c
       ${whereClause}
     `,
-    filterParams
+    filterParams,
   );
   const total = Number(countResult.rows[0]?.total || 0);
   const result = await pool.query(
@@ -1100,7 +1081,7 @@ export async function listCollectionCandidates(
         c.created_at DESC
       LIMIT $${limitParam} OFFSET $${offsetParam}
     `,
-    listParams
+    listParams,
   );
 
   return {
@@ -1112,9 +1093,7 @@ export async function listCollectionCandidates(
   };
 }
 
-export async function getCollectionCandidateStats(): Promise<
-  Record<CollectionCandidateStatus, number>
-> {
+export async function getCollectionCandidateStats(): Promise<Record<CollectionCandidateStatus, number>> {
   await ensureCollectionSchema();
 
   const pool = getPool();
@@ -1158,7 +1137,7 @@ export async function rejectCollectionCandidates(candidateIds: string[], reason 
     [
       candidateIds,
       JSON.stringify({ admission: { decision: 'rejected', evaluatedAt: new Date().toISOString(), reason } }),
-    ]
+    ],
   );
 
   return { updatedCount: result.rowCount || 0 };
@@ -1185,7 +1164,7 @@ export async function rejectLowScoreCollectionCandidates(maxRelevanceScore = 49)
           reason: `AI relevance score at or below ${maxRelevanceScore}`,
         },
       }),
-    ]
+    ],
   );
 
   return { updatedCount: result.rowCount || 0 };
@@ -1202,7 +1181,7 @@ export async function rescoreCollectionCandidates(limit = 500) {
       ORDER BY created_at DESC
       LIMIT $1
     `,
-    [limit]
+    [limit],
   );
 
   let updatedCount = 0;
@@ -1223,7 +1202,7 @@ export async function rescoreCollectionCandidates(limit = 500) {
             score_reason = $4
         WHERE id = $1
       `,
-      [candidate.id, score.relevanceScore, score.qualityScore, score.reason]
+      [candidate.id, score.relevanceScore, score.qualityScore, score.reason],
     );
 
     updatedCount += result.rowCount || 0;
@@ -1250,7 +1229,7 @@ export async function enrichCollectionCandidates(limit = 10): Promise<CandidateE
       ORDER BY relevance_score DESC, quality_score ASC, created_at DESC
       LIMIT $1
     `,
-    [limit]
+    [limit],
   );
 
   let enrichedCount = 0;
@@ -1264,7 +1243,7 @@ export async function enrichCollectionCandidates(limit = 10): Promise<CandidateE
         detailMetadata.description ||
         detailMetadata.imageUrl ||
         detailMetadata.externalUrl ||
-        detailMetadata.canonicalUrl
+        detailMetadata.canonicalUrl,
     );
 
     if (!hasUsefulMetadata) {
@@ -1299,7 +1278,7 @@ export async function enrichCollectionCandidates(limit = 10): Promise<CandidateE
           unchangedScore.relevanceScore,
           unchangedScore.qualityScore,
           unchangedScore.reason,
-        ]
+        ],
       );
 
       continue;
@@ -1338,7 +1317,7 @@ export async function enrichCollectionCandidates(limit = 10): Promise<CandidateE
         score.relevanceScore,
         score.qualityScore,
         score.reason,
-      ]
+      ],
     );
 
     enrichedCount += result.rowCount || 0;
@@ -1357,25 +1336,36 @@ export async function importCollectionCandidateToDraft(
   if (!client) await ensureCollectionSchema();
 
   const pool = client || getPool();
-  const candidateResult = await pool.query(
-    'SELECT * FROM collection_candidates WHERE id = $1',
-    [candidateId]
-  );
+  const candidateResult = await pool.query('SELECT * FROM collection_candidates WHERE id = $1', [candidateId]);
   const candidate = candidateResult.rows[0] as CollectionCandidate | undefined;
 
   if (!candidate) {
     throw new Error('Collection candidate not found');
   }
-  const selection = candidate.raw_payload?.sourceType === 'ops2_selection'
-    ? parseOps2Selection(candidate.raw_payload.ops2Selection) : null;
+  const selection =
+    candidate.raw_payload?.sourceType === 'ops2_selection'
+      ? parseOps2Selection(candidate.raw_payload.ops2Selection)
+      : null;
   if (selection && (selection.id !== candidate.id || selection.officialUrl !== candidate.normalized_url)) {
     throw new Error('Structured selection does not match the candidate identity');
   }
 
   const linkedTool = candidate.tool_id
-    ? await pool.query('SELECT id, status FROM tools WHERE id = $1 LIMIT 1', [candidate.tool_id])
+    ? await pool.query('SELECT id, status, submitted_by, features FROM tools WHERE id = $1 LIMIT 1', [
+        candidate.tool_id,
+      ])
     : null;
   const linkedToolStatus = linkedTool?.rows[0]?.status as string | undefined;
+  const linkedOrigin = linkedTool?.rows[0];
+  if (
+    linkedOrigin &&
+    (linkedOrigin.submitted_by ||
+      (linkedOrigin.features as any)?.submission?.submittedByEmail ||
+      (linkedOrigin.features as any)?.submission?.source === 'user')
+  )
+    throw new Error(
+      'A user-origin linked Tool must be repaired in its original submission; editorial import is blocked.',
+    );
   if (selection && candidate.tool_id && linkedToolStatus === 'draft') {
     throw new Error('Structured selection cannot overwrite an existing draft');
   }
@@ -1401,6 +1391,19 @@ export async function importCollectionCandidateToDraft(
     getStoredProductHuntRedirectUrl(candidate.raw_payload) ||
     detailMetadata.canonicalUrl ||
     candidate.normalized_url;
+  await assertIndependentEditorial(
+    pool,
+    [
+      officialUrl,
+      candidate.normalized_url,
+      ...(Array.isArray((candidate.raw_payload as any)?.aliases)
+        ? (candidate.raw_payload as any).aliases.filter(
+            (value: unknown) => typeof value === 'string' && /^https?:/.test(value),
+          )
+        : []),
+    ],
+    candidate.created_at,
+  );
   const titleText =
     detailMetadata.title?.trim() ||
     candidate.title?.trim() ||
@@ -1442,10 +1445,12 @@ export async function importCollectionCandidateToDraft(
   const selectedList = (key: 'bestFor' | 'notIdealFor' | 'limitations' | 'compareAxes') =>
     selectionLocalizedField(selection!, key);
   const title = selection ? selectedText('title') : { en: titleText, zh: titleText };
-  const content = selection ? selectedText('summary') : {
-    en: summary,
-    zh: summary,
-  };
+  const content = selection
+    ? selectedText('summary')
+    : {
+        en: summary,
+        zh: summary,
+      };
   const draftDetail = buildDraftDetail({
     summary,
     classification,
@@ -1454,10 +1459,12 @@ export async function importCollectionCandidateToDraft(
     sourceName: candidate.source_name,
     score: updatedScore,
   });
-  const detail = selection ? selectedText('detail') : {
-    en: draftDetail,
-    zh: draftDetail,
-  };
+  const detail = selection
+    ? selectedText('detail')
+    : {
+        en: draftDetail,
+        zh: draftDetail,
+      };
 
   const intakePlan = getRecordValue(candidate.raw_payload.intakePlan);
   const decisionEvidence = getRecordValue(candidate.raw_payload.decision);
@@ -1474,16 +1481,30 @@ export async function importCollectionCandidateToDraft(
     : 'Verified against the official product source.';
 
   const featurePayload = {
-    collection: selection ? {} : {
-      sourceUrl: candidate.normalized_url,
-      sourceName: candidate.source_name,
-      canonicalUrl: detailMetadata.canonicalUrl,
-      externalUrl: detailMetadata.externalUrl,
-      productHuntRedirectUrl: getStoredProductHuntRedirectUrl(candidate.raw_payload),
-      relevanceScore: updatedScore.relevanceScore,
-      qualityScore: updatedScore.qualityScore,
-      scoreReason: updatedScore.reason,
-    },
+    ...(selection && (candidate.raw_payload as any)?.ops2EnqueueAudit?.selectionHash
+      ? {
+          publicationSource: {
+            type: 'independent_editorial',
+            policyVersion: SUBMISSION_POLICY_VERSION,
+            candidateId: candidate.id,
+            candidateCreatedAt: candidate.created_at,
+            independenceCheckedAt: new Date().toISOString(),
+            enqueueSelectionHash: (candidate.raw_payload as any).ops2EnqueueAudit.selectionHash,
+          },
+        }
+      : {}),
+    collection: selection
+      ? {}
+      : {
+          sourceUrl: candidate.normalized_url,
+          sourceName: candidate.source_name,
+          canonicalUrl: detailMetadata.canonicalUrl,
+          externalUrl: detailMetadata.externalUrl,
+          productHuntRedirectUrl: getStoredProductHuntRedirectUrl(candidate.raw_payload),
+          relevanceScore: updatedScore.relevanceScore,
+          qualityScore: updatedScore.qualityScore,
+          scoreReason: updatedScore.reason,
+        },
     editorial: {
       reviewedAt,
       reviewedBy: 'AI Best Tool Editorial',
@@ -1491,27 +1512,34 @@ export async function importCollectionCandidateToDraft(
       summary: selection ? selectedText('summary') : { en: summary, zh: summary },
       trustNote: { en: sourceSummary, zh: sourceSummary },
     },
-    ...(selection ? {
-      evidence: {
-        official: selection.officialSources.map((source) => ({
-          url: source.url,
-          sourceId: source.id,
-          claimKeys: source.claimKeys,
-          reviewedAt: selection.reviewedAt,
-        })),
-      },
-      claimBoundaries: selection.claimGate.items.map(({ key, status, boundary, sourceIds, nextReviewDate }) =>
-        ({ key, status, boundary, sourceIds, nextReviewDate })),
-      indexIdentity: {
-        officialUrl: selection.officialUrl,
-        duplicateIntent: selection.entityGate.duplicateIntent,
-        reviewedAt: selection.reviewedAt,
-      },
-      audience: {
-        bestFit: selectedList('bestFor'),
-        notIdealFor: selectedList('notIdealFor'),
-      },
-    } : {}),
+    ...(selection
+      ? {
+          evidence: {
+            official: selection.officialSources.map((source) => ({
+              url: source.url,
+              sourceId: source.id,
+              claimKeys: source.claimKeys,
+              reviewedAt: selection.reviewedAt,
+            })),
+          },
+          claimBoundaries: selection.claimGate.items.map(({ key, status, boundary, sourceIds, nextReviewDate }) => ({
+            key,
+            status,
+            boundary,
+            sourceIds,
+            nextReviewDate,
+          })),
+          indexIdentity: {
+            officialUrl: selection.officialUrl,
+            duplicateIntent: selection.entityGate.duplicateIntent,
+            reviewedAt: selection.reviewedAt,
+          },
+          audience: {
+            bestFit: selectedList('bestFor'),
+            notIdealFor: selectedList('notIdealFor'),
+          },
+        }
+      : {}),
     ...(Object.keys(marketValidation).length > 0 ? { marketValidation } : {}),
     bestFit: selection ? selectedList('bestFor') : localizedList(classification.useCases),
     notIdealFor: selection ? selectedList('notIdealFor') : localizedList(notIdealFor),
@@ -1524,19 +1552,26 @@ export async function importCollectionCandidateToDraft(
         zh: reviewedAt ? `Official sources reviewed ${reviewedAt.slice(0, 10)}.` : sourceSummary,
       },
       pricingSummary: selection ? selectedText('pricingSummary') : { en: pricingSnapshot, zh: pricingSnapshot },
-      ...(!selection ? {
-        mediaSummary: {
-          en: detailMetadata.imageUrl ? 'Official product media is available.' : 'Official product media needs review.',
-          zh: detailMetadata.imageUrl ? 'Official product media is available.' : 'Official product media needs review.',
-        },
-        communitySummary: {
-          en: 'Independent community evidence is not included in this intake review.',
-          zh: 'Independent community evidence is not included in this intake review.',
-        },
-      } : {}),
+      ...(!selection
+        ? {
+            mediaSummary: {
+              en: detailMetadata.imageUrl
+                ? 'Official product media is available.'
+                : 'Official product media needs review.',
+              zh: detailMetadata.imageUrl
+                ? 'Official product media is available.'
+                : 'Official product media needs review.',
+            },
+            communitySummary: {
+              en: 'Independent community evidence is not included in this intake review.',
+              zh: 'Independent community evidence is not included in this intake review.',
+            },
+          }
+        : {}),
     },
-    ...(!selection ? { suggestedCategorySlug: classification.categorySlug,
-      suggestedUseCases: classification.useCases } : {}),
+    ...(!selection
+      ? { suggestedCategorySlug: classification.categorySlug, suggestedUseCases: classification.useCases }
+      : {}),
   };
   const toolResult =
     candidate.tool_id && linkedToolStatus === 'draft'
@@ -1575,7 +1610,7 @@ export async function importCollectionCandidateToDraft(
             JSON.stringify(classification.useCases),
             JSON.stringify(featurePayload),
             selection?.nextReviewDate || null,
-          ]
+          ],
         )
       : await pool.query(
           `
@@ -1599,7 +1634,7 @@ export async function importCollectionCandidateToDraft(
             JSON.stringify(classification.useCases),
             JSON.stringify(featurePayload),
             selection?.nextReviewDate || null,
-          ]
+          ],
         );
   const toolId = toolResult.rows[0].id as string;
 
@@ -1634,7 +1669,7 @@ export async function importCollectionCandidateToDraft(
       updatedScore.relevanceScore,
       updatedScore.qualityScore,
       updatedScore.reason,
-    ]
+    ],
   );
 
   return { toolId };
@@ -1669,14 +1704,7 @@ export async function createCollectionSource(input: {
         next_run_at = EXCLUDED.next_run_at
       RETURNING *
     `,
-    [
-      input.name.trim(),
-      normalizedUrl,
-      input.sourceType,
-      input.frequency,
-      input.enabled,
-      input.notes?.trim() || null,
-    ]
+    [input.name.trim(), normalizedUrl, input.sourceType, input.frequency, input.enabled, input.notes?.trim() || null],
   );
 
   return result.rows[0];
@@ -1686,23 +1714,17 @@ export async function setCollectionSourceEnabled(id: string, enabled: boolean) {
   await ensureCollectionSchema();
 
   const pool = getPool();
-  await pool.query('UPDATE collection_sources SET enabled = $1 WHERE id = $2', [
-    enabled,
-    id,
-  ]);
+  await pool.query('UPDATE collection_sources SET enabled = $1 WHERE id = $2', [enabled, id]);
 }
 
 export async function runCollectionSourceNow(
   sourceId: string,
-  triggerType: CollectionRunTrigger = 'manual'
+  triggerType: CollectionRunTrigger = 'manual',
 ): Promise<CollectionRun> {
   await ensureCollectionSchema();
 
   const pool = getPool();
-  const sourceResult = await pool.query(
-    'SELECT * FROM collection_sources WHERE id = $1',
-    [sourceId]
-  );
+  const sourceResult = await pool.query('SELECT * FROM collection_sources WHERE id = $1', [sourceId]);
   const source = sourceResult.rows[0] as CollectionSource | undefined;
 
   if (!source) {
@@ -1725,7 +1747,7 @@ export async function runCollectionSourceNow(
         sourceType: source.source_type,
         url: source.url,
       }),
-    ]
+    ],
   );
   const runId = runResult.rows[0].id as string;
 
@@ -1742,10 +1764,7 @@ export async function runCollectionSourceNow(
         url: normalizedUrl,
         rawPayload: candidate.rawPayload,
       });
-      const existingTool = await pool.query(
-        'SELECT id FROM tools WHERE url = $1 LIMIT 1',
-        [normalizedUrl]
-      );
+      const existingTool = await pool.query('SELECT id FROM tools WHERE url = $1 LIMIT 1', [normalizedUrl]);
 
       if (existingTool.rows.length > 0) {
         skippedCount += 1;
@@ -1778,7 +1797,7 @@ export async function runCollectionSourceNow(
             score.relevanceScore,
             score.qualityScore,
             score.reason,
-          ]
+          ],
         );
         continue;
       }
@@ -1814,7 +1833,7 @@ export async function runCollectionSourceNow(
           score.relevanceScore,
           score.qualityScore,
           score.reason,
-        ]
+        ],
       );
 
       if (insertResult.rowCount && insertResult.rowCount > 0) {
@@ -1836,13 +1855,7 @@ export async function runCollectionSourceNow(
         WHERE id = $1
         RETURNING *
       `,
-      [
-        runId,
-        scrapedCandidates.length,
-        importedCount,
-        skippedCount,
-        JSON.stringify({ parserStatus: 'completed' }),
-      ]
+      [runId, scrapedCandidates.length, importedCount, skippedCount, JSON.stringify({ parserStatus: 'completed' })],
     );
 
     const nextRunExpression = getNextRunExpression(source.frequency);
@@ -1853,7 +1866,7 @@ export async function runCollectionSourceNow(
             next_run_at = ${nextRunExpression || 'NULL'}
         WHERE id = $1
       `,
-      [sourceId]
+      [sourceId],
     );
 
     return completedRun.rows[0];
@@ -1872,11 +1885,9 @@ export async function runCollectionSourceNow(
         runId,
         error instanceof Error ? error.message : 'Unknown collection error',
         JSON.stringify({ parserStatus: 'failed' }),
-      ]
+      ],
     );
 
-    throw new Error(
-      failedRun.rows[0]?.error_message || 'Collection run failed.'
-    );
+    throw new Error(failedRun.rows[0]?.error_message || 'Collection run failed.');
   }
 }

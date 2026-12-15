@@ -1,27 +1,39 @@
 'use server';
 
 import { revalidatePath } from 'next/cache';
+import { getPool } from '@/db/neon/client';
+
 import { requireAdmin } from '@/lib/auth/middleware';
 import { BASE_URL } from '@/lib/env';
-import { getPool } from '@/db/neon/client';
-import { createNotification } from '@/app/actions/notifications';
-import { trackCommerceEvent } from '@/app/actions/analytics';
+import {
+  evidenceCompleteSql,
+  evidenceReadyDraftSql,
+  mediaNeededSql,
+  toolQualityScoreSql,
+} from '@/lib/services/admin/draftPublicationSql';
+import {
+  buildReadyDraftMonitorPublishSql,
+  getMonitorPublicationBlockers,
+  getMonitorReviewDate,
+  submissionReviewSlaHoursSql,
+  withMonitorPublicationReview,
+} from '@/lib/services/admin/submissionPublication';
+import {
+  parseToolPricingPatch,
+  toolPricingSnapshotHash,
+  updateDraftToolPricing,
+} from '@/lib/services/admin/toolPricing';
 import { sendTransactionalEmail } from '@/lib/services/mailer';
-import { shouldSendSubmissionStatusEmail } from '@/app/actions/userPreferences';
+import { verifyExistingListingPayment } from '@/lib/services/stripe';
+import { hasFeaturedPayment, publicationSourceEligibleSql } from '@/lib/services/submissionPolicy';
 import { getPaidListingPublishGate, getToolQuality } from '@/lib/services/toolQuality';
-import { buildReadyDraftMonitorPublishSql, getMonitorPublicationBlockers, getMonitorReviewDate, submissionReviewSlaHoursSql, withMonitorPublicationReview } from '@/lib/services/admin/submissionPublication';
-import { evidenceCompleteSql, evidenceReadyDraftSql, mediaNeededSql, toolQualityScoreSql } from '@/lib/services/admin/draftPublicationSql';
-import { parseToolPricingPatch, toolPricingSnapshotHash, updateDraftToolPricing } from '@/lib/services/admin/toolPricing';
+import { trackCommerceEvent } from '@/app/actions/analytics';
+import { createNotification } from '@/app/actions/notifications';
+import { shouldSendSubmissionStatusEmail } from '@/app/actions/userPreferences';
 
 const publicLocales = ['en', 'cn', 'tw', 'jp', 'de', 'es', 'fr', 'pt', 'ru'];
 const validStatuses = ['draft', 'pending', 'published', 'rejected'] as const;
-const validOutreachStatuses = [
-  'not_started',
-  'contacted',
-  'waiting_reply',
-  'follow_up_due',
-  'closed',
-] as const;
+const validOutreachStatuses = ['not_started', 'contacted', 'waiting_reply', 'follow_up_due', 'closed'] as const;
 const validOutreachClosedReasons = ['claimed', 'no_reply', 'invalid_contact', 'not_interested'] as const;
 
 type ToolStatus = (typeof validStatuses)[number];
@@ -268,9 +280,7 @@ function getCommercialFeature(features: unknown): Record<string, unknown> {
 function getFeaturedDurationDays(commercial: Record<string, unknown>): number {
   const requestedDaysRaw = commercial.featuredDaysRequested;
   const requestedDays =
-    typeof requestedDaysRaw === 'number'
-      ? requestedDaysRaw
-      : Number.parseInt(String(requestedDaysRaw ?? 0), 10) || 0;
+    typeof requestedDaysRaw === 'number' ? requestedDaysRaw : Number.parseInt(String(requestedDaysRaw ?? 0), 10) || 0;
 
   return [3, 7, 14].includes(requestedDays) ? requestedDays : 0;
 }
@@ -278,18 +288,28 @@ function getFeaturedDurationDays(commercial: Record<string, unknown>): number {
 function buildCommercialStateForCurrentStatus(
   commercial: Record<string, unknown>,
   toolStatus: ToolStatus,
-  transactionId?: string | null
+  allowExistingWindow = false,
 ): Record<string, unknown> {
   const now = new Date();
   const durationDays = getFeaturedDurationDays(commercial);
-  const paymentConfirmed = commercial.paymentConfirmed === true || Boolean(transactionId);
+  const paymentConfirmed = commercial.paymentConfirmed === true;
   const isPublished = toolStatus === 'published';
 
   const nextCommercial: Record<string, unknown> = {
     ...commercial,
-    ...(transactionId ? { transactionId } : {}),
   };
 
+  if (
+    allowExistingWindow &&
+    isPublished &&
+    commercial.isSponsoredPlacement === true &&
+    typeof commercial.featuredActiveFrom === 'string' &&
+    typeof commercial.featuredUntil === 'string' &&
+    Number.isFinite(Date.parse(commercial.featuredActiveFrom)) &&
+    Number.isFinite(Date.parse(commercial.featuredUntil))
+  ) {
+    return nextCommercial; // Preserve the exact existing entitlement, even without a historic duration field.
+  }
   if (!paymentConfirmed) {
     return nextCommercial;
   }
@@ -312,15 +332,20 @@ function buildCommercialStateForCurrentStatus(
     return nextCommercial;
   }
 
-  if (durationDays > 0) {
+  if (
+    durationDays > 0 &&
+    (hasFeaturedPayment(commercial) ||
+      (allowExistingWindow &&
+        commercial.isSponsoredPlacement === true &&
+        commercial.featuredActiveFrom &&
+        commercial.featuredUntil))
+  ) {
     const existingFrom =
       typeof commercial.featuredActiveFrom === 'string' && commercial.featuredActiveFrom
         ? commercial.featuredActiveFrom
         : '';
     const existingUntil =
-      typeof commercial.featuredUntil === 'string' && commercial.featuredUntil
-        ? commercial.featuredUntil
-        : '';
+      typeof commercial.featuredUntil === 'string' && commercial.featuredUntil ? commercial.featuredUntil : '';
 
     const shouldGenerateWindow = !existingFrom || !existingUntil;
     const activeFrom = shouldGenerateWindow ? now : new Date(existingFrom);
@@ -333,9 +358,7 @@ function buildCommercialStateForCurrentStatus(
     nextCommercial.featuredActiveFrom = activeFrom.toISOString();
     nextCommercial.featuredUntil = activeUntil.toISOString();
     nextCommercial.activatedAt =
-      typeof commercial.activatedAt === 'string' && commercial.activatedAt
-        ? commercial.activatedAt
-        : now.toISOString();
+      typeof commercial.activatedAt === 'string' && commercial.activatedAt ? commercial.activatedAt : now.toISOString();
     return nextCommercial;
   }
 
@@ -368,16 +391,13 @@ function buildImprovedDraftCopy(tool: AdminTool) {
     (typeof collection.productHuntRedirectUrl === 'string' && collection.productHuntRedirectUrl) ||
     tool.url;
   const baseSummary =
-    cleanDraftSummary(currentSummary) ||
-    `${title} is an AI tool collected for editorial review on AI Best Tool.`;
-  const primaryUseCase =
-    suggestedUseCases[0] || 'help users evaluate and adopt the product in practical workflows';
+    cleanDraftSummary(currentSummary) || `${title} is an AI tool collected for editorial review on AI Best Tool.`;
+  const primaryUseCase = suggestedUseCases[0] || 'help users evaluate and adopt the product in practical workflows';
   const improvedEn =
     baseSummary.length >= 90
       ? baseSummary
       : `${baseSummary}. It is especially relevant for teams focused on ${primaryUseCase.toLowerCase()}. Review its positioning, pricing, and media before publishing.`;
-  const improvedZh =
-    `${title} 是一个由 AI Best Tool 自动采集进入审核队列的 AI 工具。它的核心简介是：${baseSummary}。它适合关注「${primaryUseCase}」的用户或团队。发布前建议继续核对官网、价格、截图和核心功能描述。`;
+  const improvedZh = `${title} 是一个由 AI Best Tool 自动采集进入审核队列的 AI 工具。它的核心简介是：${baseSummary}。它适合关注「${primaryUseCase}」的用户或团队。发布前建议继续核对官网、价格、截图和核心功能描述。`;
   const detailLines = [
     improvedEn,
     '',
@@ -400,10 +420,7 @@ function buildImprovedDraftCopy(tool: AdminTool) {
     currentDetail.includes('Collection score:') ||
     currentDetail.includes('Suggested category:') ||
     currentDetail.includes('Source URL:');
-  const detailEn =
-    currentDetail.length >= 220 && !isGeneratedCollectionDetail
-      ? currentDetail
-      : detailLines.join('\n');
+  const detailEn = currentDetail.length >= 220 && !isGeneratedCollectionDetail ? currentDetail : detailLines.join('\n');
   const detailZh = [
     improvedZh,
     '',
@@ -419,7 +436,9 @@ function buildImprovedDraftCopy(tool: AdminTool) {
     '',
     sourceUrl ? `来源 URL：${sourceUrl}` : '',
     outboundUrl ? `跳转 URL：${outboundUrl}` : '',
-  ].filter(Boolean).join('\n');
+  ]
+    .filter(Boolean)
+    .join('\n');
 
   return {
     content: {
@@ -506,7 +525,7 @@ async function notifySubmissionStatusChange(
         'submission_status',
         'Your tool was published / 你的工具已发布',
         `${displayName} is now live. Great work! / ${displayName} 已正式发布，做得很棒！`,
-        `/ai/${toolName}`
+        `/ai/${toolName}`,
       );
       if (submittedByEmail && (await shouldSendSubmissionStatusEmail(submittedBy))) {
         await sendTransactionalEmail({
@@ -535,7 +554,7 @@ async function notifySubmissionStatusChange(
         'submission_status',
         'Submission needs updates / 你的提交需要调整',
         notificationContent,
-        profileLink
+        profileLink,
       );
       if (submittedByEmail && (await shouldSendSubmissionStatusEmail(submittedBy))) {
         await sendTransactionalEmail({
@@ -559,7 +578,7 @@ async function notifySubmissionStatusChange(
         'submission_status',
         'Submission in review / 你的提交正在审核',
         `${displayName} has entered the review queue. / ${displayName} 已进入审核队列。`,
-        profileLink
+        profileLink,
       );
       if (submittedByEmail && (await shouldSendSubmissionStatusEmail(submittedBy))) {
         await sendTransactionalEmail({
@@ -586,9 +605,7 @@ function getSubmittedByEmailFromFeatures(features: unknown): string | null {
 
   const record = features as Record<string, unknown>;
   const submission =
-    record.submission && typeof record.submission === 'object'
-      ? (record.submission as Record<string, unknown>)
-      : null;
+    record.submission && typeof record.submission === 'object' ? (record.submission as Record<string, unknown>) : null;
   const email = submission?.submittedByEmail;
 
   return typeof email === 'string' && email.trim().length > 0 ? email.trim() : null;
@@ -832,7 +849,7 @@ export async function getAdminToolById(id: string): Promise<AdminTool | null> {
  * Publish internal drafts only when they pass the full evidence checklist.
  */
 export async function publishReadyTools(
-  toolIds: string[]
+  toolIds: string[],
 ): Promise<{ success: boolean; published: number; skipped: number; error?: string }> {
   try {
     const reviewer = await requireAdmin();
@@ -871,7 +888,7 @@ export async function publishReadyTools(
 }
 
 export async function markPendingFollowedUp(
-  toolIds: string[]
+  toolIds: string[],
 ): Promise<{ success: boolean; updated: number; error?: string }> {
   try {
     await requireAdmin();
@@ -900,7 +917,7 @@ export async function markPendingFollowedUp(
           AND created_at <= NOW() - (${submissionReviewSlaHoursSql} * INTERVAL '1 hour')
         RETURNING name
       `,
-      [ids]
+      [ids],
     );
 
     revalidateAdminToolPaths();
@@ -922,22 +939,20 @@ export async function markPendingFollowedUp(
 /**
  * Approve a tool (change status to published)
  */
-export async function approveTool(
-  toolId: string
-): Promise<{ success: boolean; error?: string }> {
+export async function approveTool(toolId: string): Promise<{ success: boolean; error?: string }> {
   try {
     const reviewer = await requireAdmin();
 
     const pool = getPool();
     const existingResult = await pool.query(
       `
-        SELECT id, name, submitted_by, title, features, url, next_review_date, status,
+        SELECT id, name, submitted_by, created_at, title, features, url, next_review_date, status,
           category_id, image_url, thumbnail_url, content, detail, pricing, tags
         FROM tools
         WHERE id = $1
         LIMIT 1
       `,
-      [toolId]
+      [toolId],
     );
 
     if (existingResult.rows.length === 0) {
@@ -947,18 +962,26 @@ export async function approveTool(
     const existingRow = existingResult.rows[0];
     if (existingRow.status !== 'pending') return { success: false, error: 'Tool is not pending review' };
     const blockers = getMonitorPublicationBlockers(existingRow);
-    if (blockers.length) return { success: false, error: `Complete monitor publication fields: ${blockers.join(', ')}.` };
+    if (blockers.length)
+      return { success: false, error: `Complete monitor publication fields: ${blockers.join(', ')}.` };
 
+    const sourceGate = await pool.query(`SELECT id FROM tools WHERE id=$1 AND ${publicationSourceEligibleSql()}`, [
+      toolId,
+    ]);
+    if (!sourceGate.rows.length) return { success: false, error: 'Submission source / publication policy blocked.' };
     const existingFeatures = getRecord(existingRow.features);
     const submission = getRecord(existingFeatures.submission);
     const commercial = getCommercialFeature(existingRow.features);
-    const nextFeatures = withMonitorPublicationReview({
-      ...existingFeatures,
-      submission: {
-        ...submission,
-        commercial: buildCommercialStateForCurrentStatus(commercial, 'published'),
+    const nextFeatures = withMonitorPublicationReview(
+      {
+        ...existingFeatures,
+        submission: {
+          ...submission,
+          commercial: buildCommercialStateForCurrentStatus(commercial, 'published'),
+        },
       },
-    }, reviewer.email || reviewer.id);
+      reviewer.email || reviewer.id,
+    );
 
     const result = await pool.query(
       `UPDATE tools
@@ -966,16 +989,14 @@ export async function approveTool(
            next_review_date = $4, updated_at = NOW()
        WHERE id = $3 AND status = 'pending'
        RETURNING name, submitted_by, title, features`,
-      ['published', JSON.stringify(nextFeatures), toolId, getMonitorReviewDate(existingRow.next_review_date)]
+      ['published', JSON.stringify(nextFeatures), toolId, getMonitorReviewDate(existingRow.next_review_date)],
     );
     if (!result.rows[0]) return { success: false, error: 'Tool is no longer pending review' };
 
     if (result.rows[0]) {
       const row = result.rows[0];
       const localizedTitle =
-        typeof row.title === 'object' && row.title !== null
-          ? (row.title.en || row.title.zh || '')
-          : '';
+        typeof row.title === 'object' && row.title !== null ? row.title.en || row.title.zh || '' : '';
       await trackCommerceEvent(
         'publish_success',
         {
@@ -990,7 +1011,7 @@ export async function approveTool(
         'published',
         row.name,
         localizedTitle,
-        getSubmittedByEmailFromFeatures(row.features)
+        getSubmittedByEmailFromFeatures(row.features),
       );
     }
 
@@ -1010,10 +1031,7 @@ export async function approveTool(
 /**
  * Reject a tool (change status to rejected)
  */
-export async function rejectTool(
-  toolId: string,
-  reason?: string
-): Promise<{ success: boolean; error?: string }> {
+export async function rejectTool(toolId: string, reason?: string): Promise<{ success: boolean; error?: string }> {
   try {
     await requireAdmin();
 
@@ -1032,15 +1050,13 @@ export async function rejectTool(
            )
        WHERE id = $2
        RETURNING name, submitted_by, title, features`,
-      ['rejected', toolId, rejectionReason]
+      ['rejected', toolId, rejectionReason],
     );
 
     if (result.rows[0]) {
       const row = result.rows[0];
       const localizedTitle =
-        typeof row.title === 'object' && row.title !== null
-          ? (row.title.en || row.title.zh || '')
-          : '';
+        typeof row.title === 'object' && row.title !== null ? row.title.en || row.title.zh || '' : '';
       await notifySubmissionStatusChange(
         row.submitted_by ?? null,
         'rejected',
@@ -1119,7 +1135,7 @@ export async function updateTool(
         strategicValue?: number;
       };
     };
-  }
+  },
 ): Promise<{ success: boolean; error?: string }> {
   try {
     const reviewer = await requireAdmin();
@@ -1133,6 +1149,7 @@ export async function updateTool(
           url,
           next_review_date,
           submitted_by,
+          created_at,
           title,
           features,
           category_id,
@@ -1145,7 +1162,7 @@ export async function updateTool(
         FROM tools
         WHERE id = $1
       `,
-      [toolId]
+      [toolId],
     );
 
     if (existingResult.rows.length === 0) {
@@ -1162,8 +1179,13 @@ export async function updateTool(
     const nextPricing = parseToolPricingPatch(data.pricing);
     if (existingStatus === 'draft' && Object.keys(data).length === 1 && nextPricing !== undefined) {
       const snapshot = await pool.query('SELECT to_jsonb(t) AS row FROM tools t WHERE id=$1', [toolId]);
-      await updateDraftToolPricing({ toolId, reviewerId: reviewer.id,
-        expectedHash: toolPricingSnapshotHash(snapshot.rows[0].row), pricing: nextPricing, mode: 'commit' });
+      await updateDraftToolPricing({
+        toolId,
+        reviewerId: reviewer.id,
+        expectedHash: toolPricingSnapshotHash(snapshot.rows[0].row),
+        pricing: nextPricing,
+        mode: 'commit',
+      });
       revalidateAdminToolPaths();
       revalidatePublicToolPaths(existingName);
       return { success: true };
@@ -1175,6 +1197,8 @@ export async function updateTool(
         : getCommercialFeature(existingResult.rows[0].features).plan;
 
     const prospectiveTool = {
+      submitted_by: existingResult.rows[0].submitted_by,
+      created_at: existingResult.rows[0].created_at,
       url: data.url !== undefined ? normalizeRequiredText(data.url, 'Website URL') : existingResult.rows[0].url,
       category_id:
         data.category_id !== undefined ? normalizeNullableText(data.category_id) : existingResult.rows[0].category_id,
@@ -1390,7 +1414,7 @@ export async function updateTool(
             throw new Error(`${key} market score must be between 0 and ${maximum}.`);
           }
           return [key, Math.round(value)];
-        })
+        }),
       ) as Record<keyof typeof scoreLimits, number>;
       const score = Object.values(scores).reduce((total, value) => total + value, 0);
 
@@ -1459,28 +1483,41 @@ export async function updateTool(
         ...commercial,
         ...(data.commercialPlan !== undefined ? { plan: data.commercialPlan } : {}),
         ...(data.commercialStatus !== undefined ? { status: data.commercialStatus } : {}),
-        ...(data.fastTrackRequested !== undefined
-          ? { fastTrackRequested: data.fastTrackRequested }
-          : {}),
-        ...(data.featuredDaysRequested !== undefined
-          ? { featuredDaysRequested: data.featuredDaysRequested }
-          : {}),
+        ...(data.fastTrackRequested !== undefined ? { fastTrackRequested: data.fastTrackRequested } : {}),
+        ...(data.featuredDaysRequested !== undefined ? { featuredDaysRequested: data.featuredDaysRequested } : {}),
         ...(data.paymentConfirmed !== undefined ? { paymentConfirmed: data.paymentConfirmed } : {}),
         ...(data.featuredActiveFrom !== undefined
           ? { featuredActiveFrom: normalizeNullableText(data.featuredActiveFrom) }
           : {}),
-        ...(data.featuredUntil !== undefined
-          ? { featuredUntil: normalizeNullableText(data.featuredUntil) }
-          : {}),
-        ...(data.isSponsoredPlacement !== undefined
-          ? { isSponsoredPlacement: data.isSponsoredPlacement }
-          : {}),
+        ...(data.featuredUntil !== undefined ? { featuredUntil: normalizeNullableText(data.featuredUntil) } : {}),
+        ...(data.isSponsoredPlacement !== undefined ? { isSponsoredPlacement: data.isSponsoredPlacement } : {}),
         ...(data.paymentUrl !== undefined ? { paymentUrl: normalizeNullableText(data.paymentUrl) } : {}),
         updatedAt: new Date().toISOString(),
       };
 
       if (nextStatus === 'published') {
-        nextCommercial = buildCommercialStateForCurrentStatus(nextCommercial, 'published');
+        const existingCommercial = getCommercialFeature(existingResult.rows[0].features);
+        const existingWindow =
+          existingCommercial.isSponsoredPlacement === true &&
+          Boolean(existingCommercial.featuredActiveFrom && existingCommercial.featuredUntil);
+        if (
+          existingWindow &&
+          !hasFeaturedPayment(existingCommercial) &&
+          ((data.featuredActiveFrom !== undefined &&
+            data.featuredActiveFrom !== existingCommercial.featuredActiveFrom) ||
+            (data.featuredUntil !== undefined && data.featuredUntil !== existingCommercial.featuredUntil))
+        )
+          return {
+            success: false,
+            error: 'Existing legacy placement dates are preserved; contact the owner for manual changes.',
+          };
+        if (
+          !existingWindow &&
+          !hasFeaturedPayment(existingCommercial) &&
+          (data.isSponsoredPlacement === true || data.featuredActiveFrom || data.featuredUntil)
+        )
+          return { success: false, error: 'Featured payment must be verified independently; new sales are paused.' };
+        nextCommercial = buildCommercialStateForCurrentStatus(nextCommercial, 'published', existingWindow);
       }
 
       nextFeaturesForUpdate = {
@@ -1494,8 +1531,13 @@ export async function updateTool(
     }
 
     if (nextStatus === 'published' && existingStatus !== 'published') {
+      const sourceGate = await pool.query(`SELECT id FROM tools WHERE id=$1 AND ${publicationSourceEligibleSql()}`, [
+        toolId,
+      ]);
+      if (!sourceGate.rows.length) return { success: false, error: 'Submission source / publication policy blocked.' };
       const blockers = getMonitorPublicationBlockers({ ...prospectiveTool, features: nextFeaturesForUpdate });
-      if (blockers.length) return { success: false, error: `Complete monitor publication fields: ${blockers.join(', ')}.` };
+      if (blockers.length)
+        return { success: false, error: `Complete monitor publication fields: ${blockers.join(', ')}.` };
       nextFeaturesForUpdate = withMonitorPublicationReview(nextFeaturesForUpdate, reviewer.email || reviewer.id);
       shouldUpdateFeatures = true;
       updates.push(`page_quality_status = 'monitor'`);
@@ -1524,20 +1566,10 @@ export async function updateTool(
     const finalStatus = (updated.rows[0]?.status as ToolStatus | undefined) || existingStatus;
     if (submittedBy && finalStatus !== existingStatus) {
       const titleObj = updated.rows[0]?.title ?? existingTitleRaw;
-      const localizedTitle =
-        typeof titleObj === 'object' && titleObj !== null
-          ? (titleObj.en || titleObj.zh || '')
-          : '';
+      const localizedTitle = typeof titleObj === 'object' && titleObj !== null ? titleObj.en || titleObj.zh || '' : '';
       const nextName = (updated.rows[0]?.name as string | undefined) || existingName;
-      const nextEmail =
-        getSubmittedByEmailFromFeatures(updated.rows[0]?.features) || submittedByEmail;
-      await notifySubmissionStatusChange(
-        submittedBy,
-        finalStatus,
-        nextName,
-        localizedTitle,
-        nextEmail
-      );
+      const nextEmail = getSubmittedByEmailFromFeatures(updated.rows[0]?.features) || submittedByEmail;
+      await notifySubmissionStatusChange(submittedBy, finalStatus, nextName, localizedTitle, nextEmail);
     }
 
     revalidateAdminToolPaths();
@@ -1554,9 +1586,7 @@ export async function updateTool(
   }
 }
 
-export async function improveDraftTool(
-  toolId: string
-): Promise<{ success: boolean; error?: string }> {
+export async function improveDraftTool(toolId: string): Promise<{ success: boolean; error?: string }> {
   try {
     await requireAdmin();
 
@@ -1583,12 +1613,7 @@ export async function improveDraftTool(
             updated_at = NOW()
         WHERE id = $1
       `,
-      [
-        toolId,
-        JSON.stringify(improved.content),
-        JSON.stringify(improved.detail),
-        JSON.stringify(improved.features),
-      ]
+      [toolId, JSON.stringify(improved.content), JSON.stringify(improved.detail), JSON.stringify(improved.features)],
     );
 
     revalidateAdminToolPaths();
@@ -1604,16 +1629,12 @@ export async function improveDraftTool(
   }
 }
 
-export async function markToolMediaNeeded(
-  toolId: string
-): Promise<{ success: boolean; error?: string }> {
+export async function markToolMediaNeeded(toolId: string): Promise<{ success: boolean; error?: string }> {
   try {
     await requireAdmin();
 
     const pool = getPool();
-    const result = await pool.query('SELECT name, features FROM tools WHERE id = $1', [
-      toolId,
-    ]);
+    const result = await pool.query('SELECT name, features FROM tools WHERE id = $1', [toolId]);
 
     if (result.rows.length === 0) {
       return { success: false, error: 'Tool not found' };
@@ -1637,7 +1658,7 @@ export async function markToolMediaNeeded(
             reason: 'Logo or thumbnail missing before publication.',
           },
         }),
-      ]
+      ],
     );
 
     revalidateAdminToolPaths();
@@ -1653,17 +1674,12 @@ export async function markToolMediaNeeded(
   }
 }
 
-export async function useToolImageAsThumbnail(
-  toolId: string
-): Promise<{ success: boolean; error?: string }> {
+export async function useToolImageAsThumbnail(toolId: string): Promise<{ success: boolean; error?: string }> {
   try {
     await requireAdmin();
 
     const pool = getPool();
-    const result = await pool.query(
-      'SELECT name, image_url FROM tools WHERE id = $1',
-      [toolId]
-    );
+    const result = await pool.query('SELECT name, image_url FROM tools WHERE id = $1', [toolId]);
 
     if (result.rows.length === 0) {
       return { success: false, error: 'Tool not found' };
@@ -1682,7 +1698,7 @@ export async function useToolImageAsThumbnail(
             updated_at = NOW()
         WHERE id = $1
       `,
-      [toolId, imageUrl]
+      [toolId, imageUrl],
     );
 
     revalidateAdminToolPaths();
@@ -1701,16 +1717,12 @@ export async function useToolImageAsThumbnail(
 /**
  * Delete a tool
  */
-export async function deleteTool(
-  toolId: string
-): Promise<{ success: boolean; error?: string }> {
+export async function deleteTool(toolId: string): Promise<{ success: boolean; error?: string }> {
   try {
     await requireAdmin();
 
     const pool = getPool();
-    const result = await pool.query('DELETE FROM tools WHERE id = $1 RETURNING name', [
-      toolId,
-    ]);
+    const result = await pool.query('DELETE FROM tools WHERE id = $1 RETURNING name', [toolId]);
 
     revalidateAdminToolPaths();
     revalidatePublicToolPaths(result.rows[0]?.name);
@@ -1784,9 +1796,7 @@ export async function getToolsStats(): Promise<{
   }
 }
 
-export async function getOperationalStats(
-  range: '7d' | '30d' | 'all' = 'all'
-): Promise<{
+export async function getOperationalStats(range: '7d' | '30d' | 'all' = 'all'): Promise<{
   candidatesLast24h: number;
   newCandidates: number;
   draftTools: number;
@@ -1797,7 +1807,7 @@ export async function getOperationalStats(
   pendingDeveloperSubmissions: number;
   overduePendingSubmissions: number;
   followedUpOverdueSubmissions: number;
-  }> {
+}> {
   try {
     await requireAdmin();
 
@@ -1806,8 +1816,8 @@ export async function getOperationalStats(
       range === '7d'
         ? `AND created_at >= NOW() - INTERVAL '7 days'`
         : range === '30d'
-        ? `AND created_at >= NOW() - INTERVAL '30 days'`
-        : '';
+          ? `AND created_at >= NOW() - INTERVAL '30 days'`
+          : '';
     const result = await pool.query(`
       SELECT
         (
@@ -1910,7 +1920,7 @@ export async function cleanupExpiredSponsoredPlacementsBySystem(): Promise<{
           COALESCE(features->'submission'->'commercial'->>'isSponsoredPlacement', 'false') = 'true'
           AND NULLIF(features->'submission'->'commercial'->>'featuredUntil', '') IS NOT NULL
           AND NULLIF(features->'submission'->'commercial'->>'featuredUntil', '')::timestamptz < NOW()
-      `
+      `,
     );
 
     revalidateAdminToolPaths();
@@ -2031,10 +2041,7 @@ async function ensureClaimInviteReminderLogTable() {
   `);
 }
 
-async function hasClaimInviteReminderBeenSent(
-  toolId: string,
-  reminderType: ClaimInviteReminderType,
-): Promise<boolean> {
+async function hasClaimInviteReminderBeenSent(toolId: string, reminderType: ClaimInviteReminderType): Promise<boolean> {
   const pool = getPool();
   const result = await pool.query(
     `
@@ -2188,12 +2195,9 @@ export async function sendFeaturedRenewalRemindersBySystem(): Promise<{
           1,
           Math.ceil((new Date(tool.featuredUntil).getTime() - Date.now()) / (1000 * 60 * 60 * 24)),
         );
-        const reminderType: FeaturedRenewalReminderType =
-          daysLeft <= 1 ? 'featured_ending_1d' : 'featured_ending_3d';
+        const reminderType: FeaturedRenewalReminderType = daysLeft <= 1 ? 'featured_ending_1d' : 'featured_ending_3d';
         const titleRecord =
-          tool.title && typeof tool.title === 'object'
-            ? (tool.title as Record<string, unknown>)
-            : null;
+          tool.title && typeof tool.title === 'object' ? (tool.title as Record<string, unknown>) : null;
         const displayName =
           (typeof titleRecord?.en === 'string' && titleRecord.en.trim()) ||
           (typeof titleRecord?.zh === 'string' && titleRecord.zh.trim()) ||
@@ -2208,11 +2212,7 @@ export async function sendFeaturedRenewalRemindersBySystem(): Promise<{
           return { sent: 0, skipped: 1 };
         }
 
-        const reminderAlreadySent = await hasFeaturedRenewalReminderBeenSent(
-          tool.id,
-          reminderType,
-          tool.featuredUntil,
-        );
+        const reminderAlreadySent = await hasFeaturedRenewalReminderBeenSent(tool.id, reminderType, tool.featuredUntil);
 
         if (reminderAlreadySent) {
           return { sent: 0, skipped: 1 };
@@ -2333,9 +2333,7 @@ export async function sendClaimInvitesBySystem(): Promise<{
         }
 
         const titleRecord =
-          tool.title && typeof tool.title === 'object'
-            ? (tool.title as Record<string, unknown>)
-            : null;
+          tool.title && typeof tool.title === 'object' ? (tool.title as Record<string, unknown>) : null;
         const displayName =
           (typeof titleRecord?.en === 'string' && titleRecord.en.trim()) ||
           (typeof titleRecord?.zh === 'string' && titleRecord.zh.trim()) ||
@@ -2489,9 +2487,7 @@ export async function sendProfileUpdateRemindersBySystem(): Promise<{
         }
 
         const titleRecord =
-          tool.title && typeof tool.title === 'object'
-            ? (tool.title as Record<string, unknown>)
-            : null;
+          tool.title && typeof tool.title === 'object' ? (tool.title as Record<string, unknown>) : null;
         const displayName =
           (typeof titleRecord?.en === 'string' && titleRecord.en.trim()) ||
           (typeof titleRecord?.zh === 'string' && titleRecord.zh.trim()) ||
@@ -2606,8 +2602,7 @@ export async function getFeaturedPlacementStats(): Promise<{
       .map((row) => {
         const featuredActiveFrom =
           typeof row.featuredActiveFrom === 'string' && row.featuredActiveFrom ? row.featuredActiveFrom : null;
-        const featuredUntil =
-          typeof row.featuredUntil === 'string' && row.featuredUntil ? row.featuredUntil : null;
+        const featuredUntil = typeof row.featuredUntil === 'string' && row.featuredUntil ? row.featuredUntil : null;
         const activeFromTime = featuredActiveFrom ? new Date(featuredActiveFrom).getTime() : null;
         const untilTime = featuredUntil ? new Date(featuredUntil).getTime() : null;
         const isSponsoredPlacement = row.is_sponsored_placement === true || row.is_sponsored_placement === 'true';
@@ -2630,10 +2625,7 @@ export async function getFeaturedPlacementStats(): Promise<{
           activeFrom: featuredActiveFrom,
           featuredUntil,
           daysLeft,
-          state: (isLive ? 'live' : isReserved ? 'reserved' : 'expired') as
-            | 'live'
-            | 'reserved'
-            | 'expired',
+          state: (isLive ? 'live' : isReserved ? 'reserved' : 'expired') as 'live' | 'reserved' | 'expired',
         };
       })
       .filter((item) => item.state !== 'expired' || item.featuredUntil !== null);
@@ -2663,9 +2655,7 @@ export async function getFeaturedPlacementStats(): Promise<{
   }
 }
 
-export async function getDeveloperOutreachQueue(
-  limit: number = 20,
-): Promise<AdminOutreachQueueItem[]> {
+export async function getDeveloperOutreachQueue(limit: number = 20): Promise<AdminOutreachQueueItem[]> {
   try {
     await requireAdmin();
 
@@ -2801,8 +2791,12 @@ export async function getDeveloperOutreachQueue(
           return priorityDiff;
         }
 
-        const aFollowUp = a.outreachNextFollowUpAt ? new Date(a.outreachNextFollowUpAt).getTime() : Number.POSITIVE_INFINITY;
-        const bFollowUp = b.outreachNextFollowUpAt ? new Date(b.outreachNextFollowUpAt).getTime() : Number.POSITIVE_INFINITY;
+        const aFollowUp = a.outreachNextFollowUpAt
+          ? new Date(a.outreachNextFollowUpAt).getTime()
+          : Number.POSITIVE_INFINITY;
+        const bFollowUp = b.outreachNextFollowUpAt
+          ? new Date(b.outreachNextFollowUpAt).getTime()
+          : Number.POSITIVE_INFINITY;
 
         if (aFollowUp !== bFollowUp) {
           return aFollowUp - bFollowUp;
@@ -2844,7 +2838,9 @@ export async function updateOutreachStatus(input: {
         ? new Date(nextFollowUpAt).toISOString()
         : null;
     const normalizedClosedReason =
-      input.status === 'closed' && closedReason && validOutreachClosedReasons.includes(closedReason as OutreachClosedReason)
+      input.status === 'closed' &&
+      closedReason &&
+      validOutreachClosedReasons.includes(closedReason as OutreachClosedReason)
         ? closedReason
         : null;
 
@@ -2972,9 +2968,7 @@ export async function getOutreachHistorySummary(): Promise<AdminOutreachHistoryS
   }
 }
 
-export async function getOutreachNeedsClassification(
-  limit = 20
-): Promise<AdminOutreachClassificationItem[]> {
+export async function getOutreachNeedsClassification(limit = 20): Promise<AdminOutreachClassificationItem[]> {
   try {
     await requireAdmin();
 
@@ -3013,8 +3007,11 @@ export async function getOutreachNeedsClassification(
           .toLowerCase() || '',
       claimStatus: typeof row.claimStatus === 'string' ? row.claimStatus : null,
       outreachUpdatedAt:
-        typeof row.outreachUpdatedAt === 'string' && row.outreachUpdatedAt.trim().length > 0 ? row.outreachUpdatedAt : null,
-      outreachNote: typeof row.outreachNote === 'string' && row.outreachNote.trim().length > 0 ? row.outreachNote.trim() : null,
+        typeof row.outreachUpdatedAt === 'string' && row.outreachUpdatedAt.trim().length > 0
+          ? row.outreachUpdatedAt
+          : null,
+      outreachNote:
+        typeof row.outreachNote === 'string' && row.outreachNote.trim().length > 0 ? row.outreachNote.trim() : null,
       outreachClosedReason:
         typeof row.outreachClosedReason === 'string' && validOutreachClosedReasons.includes(row.outreachClosedReason)
           ? (row.outreachClosedReason as OutreachClosedReason)
@@ -3125,9 +3122,7 @@ export async function getOutreachCommercialBridgeSummary(): Promise<AdminOutreac
   }
 }
 
-export async function getOutreachExecutorSummary(
-  limit = 5
-): Promise<AdminOutreachExecutorSummaryItem[]> {
+export async function getOutreachExecutorSummary(limit = 5): Promise<AdminOutreachExecutorSummaryItem[]> {
   try {
     await requireAdmin();
 
@@ -3181,7 +3176,9 @@ export async function getOutreachExecutorSummary(
       recentUpdates: Number(row.recentUpdates || 0),
       claimedCount: Number(row.claimedCount || 0),
       claimToPaidRate:
-        Number(row.claimedCount || 0) > 0 ? Math.round((Number(row.paidPlanCount || 0) / Number(row.claimedCount || 0)) * 100) : 0,
+        Number(row.claimedCount || 0) > 0
+          ? Math.round((Number(row.paidPlanCount || 0) / Number(row.claimedCount || 0)) * 100)
+          : 0,
       claimToFeaturedLiveRate:
         Number(row.claimedCount || 0) > 0
           ? Math.round((Number(row.featuredLiveCount || 0) / Number(row.claimedCount || 0)) * 100)
@@ -3197,9 +3194,7 @@ export async function getOutreachExecutorSummary(
   }
 }
 
-export async function getPaidListingBlockerSummary(
-  limit = 8
-): Promise<AdminPaidListingBlockerSummary> {
+export async function getPaidListingBlockerSummary(limit = 8): Promise<AdminPaidListingBlockerSummary> {
   try {
     await requireAdmin();
 
@@ -3277,7 +3272,7 @@ export async function getPaidListingBlockerSummary(
 
 export async function activateCommercialPlacementBySystem(
   toolId: string,
-  transactionId?: string | null
+  transactionId?: string | null,
 ): Promise<{ success: boolean; error?: string; name?: string }> {
   try {
     const pool = getPool();
@@ -3290,6 +3285,21 @@ export async function activateCommercialPlacementBySystem(
     const features = getRecord(row.features);
     const submission = getRecord(features.submission);
     const commercial = getRecord(submission.commercial);
+    if (transactionId) {
+      const proof = await verifyExistingListingPayment(transactionId, toolId);
+      if (proof.stage === 'review' || proof.stage === 'legacy_full') {
+        commercial.paymentConfirmed = true;
+        commercial.paymentConfirmedAt = commercial.paymentConfirmedAt || new Date().toISOString();
+        commercial.transactionId = transactionId;
+      }
+      if (proof.stage === 'featured' || proof.stage === 'legacy_full') {
+        commercial.featuredPaymentConfirmed = true;
+        commercial.featuredTransactionId = transactionId;
+        commercial.featuredDaysRequested = proof.featuredDays;
+      }
+    } else {
+      await requireAdmin(); // An untrusted caller cannot turn a boolean / arbitrary id into payment.
+    }
     const nextFeatures = {
       ...features,
       submission: {
@@ -3297,7 +3307,8 @@ export async function activateCommercialPlacementBySystem(
         commercial: buildCommercialStateForCurrentStatus(
           commercial,
           row.status as ToolStatus,
-          transactionId
+          commercial.isSponsoredPlacement === true &&
+            Boolean(commercial.featuredActiveFrom && commercial.featuredUntil),
         ),
       },
     };
@@ -3308,7 +3319,7 @@ export async function activateCommercialPlacementBySystem(
         SET features = $2, updated_at = NOW()
         WHERE id = $1
       `,
-      [toolId, JSON.stringify(nextFeatures)]
+      [toolId, JSON.stringify(nextFeatures)],
     );
 
     revalidateAdminToolPaths();
@@ -3372,9 +3383,7 @@ export async function markCommercialPaymentFailedBySystem(
   }
 }
 
-export async function activateCommercialPlacement(
-  toolId: string
-): Promise<{ success: boolean; error?: string }> {
+export async function activateCommercialPlacement(toolId: string): Promise<{ success: boolean; error?: string }> {
   try {
     await requireAdmin();
     const activation = await activateCommercialPlacementBySystem(toolId, null);
@@ -3391,9 +3400,7 @@ export async function activateCommercialPlacement(
   }
 }
 
-export async function getSubmissionFunnelStats(
-  range: '7d' | '30d' | 'all' = 'all'
-): Promise<{
+export async function getSubmissionFunnelStats(range: '7d' | '30d' | 'all' = 'all'): Promise<{
   totalSubmitted: number;
   pending: number;
   published: number;
@@ -3409,8 +3416,8 @@ export async function getSubmissionFunnelStats(
       range === '7d'
         ? `AND created_at >= NOW() - INTERVAL '7 days'`
         : range === '30d'
-        ? `AND created_at >= NOW() - INTERVAL '30 days'`
-        : '';
+          ? `AND created_at >= NOW() - INTERVAL '30 days'`
+          : '';
     const result = await pool.query(`
       SELECT
         COUNT(*) FILTER (WHERE submitted_by IS NOT NULL ${createdAtFilter})::int AS total_submitted,
@@ -3435,8 +3442,7 @@ export async function getSubmissionFunnelStats(
     const published = Number(row.published_submitted || 0);
     const rejected = Number(row.rejected_submitted || 0);
     const avgReviewHoursRaw = Number(row.avg_review_hours || 0);
-    const publishedRate =
-      totalSubmitted > 0 ? Math.round((published / totalSubmitted) * 100) : 0;
+    const publishedRate = totalSubmitted > 0 ? Math.round((published / totalSubmitted) * 100) : 0;
 
     return {
       totalSubmitted,
@@ -3444,9 +3450,7 @@ export async function getSubmissionFunnelStats(
       published,
       rejected,
       publishedRate,
-      avgReviewHours: Number.isFinite(avgReviewHoursRaw)
-        ? Math.round(avgReviewHoursRaw * 10) / 10
-        : 0,
+      avgReviewHours: Number.isFinite(avgReviewHoursRaw) ? Math.round(avgReviewHoursRaw * 10) / 10 : 0,
     };
   } catch (error) {
     console.error('Error fetching submission funnel stats:', error);

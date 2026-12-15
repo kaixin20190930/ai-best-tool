@@ -4,7 +4,7 @@ import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
 
 import { authConfig, getOAuthRedirectUrl, getSiteUrl } from '@/lib/config/auth';
-import { safeLocalizedReturnPath } from '@/lib/navigation/localizedPaths';
+import { safeAuthReturnPath } from '@/lib/navigation/localizedPaths';
 import { recordDistributionAttributionEvent } from '@/lib/services/distributionAttribution';
 import { createClient } from '@/lib/supabase/server';
 
@@ -17,7 +17,7 @@ function getAuthErrorMessage(error: unknown) {
 }
 
 function getSafeRedirectPath(value: FormDataEntryValue | null, fallback: string) {
-  return safeLocalizedReturnPath(value) || fallback;
+  return safeAuthReturnPath(value) || fallback;
 }
 
 /**
@@ -27,6 +27,7 @@ export async function signUp(formData: FormData) {
   const email = formData.get('email') as string;
   const password = formData.get('password') as string;
   const username = formData.get('username') as string;
+  const next = getSafeRedirectPath(formData.get('redirectTo'), '/submit');
 
   // Validate inputs
   if (!email || !password || !username) {
@@ -44,7 +45,7 @@ export async function signUp(formData: FormData) {
         data: {
           username,
         },
-        emailRedirectTo: `${getSiteUrl()}/auth/callback`,
+        emailRedirectTo: `${getSiteUrl()}/auth/callback?next=${encodeURIComponent(next)}`,
       },
     });
 
@@ -70,7 +71,7 @@ export async function signUp(formData: FormData) {
     return { error: getAuthErrorMessage(error) };
   }
 
-  return redirect(authConfig.redirects.afterSignUp);
+  return redirect(`${authConfig.redirects.afterSignUp}?next=${encodeURIComponent(next)}`);
 }
 
 /**
@@ -238,14 +239,14 @@ export async function getSession() {
 /**
  * Resend verification email
  */
-export async function resendVerificationEmail(email: string) {
+export async function resendVerificationEmail(email: string, returnTo?: string) {
   const supabase = await createClient();
 
   const { error } = await supabase.auth.resend({
     type: 'signup',
     email,
     options: {
-      emailRedirectTo: `${getSiteUrl()}/auth/callback`,
+      emailRedirectTo: `${getSiteUrl()}/auth/callback?next=${encodeURIComponent(safeAuthReturnPath(returnTo) || '/submit')}`,
     },
   });
 

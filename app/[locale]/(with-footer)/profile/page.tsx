@@ -414,8 +414,8 @@ export default async function ProfilePage({ params }: { params: { locale: string
               </h3>
               <p className='mt-2 text-sm leading-6 text-slate-600'>
                 {isChinese
-                  ? '这里把前排中的、快到期的和已经过期的条目放在一起，方便你决定要不要续期。'
-                  : 'This groups active, expiring, and expired featured windows so you can decide whether to renew.'}
+                  ? '这里仅跟踪既有展示权益，新的前排销售已暂停。'
+                  : 'This groups active, expiring, and expired featured windows for existing entitlement tracking. New sales are paused.'}
               </p>
             </div>
             <div className='flex flex-wrap gap-2 text-xs font-semibold'>
@@ -469,7 +469,7 @@ export default async function ProfilePage({ params }: { params: { locale: string
                   href='/pricing'
                   className='inline-flex items-center justify-center rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-100'
                 >
-                  {isChinese ? '查看续期方案' : 'View renewal options'}
+                  {isChinese ? '查看既有订单' : 'View existing orders'}
                 </Link>
               </div>
             </div>
@@ -480,13 +480,13 @@ export default async function ProfilePage({ params }: { params: { locale: string
           <div className='flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between'>
             <div className='max-w-2xl'>
               <p className='text-sm font-semibold uppercase tracking-wide text-amber-700'>
-                {isChinese ? '付费与续期' : 'Payment and renewal'}
+                {isChinese ? '既有订单与人工处理' : 'Existing orders and manual help'}
               </p>
               <h3 className='mt-2 text-xl font-bold text-slate-950'>{paymentRenewalTitle}</h3>
               <p className='mt-2 text-sm leading-6 text-slate-600'>
                 {isChinese
-                  ? '提交后如果需要支付或续期，可以直接跳到“我的提交”处理，不必在几个页面之间来回找。'
-                  : 'After submitting, you can go straight to My Submissions to pay or renew instead of bouncing between pages.'}
+                  ? '在“我的提交”补件并查看旧订单；新的付费销售已暂停。'
+                  : 'Use My submissions to resume materials and track existing orders. New sales are paused.'}
               </p>
             </div>
             <div className='flex flex-wrap gap-3'>
@@ -500,7 +500,7 @@ export default async function ProfilePage({ params }: { params: { locale: string
                 href='/pricing'
                 className='inline-flex items-center justify-center rounded-lg border border-amber-200 bg-white px-4 py-2 text-sm font-semibold text-amber-900 hover:bg-amber-100'
               >
-                {isChinese ? '查看定价与续期' : 'View pricing and renew'}
+                {isChinese ? '查看投稿政策' : 'View submission policy'}
               </Link>
             </div>
           </div>

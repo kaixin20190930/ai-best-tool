@@ -61,20 +61,20 @@ export const listingConfig: ListingConfig = {
   currencySymbol: '$',
   listingFeeLabel: 'One-time listing fee',
   valueProposition:
-    'Free submissions stay open. Paid options buy faster review and a fixed visibility window, not guaranteed placement.',
+    'New paid listing, featured and bundle sales are paused. Free material drafts are available; existing orders remain valid.',
   salesBullets: [
-    'Free submissions stay in the standard queue until reviewed.',
-    'Paid review is for launches, updates, and timing-sensitive submissions.',
-    'Featured placement gives you a fixed visibility window and ends automatically.',
+    'New submissions save as drafts, outside the free publication queue.',
+    'Existing paid orders are handled under their original terms.',
+    'New featured sales are paused; existing placement windows remain valid.',
   ],
   pricingTiers: {
     free: {
-      label: 'Free submission',
+      label: 'Material draft',
       priceLabel: '$0',
       amountCents: 0,
-      reviewWindow: '3-7 days',
-      summary: 'Standard review for new listings and general submissions.',
-      highlights: ['Standard review queue', 'No featured placement included'],
+      reviewWindow: 'Draft only — not queued',
+      summary: 'Save and repair materials; new drafts do not enter a free publication queue.',
+      highlights: ['Resume the original draft', 'No publication promise'],
     },
     priorityReview: {
       label: 'Priority review',
@@ -117,9 +117,9 @@ export const listingConfig: ListingConfig = {
   },
   plans: {
     free: {
-      label: 'Free submission',
+      label: 'Material draft',
       summary: 'Reviewed in the standard queue with no visibility guarantee.',
-      reviewWindow: '3-7 days',
+      reviewWindow: 'Draft only — not queued',
       highlights: ['Suitable for general submissions', 'No featured placement included'],
     },
     standard_paid: {

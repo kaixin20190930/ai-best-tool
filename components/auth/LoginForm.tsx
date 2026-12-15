@@ -196,7 +196,10 @@ export function LoginForm({ redirectTo }: { redirectTo?: string }) {
 
       <p className='text-center text-sm text-slate-500'>
         Don&apos;t have an account?{' '}
-        <Link href='/register' className='font-medium text-cyan-700 hover:underline'>
+        <Link
+          href={`/register?${new URLSearchParams({ redirect: redirectTo || '/submit' })}`}
+          className='font-medium text-cyan-700 hover:underline'
+        >
           Sign up
         </Link>
       </p>

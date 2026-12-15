@@ -4,272 +4,142 @@ import { revalidatePath } from 'next/cache';
 import { getPool } from '@/db/neon/client';
 
 import { requireAuth } from '@/lib/auth/middleware';
-import { BASE_URL } from '@/lib/env';
-import { sendTransactionalEmail } from '@/lib/services/mailer';
-import { ensureTagsExist } from '@/lib/services/tags';
-import { createNotification, notifyAdminsOfSubmission } from '@/app/actions/notifications';
-import { shouldSendSubmissionStatusEmail } from '@/app/actions/userPreferences';
-import { recordDistributionAttributionEvent } from '@/lib/services/distributionAttribution';
+import { submissionMaterialGaps, type SubmissionMaterials } from '@/lib/services/submissionMaterials';
+import {
+  entityIdentitySql,
+  productIdentity,
+  publicationSourceEligible,
+  record,
+  SUBMISSION_POLICY_VERSION,
+} from '@/lib/services/submissionPolicy';
 
-interface SubmitToolInput {
-  website: string;
-  url: string;
-  categoryId?: string;
-  description?: string;
-  tags?: string;
-  pricing?: string;
-  imageUrl?: string;
-  thumbnailUrl?: string;
+export interface SubmitToolInput extends SubmissionMaterials {
+  toolId?: string;
+  requestReview?: boolean;
   submissionPlan?: 'free' | 'standard_paid';
   fastTrack?: boolean;
-  featuredDays?: 0 | 3 | 7 | 14;
+  featuredDays?: number;
 }
-
-interface SubmitToolResult {
-  success: boolean;
-  error?: string;
+export async function getOwnSubmissionDraft(toolId: string) {
+  const user = await requireAuth();
+  if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(toolId)) return null;
+  const result = await getPool().query(
+    `SELECT id, title, url, category_id, content, detail, tags, pricing, image_url, thumbnail_url, status, features, submitted_by, created_at FROM tools WHERE id=$1 AND submitted_by=$2 AND status IN ('draft','pending','rejected')`,
+    [toolId, user.id],
+  );
+  return result.rows[0] || null;
 }
-
-function normalizeUrl(url: string): string {
-  const trimmed = url.trim();
-  const withProtocol = /^https?:\/\//i.test(trimmed) ? trimmed : `https://${trimmed}`;
-  const parsed = (() => {
-    try {
-      return new URL(withProtocol);
-    } catch {
-      return null;
-    }
-  })();
-
-  if (!parsed) {
-    throw new TypeError('Invalid URL');
-  }
-
-  return parsed.toString();
-}
-
-function normalizeOptionalUrl(url?: string): string | null {
-  const trimmed = url?.trim();
-
-  if (!trimmed) {
-    return null;
-  }
-
-  return normalizeUrl(trimmed);
-}
-
-function normalizeTags(tags?: string): string[] {
-  if (!tags) {
-    return [];
-  }
-
-  return tags
-    .split(',')
-    .map((tag) =>
-      tag
-        .trim()
-        .toLowerCase()
-        .replace(/https?:\/\//g, '')
-        .replace(/\s+/g, '-')
-        .replace(/[^a-z0-9-]+/g, '-')
-        .replace(/-+/g, '-')
-        .replace(/^-+|-+$/g, ''),
-    )
-    .filter(Boolean)
-    .filter((tag, index, array) => array.indexOf(tag) === index)
-    .slice(0, 12);
-}
-
-function slugify(value: string): string {
-  return value
-    .trim()
-    .toLowerCase()
-    .replace(/https?:\/\//g, '')
-    .replace(/^www\./, '')
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-+|-+$/g, '')
-    .slice(0, 80);
-}
-
-async function createUniqueToolSlug(base: string, suffix = 1): Promise<string> {
-  const pool = getPool();
-  const normalizedBase = slugify(base) || 'ai-tool';
-  const candidate = suffix === 1 ? normalizedBase : `${normalizedBase}-${suffix}`;
-  const existing = await pool.query('SELECT 1 FROM tools WHERE name = $1 LIMIT 1', [candidate]);
-
-  if (existing.rows.length === 0) {
-    return candidate;
-  }
-
-  return createUniqueToolSlug(base, suffix + 1);
-}
-
-export async function submitTool(input: SubmitToolInput): Promise<SubmitToolResult> {
+export async function submitTool(
+  input: SubmitToolInput,
+): Promise<{ success: boolean; error?: string; toolId?: string; gaps?: string[]; status?: string }> {
+  const client = await getPool().connect();
   try {
     const user = await requireAuth();
-    const website = input.website.trim();
-    const description = input.description?.trim();
-    const pricing = input.pricing || 'freemium';
-    const submissionPlan = input.submissionPlan || 'free';
-    const fastTrack = Boolean(input.fastTrack);
-    const featuredDays = input.featuredDays || 0;
-    const categoryId = input.categoryId?.trim() || null;
-
-    if (website.length < 2) {
-      return { success: false, error: 'Please enter a valid tool name.' };
-    }
-
-    if (description && description.length > 800) {
-      return { success: false, error: 'Description is too long.' };
-    }
-
-    if (!['free', 'freemium', 'paid'].includes(pricing)) {
-      return { success: false, error: 'Please select a valid pricing option.' };
-    }
-    if (!['free', 'standard_paid'].includes(submissionPlan)) {
-      return { success: false, error: 'Please select a valid submission plan.' };
-    }
-    if (![0, 3, 7, 14].includes(featuredDays)) {
-      return { success: false, error: 'Please select a valid featured duration.' };
-    }
-    if (submissionPlan === 'free' && fastTrack) {
-      return { success: false, error: 'Fast track is available for paid plan only.' };
-    }
-
-    const url = normalizeUrl(input.url);
-    const imageUrl = normalizeOptionalUrl(input.imageUrl);
-    const thumbnailUrl = normalizeOptionalUrl(input.thumbnailUrl);
-    const tags = normalizeTags(input.tags);
-    const urlHost = (() => {
-      try {
-        return new URL(url).hostname.replace(/^www\./, '');
-      } catch {
-        return '';
-      }
-    })();
-    const slug = await createUniqueToolSlug(website || urlHost);
-    const title = { en: website, zh: website };
-    const content = {
-      en: description || `${website} was submitted by its developer and is pending editorial review.`,
-      zh: description || `${website} 已由开发者提交，正在等待平台审核。`,
-    };
-    const detail = {
-      en:
-        description ||
-        `${website} is currently in the review queue. The AI Best Tool team will verify its product details, category, media, and pricing before publication.`,
-      zh:
-        description || `${website} 当前处于审核队列中。AI Best Tool 团队会在发布前核验产品信息、分类、媒体素材和定价。`,
-    };
-
-    const pool = getPool();
-
-    if (categoryId) {
-      const category = await pool.query('SELECT 1 FROM categories WHERE id = $1 LIMIT 1', [categoryId]);
-
-      if (category.rows.length === 0) {
-        return { success: false, error: 'Please select a valid category.' };
-      }
-    }
-
-    const features = {
-      submission: {
-        submittedByEmail: user.email || null,
-        commercial: {
-          plan: submissionPlan,
-          fastTrackRequested: submissionPlan === 'standard_paid' ? fastTrack : false,
-          featuredDaysRequested: featuredDays,
-          featuredRequested: featuredDays > 0,
-          status: submissionPlan === 'free' ? 'free_queue' : 'pending_payment_confirmation',
-          targetReviewSlaHours: 24 * 5,
-          requestedAt: new Date().toISOString(),
-        },
-      },
-    };
-
-    if (submissionPlan === 'standard_paid') {
-      features.submission.commercial.targetReviewSlaHours = fastTrack ? 48 : 72;
-    }
-
-    await pool.query(
-      `
-        INSERT INTO tools (
-          name, title, content, detail, url, image_url, thumbnail_url,
-          category_id, tags, pricing, status, submitted_by, features
-        )
-        VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13)
-      `,
-      [
-        slug,
-        JSON.stringify(title),
-        JSON.stringify(content),
-        JSON.stringify(detail),
-        url,
-        imageUrl,
-        thumbnailUrl,
-        categoryId,
-        tags,
-        pricing,
-        'pending',
+    if (!user.email_confirmed_at) return { success: false, error: 'Verify your email before saving your submission.' };
+    const url = new URL(
+      /^https?:\/\//i.test(input.url.trim()) ? input.url.trim() : `https://${input.url.trim()}`,
+    ).toString();
+    const identity = productIdentity(url);
+    if (input.website.trim().length < 2) return { success: false, error: 'Enter a product name.' };
+    const materials = { ...input, url };
+    const gaps = submissionMaterialGaps(materials);
+    if ((input.description && input.description.length > 2000) || (input.detail && input.detail.length > 20000))
+      return { success: false, error: 'Summary or details exceed the allowed length.' };
+    await client.query('BEGIN');
+    let existing: Record<string, any> | undefined;
+    if (input.toolId) {
+      const result = await client.query('SELECT * FROM tools WHERE id=$1 AND submitted_by=$2 FOR UPDATE', [
+        input.toolId,
         user.id,
-        JSON.stringify(features),
-      ],
-    );
-
-    await recordDistributionAttributionEvent('submit', user.id, { toolSlug: slug, submissionPlan });
-
-    await ensureTagsExist(tags);
-
-    await createNotification(
-      user.id,
-      'submission_status',
-      submissionPlan === 'standard_paid'
-        ? 'Submission received / 已收到你的提交'
-        : 'Submission received / 已收到你的提交',
-      submissionPlan === 'standard_paid'
-        ? `${website} is in the review queue. Payment, review status, and featured placement will continue from your submissions page. / ${website} 已进入审核队列。付款、审核状态与前排展示会在“我的提交”中继续处理。`
-        : `${website} has entered the review queue. / ${website} 已进入审核队列。`,
-      '/profile/submissions',
-    );
-
-    await notifyAdminsOfSubmission({
-      toolName: slug,
-      toolTitle: website,
-      submittedByEmail: user.email || null,
-      submissionPlan,
-      fastTrack,
-      featuredDays,
-    });
-
-    if (user.email && (await shouldSendSubmissionStatusEmail(user.id))) {
-      await sendTransactionalEmail({
-        to: user.email,
-        subject: `[AI Best Tool] ${website} is in review`,
-        text: `${website} has entered the review queue. You can track status in your submissions page.`,
-        html: `
-          <p>${website} has entered the review queue.</p>
-          <p>You can track status in your submissions page.</p>
-          <p><a href="${BASE_URL}/profile/submissions">View submissions</a></p>
-        `,
-      });
+      ]);
+      existing = result.rows[0];
+      if (!existing || !['draft', 'pending', 'rejected'].includes(existing.status))
+        throw new Error('This draft is unavailable or cannot be edited.');
+      if (productIdentity(existing.url) !== identity)
+        throw new Error('Keep the original product website and path. A different product needs a separate draft.');
+    } else {
+      const match = await client.query(
+        `SELECT id,submitted_by,status FROM tools WHERE ${entityIdentitySql('url')}=$1 LIMIT 1`,
+        [identity],
+      );
+      if (match.rows.length)
+        throw new Error(
+          match.rows[0].submitted_by === user.id
+            ? `Resume your existing submission from My submissions.`
+            : 'This product already has a record. Use the existing listing or contact the owner to correct it.',
+        );
     }
-
-    revalidatePath('/admin/tools');
-    revalidatePath('/cn/admin/tools');
-    revalidatePath('/en/admin/tools');
-
-    return { success: true };
-  } catch (error) {
-    console.error('Error submitting tool:', error);
-
-    if (error instanceof TypeError) {
-      return { success: false, error: 'Please enter a valid website URL.' };
+    if (input.categoryId) {
+      const category = await client.query('SELECT id FROM categories WHERE id=$1', [input.categoryId]);
+      if (!category.rows.length) throw new Error('Choose an existing category.');
     }
-
-    return {
-      success: false,
-      error: error instanceof Error ? error.message : 'Failed to submit tool.',
+    const now = new Date().toISOString();
+    const features = existing
+      ? record(existing.features)
+      : {
+          submission: {
+            source: 'user',
+            policyVersion: SUBMISSION_POLICY_VERSION,
+            originalIdentity: identity,
+            submittedByEmail: user.email,
+            createdAt: now,
+            commercial: { plan: 'free', status: 'draft_only', requestedAt: now },
+          },
+        };
+    const submission = record(features.submission);
+    features.submission = {
+      ...submission,
+      materials: { checkedAt: now, gaps, complete: gaps.length === 0 },
+      lastOwnerEditAt: now,
     };
+    // Legacy commitments retain their original provenance / plan / dates. Editing never purchases or confirms payment.
+    const legacy = existing && publicationSourceEligible(existing);
+    const status = legacy && input.requestReview && !gaps.length ? 'pending' : 'draft';
+    const title = { ...record(existing?.title), en: input.website.trim() };
+    const content = { ...record(existing?.content), en: (input.description || '').trim() };
+    const detail = { ...record(existing?.detail), en: (input.detail || '').trim() };
+    const values = [
+      title,
+      content,
+      detail,
+      url,
+      input.categoryId || null,
+      (input.tags || '')
+        .split(',')
+        .map((tag) => tag.trim())
+        .filter(Boolean),
+      ['free', 'freemium', 'paid'].includes(input.pricing || '') ? input.pricing : null,
+      input.imageUrl?.trim() || null,
+      input.thumbnailUrl?.trim() || null,
+      features,
+      status,
+    ];
+    let id: string;
+    if (existing) {
+      await client.query(
+        `UPDATE tools SET title=$1,content=$2,detail=$3,url=$4,category_id=$5,tags=$6,pricing=$7,image_url=$8,thumbnail_url=$9,features=$10,status=$11,updated_at=NOW() WHERE id=$12 AND submitted_by=$13`,
+        [...values, existing.id, user.id],
+      );
+      id = existing.id;
+    } else {
+      const slug =
+        input.website
+          .toLowerCase()
+          .replace(/[^a-z0-9]+/g, '-')
+          .replace(/^-|-$/g, '') || 'submission';
+      const result = await client.query(
+        `INSERT INTO tools (title,content,detail,url,category_id,tags,pricing,image_url,thumbnail_url,features,status,name,submitted_by) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13) RETURNING id`,
+        [...values, `${slug}-${crypto.randomUUID().slice(0, 8)}`, user.id],
+      );
+      id = result.rows[0].id;
+    }
+    await client.query('COMMIT');
+    revalidatePath('/profile/submissions');
+    return { success: true, toolId: id, gaps, status };
+  } catch (error) {
+    await client.query('ROLLBACK');
+    return { success: false, error: error instanceof Error ? error.message : 'Unable to save draft.' };
+  } finally {
+    client.release();
   }
 }
-
-export default submitTool;

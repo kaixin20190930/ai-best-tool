@@ -1,3 +1,4 @@
+import { Suspense } from 'react';
 import { Metadata } from 'next';
 
 import { getNoindexMetadata } from '@/lib/seo/indexing';
@@ -12,7 +13,9 @@ export const metadata: Metadata = {
 export default function RegisterPage() {
   return (
     <div className='theme-page container flex min-h-[calc(100vh-200px)] items-center justify-center py-10'>
-      <RegisterForm />
+      <Suspense fallback={<p>Loading registration…</p>}>
+        <RegisterForm />
+      </Suspense>
     </div>
   );
 }

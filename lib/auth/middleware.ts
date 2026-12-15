@@ -2,33 +2,23 @@ import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
 
 import { isAdminUser } from '@/lib/auth/admin';
+import { safeAuthReturnPath } from '@/lib/navigation/localizedPaths';
 import { createClient } from '@/lib/supabase/server';
 
 /**
  * Protected routes that require authentication
  */
-const protectedRoutes = [
-  '/profile',
-  '/favorites',
-  '/settings',
-  '/submit',
-  '/distribution',
-];
+const protectedRoutes = ['/profile', '/favorites', '/settings', '/distribution'];
 
 /**
  * Admin routes that require admin role
  */
-const adminRoutes = [
-  '/admin',
-];
+const adminRoutes = ['/admin'];
 
 /**
  * Auth routes that should redirect if already authenticated
  */
-const authRoutes = [
-  '/login',
-  '/register',
-];
+const authRoutes = ['/login', '/register'];
 
 /**
  * Check if a path matches any of the route patterns
@@ -37,10 +27,8 @@ const authRoutes = [
 function matchesRoute(path: string, routes: string[]): boolean {
   // Remove locale prefix if present (e.g., /en/profile -> /profile)
   const pathWithoutLocale = path.replace(/^\/(en|cn|jp|de|es|fr|pt|ru|tw)/, '');
-  
-  return routes.some(route => 
-    path.startsWith(route) || pathWithoutLocale.startsWith(route)
-  );
+
+  return routes.some((route) => path.startsWith(route) || pathWithoutLocale.startsWith(route));
 }
 
 /**
@@ -63,7 +51,7 @@ export async function authMiddleware(request: NextRequest) {
   // Redirect to login if accessing protected route without auth
   if ((isProtectedRoute || isAdminRoute) && !user) {
     const redirectUrl = new URL('/login', request.url);
-    redirectUrl.searchParams.set('redirect', pathname);
+    redirectUrl.searchParams.set('redirect', pathname + request.nextUrl.search);
     return NextResponse.redirect(redirectUrl);
   }
 
@@ -76,7 +64,13 @@ export async function authMiddleware(request: NextRequest) {
 
   // Redirect to home if accessing auth routes while authenticated
   if (isAuthRoute && user) {
-    return NextResponse.redirect(new URL('/', request.url));
+    return NextResponse.redirect(
+      new URL(
+        safeAuthReturnPath(request.nextUrl.searchParams.get('redirect') || request.nextUrl.searchParams.get('next')) ||
+          '/',
+        request.url,
+      ),
+    );
   }
 
   return NextResponse.next();

@@ -1,18 +1,20 @@
+import { publicationSourceEligible, publicationSourceEligibleSql } from '@/lib/services/submissionPolicy';
 import { getPaidListingPublishGate } from '@/lib/services/toolQuality';
 
 export const DEFAULT_SUBMISSION_REVIEW_SLA_HOURS = 120;
 
 export function getSubmissionReviewSlaHours(features: unknown): number {
-  const record = features && typeof features === 'object' ? features as Record<string, unknown> : {};
-  const submission = record.submission && typeof record.submission === 'object'
-    ? record.submission as Record<string, unknown> : {};
-  const commercial = submission.commercial && typeof submission.commercial === 'object'
-    ? submission.commercial as Record<string, unknown> : {};
+  const record = features && typeof features === 'object' ? (features as Record<string, unknown>) : {};
+  const submission =
+    record.submission && typeof record.submission === 'object' ? (record.submission as Record<string, unknown>) : {};
+  const commercial =
+    submission.commercial && typeof submission.commercial === 'object'
+      ? (submission.commercial as Record<string, unknown>)
+      : {};
   const value = commercial.targetReviewSlaHours;
-  const hours = typeof value === 'number' || (typeof value === 'string' && /^[0-9]{1,3}$/.test(value))
-    ? Number(value) : NaN;
-  return Number.isInteger(hours) && hours >= 1 && hours <= 720
-    ? hours : DEFAULT_SUBMISSION_REVIEW_SLA_HOURS;
+  const hours =
+    typeof value === 'number' || (typeof value === 'string' && /^[0-9]{1,3}$/.test(value)) ? Number(value) : NaN;
+  return Number.isInteger(hours) && hours >= 1 && hours <= 720 ? hours : DEFAULT_SUBMISSION_REVIEW_SLA_HOURS;
 }
 
 export function getSubmissionOwnershipLabel(submittedBy: string | null, claimStatus: string | null): string {
@@ -33,10 +35,12 @@ END`;
 type PublicationTool = Parameters<typeof getPaidListingPublishGate>[0] & {
   url?: string | null;
   features?: unknown;
+  submitted_by?: unknown;
+  created_at?: unknown;
 };
 
 export function isMonitorPaymentEligible(commercial: Record<string, unknown>): boolean {
-  return commercial.plan !== 'standard_paid' || commercial.paymentConfirmed === true;
+  return commercial.plan === 'free' || (commercial.plan === 'standard_paid' && commercial.paymentConfirmed === true);
 }
 
 export function getMonitorPublicationBlockers(tool: PublicationTool): string[] {
@@ -51,31 +55,42 @@ export function getMonitorPublicationBlockers(tool: PublicationTool): string[] {
   } catch {
     blockers.unshift('Website URL');
   }
-  const features = tool.features && typeof tool.features === 'object'
-    ? tool.features as Record<string, unknown> : {};
-  const submission = features.submission && typeof features.submission === 'object'
-    ? features.submission as Record<string, unknown> : {};
-  const commercial = submission.commercial && typeof submission.commercial === 'object'
-    ? submission.commercial as Record<string, unknown> : {};
+  const features = tool.features && typeof tool.features === 'object' ? (tool.features as Record<string, unknown>) : {};
+  const submission =
+    features.submission && typeof features.submission === 'object'
+      ? (features.submission as Record<string, unknown>)
+      : {};
+  const commercial =
+    submission.commercial && typeof submission.commercial === 'object'
+      ? (submission.commercial as Record<string, unknown>)
+      : {};
   // Unknown is not free: ordinary monitor entries need explicit localized pricing context.
   // Paid listings still require the original complete pricing/payment gate.
-  const decision = features.decision && typeof features.decision === 'object'
-    ? features.decision as Record<string, unknown> : {};
-  const summary = decision.pricingSummary && typeof decision.pricingSummary === 'object'
-    ? decision.pricingSummary as Record<string, unknown> : {};
-  const hasPricingContext = [summary.en, summary.cn || summary.zh, summary.tw]
-    .every((value) => typeof value === 'string' && value.trim().length >= 20);
+  const decision =
+    features.decision && typeof features.decision === 'object' ? (features.decision as Record<string, unknown>) : {};
+  const summary =
+    decision.pricingSummary && typeof decision.pricingSummary === 'object'
+      ? (decision.pricingSummary as Record<string, unknown>)
+      : {};
+  const hasPricingContext = [summary.en, summary.cn || summary.zh, summary.tw].every(
+    (value) => typeof value === 'string' && value.trim().length >= 20,
+  );
   if (tool.pricing === null && commercial.plan !== 'standard_paid' && hasPricingContext) {
     const pricingBlocker = blockers.indexOf('Pricing');
     if (pricingBlocker !== -1) blockers.splice(pricingBlocker, 1);
   }
-  if (!isMonitorPaymentEligible(commercial)) {
+  if (!publicationSourceEligible(tool)) blockers.push('Submission source / publication policy');
+  if (commercial.plan && !isMonitorPaymentEligible(commercial)) {
     blockers.push('Priority review payment');
   }
   return blockers;
 }
 
-export function buildReadyDraftMonitorPublishSql(evidenceReadyDraftSql: string, bridgeAudit = false, agentQaAudit = false): string {
+export function buildReadyDraftMonitorPublishSql(
+  evidenceReadyDraftSql: string,
+  bridgeAudit = false,
+  agentQaAudit = false,
+): string {
   return `
     UPDATE tools
     SET status = 'published',
@@ -100,28 +115,31 @@ export function buildReadyDraftMonitorPublishSql(evidenceReadyDraftSql: string, 
         updated_at = NOW()
     WHERE id::text = ANY($1::text[])
       AND ${evidenceReadyDraftSql}
-      AND (
-        COALESCE(features->'submission'->'commercial'->>'plan', 'free') <> 'standard_paid'
-        OR features #> '{submission,commercial,paymentConfirmed}' = 'true'::jsonb
-      )
+      AND ${publicationSourceEligibleSql()}
     RETURNING name
   `;
 }
 
 export function getMonitorReviewDate(existing: string | null | undefined, proposed?: string | null): string {
   const today = new Date();
-  const future = [existing, proposed].find((value) => value && /^\d{4}-\d{2}-\d{2}$/.test(value)
-    && new Date(`${value}T00:00:00Z`).getTime() > today.getTime());
+  const future = [existing, proposed].find(
+    (value) => value && /^\d{4}-\d{2}-\d{2}$/.test(value) && new Date(`${value}T00:00:00Z`).getTime() > today.getTime(),
+  );
   if (future) return future;
   today.setUTCDate(today.getUTCDate() + 30);
   return today.toISOString().slice(0, 10);
 }
 
-export function withMonitorPublicationReview(features: Record<string, unknown>, reviewer: string): Record<string, unknown> {
-  const submission = features.submission && typeof features.submission === 'object'
-    ? features.submission as Record<string, unknown> : {};
-  const review = submission.review && typeof submission.review === 'object'
-    ? submission.review as Record<string, unknown> : {};
+export function withMonitorPublicationReview(
+  features: Record<string, unknown>,
+  reviewer: string,
+): Record<string, unknown> {
+  const submission =
+    features.submission && typeof features.submission === 'object'
+      ? (features.submission as Record<string, unknown>)
+      : {};
+  const review =
+    submission.review && typeof submission.review === 'object' ? (submission.review as Record<string, unknown>) : {};
   return {
     ...features,
     submission: {

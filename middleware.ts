@@ -7,14 +7,14 @@ import {
   shouldRedirectExplicitEnglishToolPath,
 } from './lib/config/toolRouteAliases';
 import { BASE_URL } from './lib/env';
-import { repairRepeatedLocalePath } from './lib/navigation/localizedPaths';
+import { repairRepeatedLocalePath, safeAuthReturnPath } from './lib/navigation/localizedPaths';
 import { INDEXABLE_GUIDE_PATHS } from './lib/seo/guideIndexing';
 import { getTaskPageRouteDecision } from './lib/seo/taskPageApproval';
 import intlMiddleware from './middlewares/intlMiddleware';
 
 const localePattern = /^\/(en|cn|jp|de|es|fr|pt|ru|tw)(?=\/|$)/;
 
-const protectedRoutes = ['/profile', '/favorites', '/settings', '/submit'];
+const protectedRoutes = ['/profile', '/favorites', '/settings'];
 const adminRoutes = ['/admin'];
 const authRoutes = ['/login', '/register', '/auth'];
 const noindexPublicRoutes = ['/pricing', '/submit', '/developer/listing', '/new'];
@@ -278,8 +278,14 @@ export async function middleware(request: NextRequest) {
     }
   }
 
-  if (isAuthRoute && user) {
-    const response = NextResponse.redirect(new URL(getLocalizedPath(pathname, '/'), request.url));
+  if (isAuthRoute && user && !isCallbackRoute) {
+    const response = NextResponse.redirect(
+      new URL(
+        safeAuthReturnPath(request.nextUrl.searchParams.get('redirect') || request.nextUrl.searchParams.get('next')) ||
+          getLocalizedPath(pathname, '/'),
+        request.url,
+      ),
+    );
     copyCookies(sessionResponse, response);
     return response;
   }

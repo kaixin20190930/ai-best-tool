@@ -97,8 +97,8 @@ export default function ClaimListingForm({
 
   if (submitted) {
     let nextStepText = isChinese
-      ? '如果认领确认后还需要更快审核或前排展示，再回到价格页或提交页即可。'
-      : 'If you later need faster review or featured visibility, you can return to pricing or the submission flow after claim confirmation.';
+      ? '认领与事实更正不需要付费升级，新的付费收录和前排展示暂不销售。'
+      : 'Claiming and factual corrections do not require a paid upgrade. New paid listing and featured sales are paused.';
     if (initialIntent === 'paid') {
       nextStepText = isChinese
         ? '如果目录里还没有这个工具，下一步更适合回到提交页。若条目已存在，我们会先人工跟进认领。'

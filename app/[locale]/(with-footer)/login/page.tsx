@@ -1,6 +1,6 @@
 import { Metadata } from 'next';
 
-import { safeLocalizedReturnPath } from '@/lib/navigation/localizedPaths';
+import { safeAuthReturnPath } from '@/lib/navigation/localizedPaths';
 import { getNoindexMetadata } from '@/lib/seo/indexing';
 import { LoginForm } from '@/components/auth/LoginForm';
 
@@ -18,7 +18,7 @@ export default function LoginPage({
   searchParams?: { redirect?: string | string[] };
 }) {
   const value = searchParams?.redirect;
-  const redirectTo = safeLocalizedReturnPath(Array.isArray(value) ? value[0] : value, params.locale);
+  const redirectTo = safeAuthReturnPath(Array.isArray(value) ? value[0] : value);
 
   return (
     <div className='theme-page container flex min-h-[calc(100vh-200px)] items-center justify-center py-10'>

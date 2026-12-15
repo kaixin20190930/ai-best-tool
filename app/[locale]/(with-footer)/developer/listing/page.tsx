@@ -1,322 +1,54 @@
-import type { Metadata } from 'next';
-import { ArrowRight, CheckCircle2, Mail, ShieldCheck, Sparkles } from 'lucide-react';
-
 import { parseToolEntryContext } from '@/lib/claims/toolEntry';
-import { getListingPaymentMailto } from '@/lib/config/listing';
-import { generateLocalizedPath } from '@/lib/seo/metadata';
-import TrackableCtaLink from '@/components/analytics/TrackableCtaLink';
+import { getNoindexMetadata } from '@/lib/seo/indexing';
 import ClaimListingForm from '@/components/developer/ClaimListingForm';
+import { Link } from '@/app/navigation';
 
-export async function generateMetadata({ params: { locale } }: { params: { locale: string } }): Promise<Metadata> {
-  const isChinese = locale === 'cn' || locale === 'tw';
+export const metadata = {
+  title: 'Claim Listing | AI Best Tool',
+  description: 'Claim or correct an existing listing without a paid upgrade. Existing orders remain valid.',
+  ...getNoindexMetadata(),
+};
 
-  return {
-    title: isChinese ? 'Claim Listing | AI Best Tool' : 'Claim Listing | AI Best Tool',
-    description: isChinese
-      ? '认领你的工具条目，先留资，再决定是否需要更快审核或前排展示。'
-      : 'Claim your tool listing, leave your details first, then decide whether you need faster review or featured placement.',
-    robots: {
-      index: false,
-      follow: true,
-    },
-  };
-}
-
-export default function DeveloperListingPage({
+export default function Page({
   params: { locale },
-  searchParams,
+  searchParams = {},
 }: {
   params: { locale: string };
   searchParams?: Record<string, string | string[] | undefined>;
 }) {
-  const isChinese = locale === 'cn' || locale === 'tw';
-  const mailtoHref = getListingPaymentMailto('Claim listing interest');
-  const sourcePath = generateLocalizedPath('/developer/listing', locale);
-  const toolContext = parseToolEntryContext(searchParams || {}, locale);
-  const submitHref = generateLocalizedPath('/submit?intent=claim', locale);
-  const pricingHref = generateLocalizedPath('/pricing', locale);
-  let initialIntent: 'default' | 'claim' | 'paid' = 'default';
-  if (searchParams?.intent === 'claim') {
-    initialIntent = 'claim';
-  } else if (searchParams?.intent === 'paid') {
-    initialIntent = 'paid';
-  }
-
-  const points = isChinese
-    ? [
-        '先确认这条 listing 是不是你的。',
-        '留下邮箱、公司和官网，方便后续人工跟进。',
-        '需要时再讨论更快审核或前排窗口。',
-      ]
-    : [
-        'Confirm whether this listing is yours.',
-        'Leave your email, company, and website so we can follow up.',
-        'Decide later whether you want faster review or a featured window.',
-      ];
-  let intentBanner: { title: string; body: string } | null = null;
-  if (initialIntent === 'claim') {
-    intentBanner = {
-      title: isChinese ? '你是从提交页过来的' : 'You came from submit',
-      body: isChinese
-        ? '如果目录里已经有你的工具，认领通常比重新提交更省力。先留下信息，我们再决定后续是更新条目还是走付费加速。'
-        : 'If your tool is already in the directory, claiming it is usually easier than submitting a duplicate. Leave your details first, then we can decide whether to update the listing or discuss paid acceleration.',
-    };
-  } else if (initialIntent === 'paid') {
-    intentBanner = {
-      title: isChinese ? '你是从价格页过来的' : 'You came from pricing',
-      body: isChinese
-        ? '认领适合“条目已经存在”的情况。如果目录里还没有你的工具，更适合先走提交流程。'
-        : 'Claiming fits best when the listing already exists. If your tool is not in the directory yet, the submission path is usually the better first step.',
-    };
-  }
-
+  const zh = locale === 'cn' || locale === 'tw';
   return (
-    <div className='theme-page mx-auto max-w-pc px-4 py-8 lg:px-0'>
-      <section className='rounded-[24px] border border-slate-200 bg-white p-6 shadow-sm lg:p-10'>
-        <div className='inline-flex items-center gap-2 rounded-full bg-cyan-50 px-3 py-1 text-xs font-semibold text-cyan-800'>
-          <Sparkles className='size-3.5' />
-          {isChinese ? '认领条目' : 'Claim listing'}
-        </div>
-
-        <div className='mt-5 grid gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:items-center'>
-          <div className='space-y-5'>
-            {intentBanner && (
-              <div className='rounded-2xl border border-cyan-200 bg-cyan-50 p-4 text-sm text-cyan-950'>
-                <p className='font-semibold'>{intentBanner.title}</p>
-                <p className='mt-1 leading-6 text-cyan-900/80'>{intentBanner.body}</p>
-              </div>
-            )}
-            <h1 className='text-3xl font-bold tracking-tight text-slate-950 lg:text-5xl'>
-              {isChinese ? '先认领，再决定要不要加速' : 'Claim first, then decide whether to speed things up'}
-            </h1>
-            <p className='max-w-2xl text-base leading-7 text-slate-600 lg:text-lg'>
-              {isChinese
-                ? '如果你负责这个工具，请留下联系方式和官网，方便我们人工核对身份并处理条目更新。确认后可按需选择优先审核或前排展示。'
-                : 'If this tool is yours, we start with a simple claim flow. Faster review and featured placement can come later once the details are clear.'}
-            </p>
-
-            <div className='grid gap-3 sm:grid-cols-3'>
-              {[
-                isChinese ? '先留联系方式' : 'Start with contact details',
-                isChinese ? '人工核对 owner 身份' : 'Manual owner verification',
-                isChinese ? '确认后再谈加速' : 'Discuss acceleration later',
-              ].map((item) => (
-                <div
-                  key={item}
-                  className='rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm leading-6 text-slate-700'
-                >
-                  {item}
-                </div>
-              ))}
-            </div>
-
-            <div className='rounded-2xl border border-cyan-100 bg-cyan-50 p-4 text-sm leading-6 text-cyan-950'>
-              <p className='font-semibold'>{isChinese ? '我们最先确认的 3 件事' : 'Three things we confirm first'}</p>
-              <ul className='mt-2 space-y-2'>
-                <li>{isChinese ? '这条 listing 是否真的是你的。' : 'Whether this listing actually belongs to you.'}</li>
-                <li>
-                  {isChinese
-                    ? '你是要更新资料、合并重复项，还是接手 owner。'
-                    : 'Whether you need an update, duplicate merge, or owner handoff.'}
-                </li>
-                <li>
-                  {isChinese
-                    ? '后面是否需要更快审核或固定曝光。'
-                    : 'Whether faster review or fixed visibility is needed later.'}
-                </li>
-              </ul>
-            </div>
-
-            <div className='grid gap-3 sm:grid-cols-3'>
-              {points.map((point) => (
-                <div
-                  key={point}
-                  className='rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm leading-6 text-slate-700'
-                >
-                  {point}
-                </div>
-              ))}
-            </div>
-
-            <div className='rounded-2xl border border-slate-200 bg-white p-4 shadow-sm'>
-              <p className='text-sm font-semibold text-slate-950'>
-                {isChinese ? '第一次发给我们的信息，最好包含什么' : 'What to include in the first message'}
-              </p>
-              <div className='mt-3 grid gap-3 md:grid-cols-2'>
-                <div className='rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm leading-6 text-slate-700'>
-                  {isChinese
-                    ? '官网地址、工具名称、你和这条 listing 的关系，以及你想更新什么。'
-                    : 'Website, tool name, your relationship to the listing, and what you want to update.'}
-                </div>
-                <div className='rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm leading-6 text-slate-700'>
-                  {isChinese
-                    ? '如果是重复收录，请直接说明要合并哪一条；如果是资料修正，请说明要改什么。'
-                    : 'If it is a duplicate, say which entries should merge; if it is a correction, say what should change.'}
-                </div>
-              </div>
-              <p className='mt-3 text-xs leading-5 text-slate-500'>
-                {isChinese
-                  ? '信息越具体，后面人工确认认领、更新 owner，或者决定是否需要提交 / 付费就越快。'
-                  : 'The more specific the first message is, the faster we can confirm ownership, update the owner mapping, or decide whether submission or paid acceleration is the better path.'}
-              </p>
-            </div>
-
-            <div className='grid gap-3 rounded-2xl border border-slate-200 bg-slate-50 p-4 sm:grid-cols-2'>
-              <div className='rounded-xl border border-white bg-white p-4'>
-                <p className='text-sm font-semibold text-slate-950'>{isChinese ? '适合认领' : 'Use claim when'}</p>
-                <p className='mt-2 text-sm leading-6 text-slate-600'>
-                  {isChinese
-                    ? '目录里已经有你的工具，只是还没有把 owner 信息和后续更新路径建立起来。'
-                    : 'Your tool is already in the directory, but owner details and update workflow are not connected yet.'}
-                </p>
-              </div>
-              <div className='rounded-xl border border-white bg-white p-4'>
-                <p className='text-sm font-semibold text-slate-950'>{isChinese ? '适合提交' : 'Use submit when'}</p>
-                <p className='mt-2 text-sm leading-6 text-slate-600'>
-                  {isChinese
-                    ? '目录里还没有这个工具，或者你希望新增一个全新的条目。'
-                    : 'The tool is not in the directory yet, or you want to create a completely new listing.'}
-                </p>
-              </div>
-            </div>
-
-            <div className='flex flex-wrap gap-3'>
-              <a
-                href='#claim-form'
-                className='inline-flex items-center justify-center rounded-lg border border-slate-200 bg-white px-5 py-3 text-sm font-semibold text-slate-700 hover:bg-slate-50'
-              >
-                {isChinese ? '去填写认领表单' : 'Go to claim form'}
-                <ArrowRight className='ml-2 size-4' />
-              </a>
-              <TrackableCtaLink
-                href={submitHref}
-                ctaId='developer_listing_go_submit'
-                ctaLabel='Go to submit'
-                pageType='developer_listing'
-                className='inline-flex items-center justify-center rounded-lg border border-slate-200 bg-white px-5 py-3 text-sm font-semibold text-slate-700 hover:bg-slate-50'
-              >
-                {isChinese ? '去提交页' : 'Go to submit'}
-                <ArrowRight className='ml-2 size-4' />
-              </TrackableCtaLink>
-              <TrackableCtaLink
-                href={mailtoHref}
-                ctaId='developer_listing_email_claim'
-                ctaLabel='Claim by email'
-                pageType='developer_listing'
-                className='inline-flex items-center justify-center rounded-lg border border-slate-200 bg-white px-5 py-3 text-sm font-semibold text-slate-700 hover:bg-slate-50'
-              >
-                <Mail className='mr-2 size-4' />
-                {isChinese ? '发邮件认领' : 'Claim by email'}
-              </TrackableCtaLink>
-              <TrackableCtaLink
-                href={pricingHref}
-                ctaId='developer_listing_view_pricing'
-                ctaLabel='View pricing options'
-                pageType='developer_listing'
-                className='inline-flex items-center justify-center rounded-lg border border-slate-200 bg-white px-5 py-3 text-sm font-semibold text-slate-700 hover:bg-slate-50'
-              >
-                {isChinese ? '看价格方案' : 'View pricing'}
-              </TrackableCtaLink>
-            </div>
-          </div>
-
-          <div className='rounded-2xl border border-cyan-100 bg-cyan-50 p-5'>
-            <div className='flex items-start gap-3'>
-              <ShieldCheck className='mt-0.5 size-5 text-cyan-700' />
-              <div>
-                <p className='text-sm font-semibold text-slate-950'>
-                  {isChinese ? '人工核对身份' : 'Manual ownership verification'}
-                </p>
-                <p className='mt-1 text-sm leading-6 text-slate-600'>
-                  {isChinese
-                    ? '请提供工作邮箱、公司名称和工具官网，我们会人工核对身份并跟进你的更新请求。'
-                    : 'Provide your work email, company name, and tool website so we can verify ownership and follow up on your requested updates.'}
-                </p>
-              </div>
-            </div>
-
-            <div className='mt-5 space-y-3 rounded-xl border border-white bg-white p-4 text-sm leading-6 text-slate-700'>
-              <div className='flex items-start gap-2'>
-                <CheckCircle2 className='mt-0.5 size-4 shrink-0 text-emerald-600' />
-                <span>
-                  {isChinese ? '认领申请由人工核对后确认。' : 'Ownership claims are reviewed and confirmed manually.'}
-                </span>
-              </div>
-              <div className='flex items-start gap-2'>
-                <CheckCircle2 className='mt-0.5 size-4 shrink-0 text-emerald-600' />
-                <span>
-                  {isChinese
-                    ? '有需要时再升级到优先审核或前排。'
-                    : 'Upgrade to priority review or featured placement only when needed.'}
-                </span>
-              </div>
-              <div className='flex items-start gap-2'>
-                <CheckCircle2 className='mt-0.5 size-4 shrink-0 text-emerald-600' />
-                <span>
-                  {isChinese
-                    ? '请在申请中说明需要修改的条目信息。'
-                    : 'Describe the listing details you need to update in your request.'}
-                </span>
-              </div>
-            </div>
-
-            <div className='mt-4 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm leading-6 text-amber-950'>
-              <p className='font-semibold'>{isChinese ? '如果这不是你的条目' : 'If this is not your listing'}</p>
-              <p className='mt-1'>
-                {isChinese
-                  ? '请直接去提交页，认领页只适合已经存在、并且你要接手或修正的条目。'
-                  : 'Please go to the submission flow instead. This page is for listings that already exist and need ownership or profile updates.'}
-              </p>
-            </div>
-          </div>
-        </div>
+    <main className='mx-auto max-w-3xl space-y-6 px-4 py-12'>
+      <h1 className='text-3xl font-bold'>{zh ? '投稿与现有权益' : 'Submissions and existing entitlements'}</h1>
+      <p>
+        {zh
+          ? '可免费保存工具材料、检查和在原记录补件。新的付费收录、优先审核、前排展示与组合包暂不销售；新稿不进入免费公开队列。'
+          : 'You can save, check and repair product materials for free. New paid listing, priority review, featured placement and bundle sales are paused. New drafts do not enter a free publication queue.'}
+      </p>
+      <p>
+        {zh
+          ? '已有公开条目、旧投稿承诺及已付订单不受此停售影响。认领和事实更正不要求付费升级。发布、排名、流量、Google 收录或 dofollow 均不作付费承诺。'
+          : 'Existing listings, legacy submission commitments and paid orders remain valid. Claiming and factual corrections do not require a paid upgrade. Payment does not promise publication, ranking, traffic, Google indexing or dofollow links.'}
+      </p>
+      <p>
+        {zh
+          ? '逾期已付订单由站长人工处理，不自动退款。'
+          : 'Overdue paid orders are handled manually by the owner; refunds are never automatic.'}
+      </p>
+      <section id='claim-form'>
+        <h2>{zh ? '认领与事实更正' : 'Claim or correct a listing'}</h2>
+        <ClaimListingForm
+          locale={locale}
+          sourcePath={`${locale === 'en' ? '' : `/${locale}`}/developer/listing`}
+          toolContext={parseToolEntryContext(searchParams, locale)}
+          initialIntent='claim'
+        />
       </section>
-
-      <section className='mt-8 grid gap-6 lg:grid-cols-[1.05fr_0.95fr]'>
-        <div className='rounded-[20px] border border-slate-200 bg-slate-50 p-6 shadow-sm'>
-          <p className='text-sm font-semibold uppercase tracking-wide text-cyan-700'>
-            {isChinese ? '认领表单' : 'Claim form'}
-          </p>
-          <h2 className='mt-1 text-2xl font-bold text-slate-950'>
-            {isChinese ? '留下信息，我们先人工核对' : 'Leave your details and we will review manually'}
-          </h2>
-          <p className='mt-2 max-w-2xl text-sm leading-6 text-slate-600'>
-            {isChinese
-              ? '先提交邮箱、公司和官网，方便我们确认这条 listing 是否属于你。确认后再决定是否需要优先审核或前排窗口。'
-              : 'Leave your email, company, and website so we can verify whether the listing belongs to you. We can decide later whether priority review or a featured window makes sense.'}
-          </p>
-
-          <div className='mt-5 grid gap-3 text-sm text-slate-700 sm:grid-cols-2'>
-            <div className='rounded-xl border border-white bg-white p-4'>
-              <p className='font-semibold text-slate-950'>{isChinese ? '会记录什么' : 'What we save'}</p>
-              <p className='mt-1 leading-6'>
-                {isChinese
-                  ? '邮箱、公司、官网、备注、来源页和提交时间。'
-                  : 'Email, company, website, note, source page, and submission time.'}
-              </p>
-            </div>
-            <div className='rounded-xl border border-white bg-white p-4'>
-              <p className='font-semibold text-slate-950'>{isChinese ? '接下来做什么' : 'What happens next'}</p>
-              <p className='mt-1 leading-6'>
-                {isChinese
-                  ? '我们会人工核对，再决定是否联系你或更新认领状态。'
-                  : 'We will review it manually, then decide whether to follow up or update the claim status.'}
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <div>
-          <div id='claim-form'>
-            <ClaimListingForm
-              locale={locale}
-              sourcePath={toolContext?.sourcePath || sourcePath}
-              initialIntent={initialIntent}
-              toolContext={toolContext}
-            />
-          </div>
-        </div>
-      </section>
-    </div>
+      <div className='flex gap-5'>
+        <Link href='/submit'>{zh ? '保存 / 补齐材料' : 'Save / complete materials'}</Link>
+        <Link href='/profile/submissions'>{zh ? '我的提交与旧订单' : 'My submissions and existing orders'}</Link>
+        <Link href='/contact'>{zh ? '联系站长' : 'Contact owner'}</Link>
+      </div>
+    </main>
   );
 }

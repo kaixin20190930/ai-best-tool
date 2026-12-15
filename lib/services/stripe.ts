@@ -1,6 +1,7 @@
 import crypto from 'node:crypto';
 
 import { getListingTotalCents, listingConfig } from '@/lib/config/listing';
+import { NEW_FEATURED_SALES_ENABLED, NEW_LISTING_SALES_ENABLED } from '@/lib/services/submissionPolicy';
 
 export type StripeCheckoutInput = {
   toolId: string;
@@ -44,7 +45,10 @@ function getDistributionPriceEnvKey(plan: DistributionPlan, interval: Distributi
   return `STRIPE_DISTRIBUTION_PRICE_ID_${plan.toUpperCase()}_${interval.toUpperCase()}`;
 }
 
-export function getDistributionPriceId(plan: DistributionPlan, interval: DistributionInterval = 'monthly'): string | null {
+export function getDistributionPriceId(
+  plan: DistributionPlan,
+  interval: DistributionInterval = 'monthly',
+): string | null {
   const value = process.env[getDistributionPriceEnvKey(plan, interval)];
   return value?.trim() || null;
 }
@@ -195,6 +199,8 @@ function getFixedListingPriceIds(
 }
 
 export async function createStripeCheckoutSession(input: StripeCheckoutInput): Promise<{ id: string; url: string }> {
+  if (!NEW_LISTING_SALES_ENABLED || !NEW_FEATURED_SALES_ENABLED)
+    throw new Error('New listing, featured and bundle sales are paused.');
   const secretKey = getStripeSecretKey();
   const amountCents =
     input.amountCentsOverride ??
@@ -203,20 +209,22 @@ export async function createStripeCheckoutSession(input: StripeCheckoutInput): P
       : input.paymentStage === 'featured' && input.fastTrack && input.featuredDays === 14
         ? listingConfig.pricingTiers.launchBundle.amountCents - listingConfig.pricingTiers.priorityReview.amountCents
         : input.paymentStage === 'featured'
-          ? listingConfig.pricingTiers.featuredWindows.find((item) => item.days === input.featuredDays)?.amountCents || 0
+          ? listingConfig.pricingTiers.featuredWindows.find((item) => item.days === input.featuredDays)?.amountCents ||
+            0
           : getStripeListingAmountCents(input.featuredDays, input.fastTrack));
   const amountLabel = `$${(amountCents / 100).toFixed(2)}`;
-  const productName = input.paymentStage === 'featured' && input.fastTrack && input.featuredDays === 14
-    ? `${input.toolTitle} - launch bundle featured balance`
-    : input.paymentStage === 'featured'
-      ? `${input.toolTitle} - ${input.featuredDays}-day featured placement`
-      : input.paymentStage === 'review'
-        ? `${input.toolTitle} - priority review`
-        : input.fastTrack && input.featuredDays === 14
-          ? `${input.toolTitle} - launch bundle`
-    : input.featuredDays > 0
-      ? `${input.toolTitle} - priority review + ${input.featuredDays}-day featured placement`
-      : `${input.toolTitle} - priority review`;
+  const productName =
+    input.paymentStage === 'featured' && input.fastTrack && input.featuredDays === 14
+      ? `${input.toolTitle} - launch bundle featured balance`
+      : input.paymentStage === 'featured'
+        ? `${input.toolTitle} - ${input.featuredDays}-day featured placement`
+        : input.paymentStage === 'review'
+          ? `${input.toolTitle} - priority review`
+          : input.fastTrack && input.featuredDays === 14
+            ? `${input.toolTitle} - launch bundle`
+            : input.featuredDays > 0
+              ? `${input.toolTitle} - priority review + ${input.featuredDays}-day featured placement`
+              : `${input.toolTitle} - priority review`;
 
   const body = new URLSearchParams();
   body.set('mode', 'payment');
@@ -318,4 +326,42 @@ export function verifyStripeWebhookSignature(payload: string, signatureHeader: s
   const expectedSignature = crypto.createHmac('sha256', secret).update(signedPayload).digest('hex');
 
   return signatureParts.some((part) => timingSafeHexEqual(part.slice(3), expectedSignature));
+}
+
+/** Old sessions still fulfill, but a transaction id alone is never payment proof. */
+export async function verifyExistingListingPayment(
+  transactionId: string,
+  toolId: string,
+): Promise<{ stage: 'review' | 'featured' | 'legacy_full'; featuredDays: number }> {
+  if (!/^cs_[A-Za-z0-9_]+$/.test(transactionId)) throw new Error('Verified Stripe checkout session required');
+  const response = await fetch(`https://api.stripe.com/v1/checkout/sessions/${encodeURIComponent(transactionId)}`, {
+    headers: { Authorization: `Bearer ${getStripeSecretKey()}` },
+    cache: 'no-store',
+  });
+  if (!response.ok) throw new Error('Unable to verify existing Stripe payment');
+  const session = await response.json();
+  const stage = session.metadata?.payment_stage;
+  const days = Number(session.metadata?.featured_days || 0);
+  const bundle = session.metadata?.fast_track === 'true' && days === 14;
+  if (
+    session.payment_status !== 'paid' ||
+    !session.id ||
+    session.id !== transactionId ||
+    (session.metadata?.tool_id || session.client_reference_id) !== toolId ||
+    session.currency !== 'usd' ||
+    !['review', 'featured', 'legacy_full'].includes(stage)
+  )
+    throw new Error('Payment status, identity, currency or stage not verified');
+  const featured = listingConfig.pricingTiers.featuredWindows.find((item) => item.days === days);
+  const expected =
+    stage === 'review'
+      ? listingConfig.pricingTiers.priorityReview.amountCents
+      : stage === 'featured'
+        ? bundle
+          ? listingConfig.pricingTiers.launchBundle.amountCents - listingConfig.pricingTiers.priorityReview.amountCents
+          : featured?.amountCents
+        : getListingTotalCents(days as 0 | 3 | 7 | 14, bundle);
+  if (!expected || session.amount_total !== expected || (stage === 'featured' && !featured))
+    throw new Error('Payment amount / featured entitlement not verified');
+  return { stage, featuredDays: days };
 }
