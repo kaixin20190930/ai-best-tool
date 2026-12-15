@@ -1,6 +1,7 @@
 import { parseToolEntryContext } from '@/lib/claims/toolEntry';
 import { getNoindexMetadata } from '@/lib/seo/indexing';
 import ClaimListingForm from '@/components/developer/ClaimListingForm';
+import SubmissionPolicyNotice from '@/components/submission/SubmissionPolicyNotice';
 import { Link } from '@/app/navigation';
 
 export const metadata = {
@@ -35,6 +36,7 @@ export default function Page({
           ? '逾期已付订单由站长人工处理，不自动退款。'
           : 'Overdue paid orders are handled manually by the owner; refunds are never automatic.'}
       </p>
+      <SubmissionPolicyNotice locale={locale} />
       <section id='claim-form'>
         <h2>{zh ? '认领与事实更正' : 'Claim or correct a listing'}</h2>
         <ClaimListingForm

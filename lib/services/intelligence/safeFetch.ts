@@ -97,6 +97,7 @@ export function isPrivateAddress(address: string): boolean {
   }
 
   return (
+    !/^[23]/.test(normalized) ||
     normalized === '::' ||
     normalized === '::1' ||
     normalized.startsWith('fc') ||
@@ -119,7 +120,9 @@ function isBlockedHostname(hostname: string): boolean {
   );
 }
 
-export async function validatePublicUrl(value: string): Promise<URL> {
+export async function resolvePublicUrl(
+  value: string,
+): Promise<{ url: URL; addresses: Array<{ address: string; family: number }> }> {
   let url: URL;
   try {
     url = new URL(value);
@@ -139,7 +142,7 @@ export async function validatePublicUrl(value: string): Promise<URL> {
     if (isPrivateAddress(url.hostname)) {
       throw new SafeFetchError(`The address ${url.hostname} is not public.`, 'blocked_address');
     }
-    return url;
+    return { url, addresses: [{ address: url.hostname, family: isIP(url.hostname) }] };
   }
 
   let addresses: Array<{ address: string; family: number }>;
@@ -156,7 +159,11 @@ export async function validatePublicUrl(value: string): Promise<URL> {
     throw new SafeFetchError(`The hostname ${url.hostname} resolves to a non-public address.`, 'blocked_address');
   }
 
-  return url;
+  return { url, addresses };
+}
+
+export async function validatePublicUrl(value: string): Promise<URL> {
+  return (await resolvePublicUrl(value)).url;
 }
 
 export function parseRobotsRules(content: string, userAgent = '*'): RobotsRule[] {

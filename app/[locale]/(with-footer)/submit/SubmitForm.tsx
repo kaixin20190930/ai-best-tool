@@ -4,6 +4,9 @@ import { useEffect, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 
 import { submissionMaterialGaps } from '@/lib/services/submissionMaterials';
+import { precheckMaterialIssues } from '@/lib/services/submissionPrecheckRules';
+import SubmissionPolicyNotice from '@/components/submission/SubmissionPolicyNotice';
+import SubmissionPrecheckPanel from '@/components/submission/SubmissionPrecheckPanel';
 import { submitTool, type SubmitToolInput } from '@/app/actions/submitTool';
 import { Link } from '@/app/navigation';
 
@@ -22,6 +25,7 @@ export default function SubmitForm({
   categories,
   locale,
   initialDraft,
+  initialPrecheck,
   authenticated,
   legacyReviewEligible = false,
   className,
@@ -29,11 +33,14 @@ export default function SubmitForm({
   categories: { id: string; name?: unknown; title?: unknown; slug?: string }[];
   locale: string;
   initialDraft?: SubmitToolInput;
+  initialPrecheck?: any;
   authenticated: boolean;
   legacyReviewEligible?: boolean;
   className?: string;
 }) {
   const search = useSearchParams();
+  const [precheck, setPrecheck] = useState<any>(initialPrecheck || null),
+    [dirty, setDirty] = useState(false);
   const [values, setValues] = useState<SubmitToolInput>(initialDraft || blank);
   const [error, setError] = useState(''),
     [message, setMessage] = useState(''),
@@ -51,7 +58,9 @@ export default function SubmitForm({
       /* Corrupt local draft never submits automatically. */
     }
   }, [initialDraft, localId]);
-  const gaps = submissionMaterialGaps(values);
+  const gaps = legacyReviewEligible
+    ? submissionMaterialGaps(values)
+    : precheckMaterialIssues(values).map((item) => `${item.code} · ${item.field}: ${item.message}`);
   async function save(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setError('');
@@ -84,6 +93,8 @@ export default function SubmitForm({
         return;
       }
       setValues((current) => ({ ...current, toolId: result.toolId }));
+      setPrecheck(result.precheck);
+      setDirty(false);
       setMessage(
         result.status === 'pending'
           ? zh
@@ -95,6 +106,12 @@ export default function SubmitForm({
       );
       if (localId) localStorage.removeItem(`submission:v1:${localId}`);
       window.history.replaceState(null, '', `/${locale}/submit?draft=${result.toolId}`);
+    } catch {
+      setError(
+        zh
+          ? '连接中断，材料保留在当前表单，请重试保存原稿。'
+          : 'Connection interrupted. Materials remain in this form; retry the original draft save.',
+      );
     } finally {
       setBusy(false);
     }
@@ -119,12 +136,13 @@ export default function SubmitForm({
         thumbnailUrl: 'Product screenshot URL',
       };
   return (
-    <form onSubmit={save} className={`space-y-5 ${className || ''}`}>
+    <form onSubmit={save} onChange={() => setDirty(true)} className={`space-y-5 ${className || ''}`}>
       <p>
         {zh
           ? '免费保存材料、检查和补件。新的付费收录、优先审核及前排展示暂未开放；不保证发布、排名或收录。'
           : 'Save, check and repair materials for free. New paid listing, priority review and featured sales are paused. Publication, ranking and indexing are not promised.'}
       </p>
+      <SubmissionPolicyNotice locale={locale} />
       {Object.entries(labels).map(([key, label]) => (
         <label key={key} className='block space-y-1'>
           <span>{label}</span>
@@ -174,6 +192,115 @@ export default function SubmitForm({
           <option value='paid'>Paid</option>
         </select>
       </label>
+      {!legacyReviewEligible ? (
+        <fieldset className='space-y-4 rounded border p-4'>
+          <legend>{zh ? '原始证据与选择边界' : 'Source materials and decision boundaries'}</legend>
+          {Object.entries({
+            officialSources: 'Two to four complementary official URLs (one per line)',
+            pricingSourceUrl: 'Official pricing source URL',
+            pricingNotes: 'Current fees, billing/usage limits and unknowns',
+            aiFunction: 'Specific AI function supported by the sources',
+            task: 'Concrete task / workflow',
+            bestFor: 'Suitable audience / workflow',
+            notFor: 'Not suitable for / exclusions',
+            limitations: 'Important product limitations',
+            untested: 'Untested claims / unknowns',
+            rightsStatement: 'Your right to use the logo and real screenshot',
+            rightsSourceUrl: 'Public media rights / authorization source URL',
+            factConflict: 'Known fact or price conflicts (optional)',
+          }).map(([key, label]) => (
+            <label key={key} className='block'>
+              <span>{label}</span>
+              <textarea
+                rows={key === 'officialSources' ? 3 : 2}
+                maxLength={4000}
+                className='block w-full rounded border p-2'
+                value={String(values[key as keyof SubmitToolInput] || '')}
+                onChange={(event) => setValues({ ...values, [key]: event.target.value })}
+              />
+            </label>
+          ))}
+        </fieldset>
+      ) : null}
+      {!legacyReviewEligible
+        ? (['cn', 'tw'] as const).map((language) => (
+            <details key={language} className='rounded border p-4'>
+              <summary>
+                {language === 'cn'
+                  ? '简体中文稿（可提供；缺少时平台暂缓，不冒充已翻译）'
+                  : '繁體中文稿（可提供；缺少時平台暫緩，不冒充已翻譯）'}
+              </summary>
+              {Object.entries({
+                summary: '摘要',
+                detail: '详细说明 / 詳細說明',
+                task: '任务 / 任務',
+                bestFor: '适合 / 適合',
+                notFor: '不适合 / 不適合',
+                limitations: '限制',
+                pricingNotes: '费用与计费边界 / 費用與計費邊界',
+                untested: '未实测 / 未實測',
+              }).map(([key, label]) => (
+                <label key={key} className='block py-2'>
+                  {label}
+                  <textarea
+                    className='block w-full rounded border p-2'
+                    rows={key === 'detail' ? 5 : 2}
+                    value={String((values.translations?.[language] as any)?.[key] || '')}
+                    onChange={(event) =>
+                      setValues({
+                        ...values,
+                        translations: {
+                          ...values.translations,
+                          [language]: { ...values.translations?.[language], [key]: event.target.value },
+                        },
+                      })
+                    }
+                  />
+                </label>
+              ))}
+            </details>
+          ))
+        : null}
+      <section className='space-y-3 rounded border p-4'>
+        <h2>{zh ? '三语原稿预览（尚未发布）' : 'Three-language draft preview (not published)'}</h2>
+        {(['en', 'cn', 'tw'] as const).map((language) => {
+          const text =
+            language === 'en'
+              ? {
+                  summary: values.description,
+                  detail: values.detail,
+                  task: values.task,
+                  bestFor: values.bestFor,
+                  notFor: values.notFor,
+                  limitations: values.limitations,
+                  pricingNotes: values.pricingNotes,
+                  untested: values.untested,
+                }
+              : values.translations?.[language];
+          return (
+            <article
+              key={language}
+              lang={language === 'en' ? 'en' : language === 'cn' ? 'zh-Hans' : 'zh-Hant'}
+              className='space-y-2 border-t pt-3'
+            >
+              <h3>
+                {language.toUpperCase()} · {values.website}
+              </h3>
+              {(
+                ['summary', 'detail', 'task', 'bestFor', 'notFor', 'limitations', 'pricingNotes', 'untested'] as const
+              ).map((key) => (
+                <p key={key}>
+                  <strong>{key}: </strong>
+                  {text?.[key] ||
+                    (zh
+                      ? '此语言字段尚未提供，未使用英文回退。'
+                      : 'This language field is missing; no English fallback is used.')}
+                </p>
+              ))}
+            </article>
+          );
+        })}
+      </section>
       <div aria-live='polite'>
         {gaps.length ? (
           <>
@@ -216,6 +343,19 @@ export default function SubmitForm({
           {zh ? '材料齐备，恢复原审核' : 'Materials complete: resume legacy review'}
         </button>
       ) : null}{' '}
+      {values.toolId && precheck ? (
+        <SubmissionPrecheckPanel
+          id={values.toolId}
+          precheck={precheck}
+          dirty={dirty}
+          locale={locale}
+          onChange={(next) =>
+            setPrecheck((current: any) =>
+              current?.snapshotHash && next.snapshotHash !== current.snapshotHash ? current : next,
+            )
+          }
+        />
+      ) : null}
       <Link href='/profile/submissions'>{zh ? '我的提交' : 'My submissions'}</Link>
     </form>
   );

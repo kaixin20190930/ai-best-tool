@@ -4,7 +4,7 @@ import { revalidatePath } from 'next/cache';
 import { getPool } from '@/db/neon/client';
 
 import { requireAuth } from '@/lib/auth/middleware';
-import { submissionMaterialGaps, type SubmissionMaterials } from '@/lib/services/submissionMaterials';
+import { submissionMaterialGaps } from '@/lib/services/submissionMaterials';
 import {
   entityIdentitySql,
   productIdentity,
@@ -12,8 +12,18 @@ import {
   record,
   SUBMISSION_POLICY_VERSION,
 } from '@/lib/services/submissionPolicy';
+import {
+  accountLockSql,
+  assertDraftCapacity,
+  findEntityConflict,
+  isNewUserSubmission,
+  normalizePrecheckInput,
+  precheckView,
+  preparePrecheckSave,
+} from '@/lib/services/submissionPrecheck';
+import { effectivePrecheckState, type PrecheckMaterials } from '@/lib/services/submissionPrecheckRules';
 
-export interface SubmitToolInput extends SubmissionMaterials {
+export interface SubmitToolInput extends PrecheckMaterials {
   toolId?: string;
   requestReview?: boolean;
   submissionPlan?: 'free' | 'standard_paid';
@@ -31,7 +41,7 @@ export async function getOwnSubmissionDraft(toolId: string) {
 }
 export async function submitTool(
   input: SubmitToolInput,
-): Promise<{ success: boolean; error?: string; toolId?: string; gaps?: string[]; status?: string }> {
+): Promise<{ success: boolean; error?: string; toolId?: string; gaps?: string[]; status?: string; precheck?: any }> {
   const client = await getPool().connect();
   try {
     const user = await requireAuth();
@@ -45,7 +55,9 @@ export async function submitTool(
     const gaps = submissionMaterialGaps(materials);
     if ((input.description && input.description.length > 2000) || (input.detail && input.detail.length > 20000))
       return { success: false, error: 'Summary or details exceed the allowed length.' };
+    const extra = normalizePrecheckInput(input);
     await client.query('BEGIN');
+    await client.query(accountLockSql, [`submission-account:${user.id}`]);
     // New drafts and original-record edits acquire the same entity lock before reading rows.
     await client.query('SELECT pg_advisory_xact_lock(hashtextextended($1, 0))', [`tool-submission:${identity}`]);
     let existing: Record<string, any> | undefined;
@@ -71,12 +83,24 @@ export async function submitTool(
             : 'This product already has a record. Use the existing listing or contact the owner to correct it.',
         );
     }
+    if (
+      !existing ||
+      (isNewUserSubmission(existing) &&
+        ['archived', 'withdrawn'].includes(
+          effectivePrecheckState(record(record(record(existing.features).submission).precheck)),
+        ))
+    )
+      await assertDraftCapacity(client, user.id, existing?.id);
+    if (!existing && (await findEntityConflict(client, undefined, [url])))
+      throw new Error(
+        'This product already has a record or editorial candidate. Claim/correct the existing product; private record details are not disclosed.',
+      );
     if (input.categoryId) {
       const category = await client.query('SELECT id FROM categories WHERE id=$1', [input.categoryId]);
       if (!category.rows.length) throw new Error('Choose an existing category.');
     }
     const now = new Date().toISOString();
-    const features = existing
+    const features: Record<string, any> = existing
       ? record(existing.features)
       : {
           submission: {
@@ -91,15 +115,39 @@ export async function submitTool(
     const submission = record(features.submission);
     features.submission = {
       ...submission,
-      materials: { checkedAt: now, gaps, complete: gaps.length === 0 },
+      materials: { checkedAt: now, gaps, complete: gaps.length === 0, input: extra },
       lastOwnerEditAt: now,
     };
     // Legacy commitments retain their original provenance / plan / dates. Editing never purchases or confirms payment.
     const legacy = existing && publicationSourceEligible(existing);
     const status = legacy && input.requestReview && !gaps.length ? 'pending' : 'draft';
     const title = { ...record(existing?.title), en: input.website.trim() };
-    const content = { ...record(existing?.content), en: (input.description || '').trim() };
-    const detail = { ...record(existing?.detail), en: (input.detail || '').trim() };
+    const content: Record<string, string> = { ...record(existing?.content), en: (input.description || '').trim() };
+    const detail: Record<string, string> = { ...record(existing?.detail), en: (input.detail || '').trim() };
+    const canonicalMaterials = {
+      website: input.website.trim(),
+      url,
+      description: (input.description || '').trim(),
+      detail: (input.detail || '').trim(),
+      categoryId: input.categoryId || '',
+      tags: (input.tags || '')
+        .split(',')
+        .map((tag) => tag.trim())
+        .filter(Boolean)
+        .join(', '),
+      pricing: ['free', 'freemium', 'paid'].includes(input.pricing || '') ? input.pricing : '',
+      imageUrl: input.imageUrl?.trim() || '',
+      thumbnailUrl: input.thumbnailUrl?.trim() || '',
+      ...extra,
+    };
+    features.submission.precheck = {
+      ...preparePrecheckSave(existing, canonicalMaterials, now),
+      newUserPolicy: !existing || isNewUserSubmission(existing),
+    };
+    for (const locale of ['cn', 'tw'] as const) {
+      if (extra.translations[locale]?.summary) content[locale] = extra.translations[locale].summary;
+      if (extra.translations[locale]?.detail) detail[locale] = extra.translations[locale].detail;
+    }
     const values = [
       title,
       content,
@@ -137,7 +185,7 @@ export async function submitTool(
     }
     await client.query('COMMIT');
     revalidatePath('/profile/submissions');
-    return { success: true, toolId: id, gaps, status };
+    return { success: true, toolId: id, gaps, status, precheck: precheckView(features.submission.precheck) };
   } catch (error) {
     await client.query('ROLLBACK');
     return { success: false, error: error instanceof Error ? error.message : 'Unable to save draft.' };

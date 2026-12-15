@@ -2,6 +2,7 @@ import { Metadata } from 'next';
 
 import { getAllCategories } from '@/lib/services/categories';
 import { publicationSourceEligible, record } from '@/lib/services/submissionPolicy';
+import { precheckView } from '@/lib/services/submissionPrecheck';
 import { createClient } from '@/lib/supabase/server';
 import { getOwnSubmissionDraft, type SubmitToolInput } from '@/app/actions/submitTool';
 import { Link } from '@/app/navigation';
@@ -25,6 +26,7 @@ export default async function Page({
     typeof value === 'string' ? value : String(record(value).en || record(value).zh || '');
   const initialDraft: SubmitToolInput | undefined = row
     ? {
+        ...record(record(record(row.features).submission).materials).input,
         toolId: row.id,
         website: text(row.title),
         url: row.url,
@@ -68,6 +70,7 @@ export default async function Page({
             authenticated={Boolean(user)}
             legacyReviewEligible={Boolean(row && publicationSourceEligible(row))}
             initialDraft={initialDraft}
+            initialPrecheck={row ? precheckView(record(record(row.features).submission).precheck) : undefined}
           />
         </>
       )}

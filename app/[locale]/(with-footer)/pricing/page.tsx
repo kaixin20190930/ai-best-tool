@@ -1,4 +1,5 @@
 import { getNoindexMetadata } from '@/lib/seo/indexing';
+import SubmissionPolicyNotice from '@/components/submission/SubmissionPolicyNotice';
 import { Link } from '@/app/navigation';
 
 export const metadata = {
@@ -27,6 +28,8 @@ export default function Page({ params: { locale } }: { params: { locale: string 
           ? '逾期已付订单由站长人工处理，不自动退款。'
           : 'Overdue paid orders are handled manually by the owner; refunds are never automatic.'}
       </p>
+
+      <SubmissionPolicyNotice locale={locale} />
       <div className='flex gap-5'>
         <Link href='/submit'>{zh ? '保存 / 补齐材料' : 'Save / complete materials'}</Link>
         <Link href='/profile/submissions'>{zh ? '我的提交与旧订单' : 'My submissions and existing orders'}</Link>

@@ -1,5 +1,6 @@
 import { getNoindexMetadata } from '@/lib/seo/indexing';
 import { record } from '@/lib/services/submissionPolicy';
+import { effectivePrecheckState } from '@/lib/services/submissionPrecheckRules';
 import { getMySubmittedTools } from '@/app/actions/submissions';
 import { Link } from '@/app/navigation';
 
@@ -25,6 +26,7 @@ export default async function MySubmissions({ params: { locale } }: { params: { 
       ) : (
         result.tools.map((tool) => {
           const title = record(tool.title);
+          const precheck = record(record(tool.features).submission).precheck;
           const commercial = record(record(tool.features).submission).commercial || {};
           return (
             <article key={tool.id} className='space-y-2 rounded border p-4'>
@@ -41,6 +43,17 @@ export default async function MySubmissions({ params: { locale } }: { params: { 
               ) : (
                 <Link href={`/ai/${tool.name}`}>{zh ? '查看公开页' : 'View listing'}</Link>
               )}
+              {precheck ? (
+                <p>
+                  {effectivePrecheckState(precheck)} · {zh ? '预览到期：' : 'Preview expiry: '}
+                  {precheck.expiresAt || 'unavailable'}
+                  {precheck.intent?.active && effectivePrecheckState(precheck) === 'precheck_complete'
+                    ? zh
+                      ? ' · 已记录 $9 站内意向（不是订单）'
+                      : ' · $9 on-site interest recorded (not an order)'
+                    : null}
+                </p>
+              ) : null}
               {commercial.paymentConfirmed === true ? (
                 <p>{zh ? '历史审核付款已确认。' : 'Legacy review payment confirmed.'}</p>
               ) : null}
