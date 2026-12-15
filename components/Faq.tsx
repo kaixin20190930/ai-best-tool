@@ -22,7 +22,7 @@ export default function Faq() {
       {
         question: '浏览和提交工具需要付费吗？',
         answer:
-          '浏览和标准提交保持免费。可选付费方案只改变审核时效或提供标注清楚的展示窗口，不保证通过、排名、流量或编辑背书。',
+          '浏览、材料草稿、检查与补件免费。新稿不进入免费公开队列；新的付费收录、优先审核、前排展示与组合包暂不销售。旧投稿承诺和已付订单权益保留，不保证发布、排名、流量或 Google 收录。',
       },
       {
         question: '工具资料多久复查一次？',
@@ -55,7 +55,7 @@ export default function Faq() {
       {
         question: 'Is browsing or submitting a tool free?',
         answer:
-          'Browsing and standard submissions remain free. Optional paid plans only change review timing or provide clearly labeled visibility windows; they do not guarantee approval, ranking, traffic, or editorial endorsement.',
+          'Browsing, material drafts, checks and corrections are free. New drafts do not enter a free publication queue. New paid listing, priority review, featured and bundle sales are paused. Legacy commitments and paid orders remain valid; publication, ranking, traffic and Google indexing are not promised.',
       },
       {
         question: 'How often is tool information reviewed?',

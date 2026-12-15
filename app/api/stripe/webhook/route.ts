@@ -1,7 +1,11 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getPool } from '@/db/neon/client';
 
-import { getStripeWebhookSecret, verifyStripeWebhookSignature } from '@/lib/services/stripe';
+import {
+  buildListingPaymentConfirmation,
+  getStripeWebhookSecret,
+  verifyStripeWebhookSignature,
+} from '@/lib/services/stripe';
 import {
   hasSuccessfulPaymentCallbackByTransactionId,
   insertPaymentCallbackLog,
@@ -280,18 +284,7 @@ export async function POST(request: NextRequest) {
   );
 
   if (submittedBy) {
-    const commercial = getRecord(getRecord(getRecord(tool.features).submission).commercial);
-    const requestedDaysRaw = commercial.featuredDaysRequested;
-    const requestedDays =
-      typeof requestedDaysRaw === 'number' ? requestedDaysRaw : Number.parseInt(String(requestedDaysRaw ?? 0), 10) || 0;
-    const isPublished = tool.status === 'published';
-    let paymentMessage = `${title} has been paid and the listing is ready for review. / ${title} 已完成付款，提交已进入审核流程。`;
-
-    if (requestedDays > 0) {
-      paymentMessage = isPublished
-        ? `${title} has been paid. Featured placement is now active. / ${title} 已完成付款，前排展示现已生效。`
-        : `${title} has been paid. Featured placement will begin after approval. / ${title} 已完成付款，前排展示将在审核通过后开始。`;
-    }
+    const paymentMessage = buildListingPaymentConfirmation(title, activation);
     await createNotification(
       submittedBy,
       'payment_confirmation',

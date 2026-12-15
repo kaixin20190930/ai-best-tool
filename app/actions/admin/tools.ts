@@ -3273,64 +3273,103 @@ export async function getPaidListingBlockerSummary(limit = 8): Promise<AdminPaid
 export async function activateCommercialPlacementBySystem(
   toolId: string,
   transactionId?: string | null,
-): Promise<{ success: boolean; error?: string; name?: string }> {
+): Promise<{
+  success: boolean;
+  error?: string;
+  name?: string;
+  paymentStage?: 'review' | 'featured' | 'legacy_full' | null;
+  entitlement?: {
+    featuredPaid: boolean;
+    active: boolean;
+    featuredActiveFrom: string | null;
+    featuredUntil: string | null;
+  };
+}> {
+  // Verify external evidence before holding the database row lock.
+  let proof: Awaited<ReturnType<typeof verifyExistingListingPayment>> | null = null;
   try {
-    const pool = getPool();
-    const result = await pool.query('SELECT name, status, features FROM tools WHERE id = $1 LIMIT 1', [toolId]);
-    if (result.rows.length === 0) {
-      return { success: false, error: 'Tool not found' };
-    }
-
+    if (transactionId) proof = await verifyExistingListingPayment(transactionId, toolId);
+    else await requireAdmin();
+  } catch (error) {
+    return { success: false, error: error instanceof Error ? error.message : 'Payment verification failed' };
+  }
+  const client = await getPool().connect();
+  try {
+    await client.query('BEGIN');
+    const result = await client.query('SELECT name, status, features FROM tools WHERE id = $1 FOR UPDATE', [toolId]);
+    if (!result.rows.length) throw new Error('Tool not found');
     const row = result.rows[0];
     const features = getRecord(row.features);
     const submission = getRecord(features.submission);
     const commercial = getRecord(submission.commercial);
-    if (transactionId) {
-      const proof = await verifyExistingListingPayment(transactionId, toolId);
-      if (proof.stage === 'review' || proof.stage === 'legacy_full') {
-        commercial.paymentConfirmed = true;
-        commercial.paymentConfirmedAt = commercial.paymentConfirmedAt || new Date().toISOString();
-        commercial.transactionId = transactionId;
-      }
-      if (proof.stage === 'featured' || proof.stage === 'legacy_full') {
-        commercial.featuredPaymentConfirmed = true;
-        commercial.featuredTransactionId = transactionId;
-        commercial.featuredDaysRequested = proof.featuredDays;
-      }
-    } else {
-      await requireAdmin(); // An untrusted caller cannot turn a boolean / arbitrary id into payment.
-    }
-    const nextFeatures = {
-      ...features,
-      submission: {
-        ...submission,
-        commercial: buildCommercialStateForCurrentStatus(
-          commercial,
-          row.status as ToolStatus,
-          commercial.isSponsoredPlacement === true &&
-            Boolean(commercial.featuredActiveFrom && commercial.featuredUntil),
-        ),
-      },
-    };
-
-    await pool.query(
-      `
-        UPDATE tools
-        SET features = $2, updated_at = NOW()
-        WHERE id = $1
-      `,
-      [toolId, JSON.stringify(nextFeatures)],
+    const reviewApplied = commercial.paymentConfirmed === true && commercial.transactionId === transactionId;
+    const featuredApplied =
+      commercial.featuredPaymentConfirmed === true && commercial.featuredTransactionId === transactionId;
+    const alreadyApplied = Boolean(
+      proof &&
+        (proof.stage === 'review'
+          ? reviewApplied
+          : proof.stage === 'featured'
+            ? featuredApplied
+            : reviewApplied && (proof.featuredDays === 0 || featuredApplied)),
     );
-
+    if (!alreadyApplied) {
+      if (proof && transactionId) {
+        if (proof.stage === 'review' || proof.stage === 'legacy_full') {
+          commercial.paymentConfirmed = true;
+          commercial.paymentConfirmedAt = commercial.paymentConfirmedAt || new Date().toISOString();
+          commercial.transactionId = transactionId;
+        }
+        if ((proof.stage === 'featured' || proof.stage === 'legacy_full') && proof.featuredDays > 0) {
+          commercial.featuredPaymentConfirmed = true;
+          commercial.featuredTransactionId = transactionId;
+          commercial.featuredDaysRequested = proof.featuredDays;
+        }
+      }
+      const nextCommercial = buildCommercialStateForCurrentStatus(
+        commercial,
+        row.status as ToolStatus,
+        commercial.isSponsoredPlacement === true && Boolean(commercial.featuredActiveFrom && commercial.featuredUntil),
+      );
+      const nextFeatures = { ...features, submission: { ...submission, commercial: nextCommercial } };
+      await client.query('UPDATE tools SET features = $2, updated_at = NOW() WHERE id = $1', [
+        toolId,
+        JSON.stringify(nextFeatures),
+      ]);
+      Object.assign(commercial, nextCommercial);
+    }
+    await client.query('COMMIT');
     revalidateAdminToolPaths();
     revalidatePublicToolPaths(row.name);
-    return { success: true, name: row.name };
+    const featuredActiveFrom = typeof commercial.featuredActiveFrom === 'string' ? commercial.featuredActiveFrom : null;
+    const featuredUntil = typeof commercial.featuredUntil === 'string' ? commercial.featuredUntil : null;
+    return {
+      success: true,
+      name: row.name,
+      paymentStage: proof?.stage || null,
+      entitlement: {
+        featuredPaid: hasFeaturedPayment(commercial),
+        active:
+          row.status === 'published' &&
+          commercial.isSponsoredPlacement === true &&
+          Boolean(
+            featuredActiveFrom &&
+              featuredUntil &&
+              Date.parse(featuredActiveFrom) <= Date.now() &&
+              Date.parse(featuredUntil) > Date.now(),
+          ),
+        featuredActiveFrom,
+        featuredUntil,
+      },
+    };
   } catch (error) {
-    console.error('Error activating commercial placement:', error);
+    await client.query('ROLLBACK');
     return {
       success: false,
       error: error instanceof Error ? error.message : 'Failed to activate commercial placement',
     };
+  } finally {
+    client.release();
   }
 }
 
@@ -3349,7 +3388,7 @@ export async function markCommercialPaymentFailedBySystem(
     const features = getRecord(result.rows[0].features);
     const submission = getRecord(features.submission);
     const commercial = getCommercialFeature(features);
-    if (commercial.paymentConfirmed === true) {
+    if (commercial.paymentConfirmed === true || commercial.featuredPaymentConfirmed === true) {
       return { success: true };
     }
     const nextFeatures = {
@@ -3367,10 +3406,12 @@ export async function markCommercialPaymentFailedBySystem(
       },
     };
 
-    await pool.query('UPDATE tools SET features = $2, updated_at = NOW() WHERE id = $1', [
-      toolId,
-      JSON.stringify(nextFeatures),
-    ]);
+    await pool.query(
+      `UPDATE tools SET features = $2, updated_at = NOW() WHERE id = $1
+      AND features #> '{submission,commercial,paymentConfirmed}' IS DISTINCT FROM 'true'::jsonb
+      AND features #> '{submission,commercial,featuredPaymentConfirmed}' IS DISTINCT FROM 'true'::jsonb`,
+      [toolId, JSON.stringify(nextFeatures)],
+    );
     revalidateAdminToolPaths();
     revalidatePublicToolPaths(null);
     return { success: true };

@@ -46,6 +46,8 @@ export async function submitTool(
     if ((input.description && input.description.length > 2000) || (input.detail && input.detail.length > 20000))
       return { success: false, error: 'Summary or details exceed the allowed length.' };
     await client.query('BEGIN');
+    // New drafts and original-record edits acquire the same entity lock before reading rows.
+    await client.query('SELECT pg_advisory_xact_lock(hashtextextended($1, 0))', [`tool-submission:${identity}`]);
     let existing: Record<string, any> | undefined;
     if (input.toolId) {
       const result = await client.query('SELECT * FROM tools WHERE id=$1 AND submitted_by=$2 FOR UPDATE', [

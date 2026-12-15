@@ -365,3 +365,18 @@ export async function verifyExistingListingPayment(
     throw new Error('Payment amount / featured entitlement not verified');
   return { stage, featuredDays: days };
 }
+
+/** Receipt describes this verified payment stage and its committed entitlement, never a preselection. */
+export function buildListingPaymentConfirmation(
+  title: string,
+  result: {
+    paymentStage?: 'review' | 'featured' | 'legacy_full' | null;
+    entitlement?: { featuredPaid: boolean; active: boolean; featuredUntil: string | null };
+  },
+): string {
+  if (result.paymentStage === 'review' || !result.entitlement?.featuredPaid)
+    return `${title}: review payment confirmed. Publication remains subject to review. This payment does not include featured placement. / ${title}：审核付款已确认，发布仍须审核；本次付款不包含前排展示。`;
+  if (result.entitlement.active)
+    return `${title}: verified featured payment received. The existing approved placement is active until ${result.entitlement.featuredUntil}. / ${title}：独立展示付款已确认，已批准的展示当前生效，到期时间 ${result.entitlement.featuredUntil}。`;
+  return `${title}: verified featured payment recorded. Placement is not active; existing review and approval requirements still apply. Contact the owner for manual help with an expired or unresolved order. / ${title}：独立展示付款已记录，目前未生效；原审核和批准条件仍适用。逾期或待解决订单请联系站长人工处理。`;
+}

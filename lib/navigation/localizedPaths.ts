@@ -75,7 +75,19 @@ export function buildLoginHref(returnPath: string, locale: string) {
 export function safeAuthReturnPath(value: unknown): string | undefined {
   const safe = safeLocalizedReturnPath(value);
   if (!safe) return undefined;
-  const path = splitLocalePath(safe.split(/[?#]/, 1)[0]).pathname;
+  const pathname = safe.split(/[?#]/, 1)[0];
+  // WHATWG redirect resolution removes literal and percent-encoded dot segments.
+  // Reject them before checking the final normalized path, preserving safe draft queries.
+  let decodedPath: string;
+  try {
+    decodedPath = decodeURIComponent(pathname);
+  } catch {
+    return undefined;
+  }
+  if (decodedPath.split('/').some((segment) => segment === '.' || segment === '..')) return undefined;
+  const normalizedPath = new URL(safe, 'https://auth-return.invalid').pathname;
+  if (normalizedPath !== pathname) return undefined;
+  const path = splitLocalePath(normalizedPath).pathname;
   return /^(?:\/|\/(?:submit|profile|favorites|settings|distribution|developer|claim|owned-tools|admin|ai)(?:\/[^?#]*)?)$/.test(
     path,
   )
