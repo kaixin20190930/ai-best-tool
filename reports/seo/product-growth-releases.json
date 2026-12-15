@@ -46,10 +46,51 @@
     "gate": "R4 distribution decision and at least 14 days of valid signals; this does not block on-site evidence, comparison or recommendations"
   },
   "delivery": {
-    "updatedOn": "2026-12-14",
+    "updatedOn": "2026-12-15",
     "ownerAutomation": "ai-best-tool-cluster",
     "cooldownScope": "Only discretionary edits to the released paths; never a product-wide or cluster-wide stop",
     "items": [
+      {
+        "id": "dictanote-scheduled-full-delivery",
+        "deliveryType": "new_tool",
+        "status": "production_verified",
+        "ownerAutomation": "ai-best-tool-cluster",
+        "trigger": {
+          "kind": "scheduled_heartbeat",
+          "automationId": "ai-best-tool-cluster",
+          "triggeredAt": "2026-12-15T09:09:17.558Z"
+        },
+        "toolId": "fec4c9ab-cbfd-43be-8362-31eaf8680849",
+        "candidateId": "5460599d-df76-410e-bc23-d6e829abb923",
+        "completedOn": "2026-12-15",
+        "monitorPublishedOn": "2026-12-15",
+        "publishedAt": "2026-12-15 09:25:27.220447+00",
+        "acceptedAt": "2026-12-15T09:27:36.182Z",
+        "releasedOn": null,
+        "nextReviewDate": "2026-12-22",
+        "productionUrls": [
+          "https://aibesttool.com/ai/dictanote",
+          "https://aibesttool.com/cn/ai/dictanote",
+          "https://aibesttool.com/tw/ai/dictanote"
+        ],
+        "assetCommit": "7c8f4f4835de9aa7ec230d2e893669a43bf70d9d",
+        "contentCommit": "7c8f4f4835de9aa7ec230d2e893669a43bf70d9d",
+        "deploymentId": "dpl_6ucz2VEY6BQPqzzP6eEBo9JFeKD5",
+        "contentSelectionHash": "64d42328e4aad5a420b87c9dbd330626f045dc265f7e6f5218638acdbb3925a0",
+        "productionWrites": 5,
+        "writeBreakdown": {
+          "enqueue": 1,
+          "draftImport": 3,
+          "monitorPublication": 1,
+          "rollbackPostchecksIdempotentReplay": 0
+        },
+        "artifact": ".local/gsc/operations/daily-delivery-2026-12-15.json",
+        "currentReviewAction": "Dec15 original scheduled independent-editorial week-plan delivery complete: current identity/user-source alias dedupe, four complementary official sources, actual EN/CN/TW and owned editorial illustration. One current real independent QA, original controlled enqueue/import/publication/rollback/postcheck and zero-write replay. Formal exact asset commit READY; actual three-language content/limits/official destinations/canonical/noindex and original156 sitemap PASS. First TW request had no HTTP response; original failure retained, only that failed target retried once200 with all original assertions, other successful evidence reused. Freemium and monthly versus annual payment distinguished; separate VoiceIn/AudioScribe/Transcribe not bundled. Review this same Tool on Dec22; no repeated intake, no automatic user-draft free publication or index release.",
+        "limits": [
+          "No account/checkout/microphone/accuracy/privacy implementation/browser-compatibility performance test.",
+          "Public monitor/noindex, not Google indexing, adoption, traffic or measured growth."
+        ]
+      },
       {
         "id": "gauth-scheduled-full-delivery",
         "deliveryType": "new_tool",
@@ -299,7 +340,7 @@
         "publishedAt": "2026-12-08T09:12:54.040985+00:00",
         "acceptedAt": "2026-12-08T09:13:10.722685+00:00",
         "releasedOn": null,
-        "nextReviewDate": "2026-12-15",
+        "nextReviewDate": "2026-12-22",
         "productionUrls": [
           "https://aibesttool.com/ai/tripo-ai",
           "https://aibesttool.com/cn/ai/tripo-ai",
@@ -317,7 +358,15 @@
           "idempotentReplay": 0
         },
         "artifact": ".local/gsc/operations/daily-catalog-tripo-2026-12-08.json",
-        "currentReviewAction": "Dec08 scheduled new-product delivery complete: one Tripo AI family, identity dedupe clear, six current official sources and full EN/CN/TW editorial content. Free commercial rights, export-count and batch-export source conflicts explicitly retained; annual-equivalent pricing and Studio/API credits distinguished, no hands-on claims. One object/preimage/hash-bound independent QA; original generic real-rollback/commit/postcheck/replay complete, exact cover production READY. Once actual three-language full-content/link/media/canonical/noindex acceptance PASS, sitemap156 set unchanged and new Tool excluded. Counts once as a newly public accepted Tool, not index release or growth; actual fact review Dec15 via existing daily owner."
+        "currentReviewAction": "Dec15 due facts actually reviewed against four current complementary official pages. Existing full trilingual body and Free-commercial/export-count/batch-export conflicts remain accurate and protected; only existing en/zh freshness summary, maintenance review and nextReviewDateDec22 changed. Same real independent QA; original generic preflight/real rollback0/commit1/postcheck0 and full protected row PASS. Once EN/CN/TW actual current freshness plus unchanged complete body/limits/official links/canonical/noindex and full156 sitemap PASS. TW original English freshness fallback retained; original body/claim/editorial dates not renewed or claimed newly translated. Initial postimage verifier wrong field name retained, corrected offline on same row and sameQA PASS, no repeat DB/HTTP/write. NextDec22 via original owner; no re-intake, index approval or growth claim.",
+        "lastFactReviewOn": "2026-12-15",
+        "latestMaintenance": {
+          "status": "production_verified",
+          "completedOn": "2026-12-15",
+          "acceptedAt": "2026-12-15T09:27:02.687Z",
+          "productionWrites": 1,
+          "artifact": ".local/gsc/operations/daily-delivery-2026-12-15.json"
+        }
       },
       {
         "id": "qoder-manual-full-delivery",
