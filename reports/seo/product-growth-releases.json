@@ -46,10 +46,51 @@
     "gate": "R4 distribution decision and at least 14 days of valid signals; this does not block on-site evidence, comparison or recommendations"
   },
   "delivery": {
-    "updatedOn": "2026-12-15",
+    "updatedOn": "2026-12-16",
     "ownerAutomation": "ai-best-tool-cluster",
     "cooldownScope": "Only discretionary edits to the released paths; never a product-wide or cluster-wide stop",
     "items": [
+      {
+        "id": "trancy-scheduled-full-delivery",
+        "deliveryType": "new_tool",
+        "status": "production_verified",
+        "ownerAutomation": "ai-best-tool-cluster",
+        "trigger": {
+          "kind": "scheduled_heartbeat",
+          "automationId": "ai-best-tool-cluster",
+          "triggeredAt": "2026-12-16T09:01:40.001Z"
+        },
+        "toolId": "0013b532-9cd0-4447-bf87-54db462add7e",
+        "candidateId": "2907c0a0-b0f5-4994-8417-8daea353d897",
+        "completedOn": "2026-12-16",
+        "monitorPublishedOn": "2026-12-16",
+        "publishedAt": "2026-12-16 10:20:18.195248+00",
+        "acceptedAt": "2026-12-16T10:21:27.699666+00:00",
+        "releasedOn": null,
+        "nextReviewDate": "2026-12-23",
+        "productionUrls": [
+          "https://aibesttool.com/ai/trancy",
+          "https://aibesttool.com/cn/ai/trancy",
+          "https://aibesttool.com/tw/ai/trancy"
+        ],
+        "assetCommit": "54ad28a211d12d24f882fb2a016ffd9a9d9b3e77",
+        "contentCommit": "54ad28a211d12d24f882fb2a016ffd9a9d9b3e77",
+        "deploymentId": "dpl_DXBUqQVsDdAXFbygX5nYMMU5Uk8D",
+        "contentSelectionHash": "46c613442645f5f24b9a6975630dc59a366c4b79b870963027a33f8ce75a88f3",
+        "productionWrites": 5,
+        "writeBreakdown": {
+          "enqueue": 1,
+          "draftImport": 3,
+          "monitorPublication": 1,
+          "rollbackPostchecksIdempotentReplay": 0
+        },
+        "artifact": ".local/gsc/operations/daily-delivery-2026-12-16.json",
+        "currentReviewAction": "Dec16 original independent weekly selection delivered: current entity/alias/new-user-source dedupe, four complementary official sources and genuine EN/CN/TW editorial content. Exact-object real independent QA, original controlled enqueue/import/publication/real rollbacks/postchecks and once zero-write replay. Owned illustration exact production commit READY; actual three-language title/full body/limits/fit/pricing/official destinations/canonical/noindex/illustration labels passed once; same-day media200/hash reused and original156 sitemap unchanged. Pricing zero placeholders not accepted as a free entitlement: Free versus paid Premium/Advanced and trial separated; exact paid amounts unknown. NextDec23 facts on this same Tool, no re-intake or index release.",
+        "limits": [
+          "Browser installation, caption accuracy, learning outcomes, account/checkout and privacy implementation not tested. Personal-learning/content rights and Google API Limited Use scope retained.",
+          "Public monitor/noindex, not Google indexing, adoption, traffic or measured growth."
+        ]
+      },
       {
         "id": "dictanote-scheduled-full-delivery",
         "deliveryType": "new_tool",
@@ -303,7 +344,7 @@
         "publishedAt": "2026-12-09T12:00:54.676600+00:00",
         "acceptedAt": "2026-12-09T12:01:10.909225+00:00",
         "releasedOn": null,
-        "nextReviewDate": "2026-12-16",
+        "nextReviewDate": "2026-12-23",
         "productionUrls": [
           "https://aibesttool.com/ai/higgsfield",
           "https://aibesttool.com/cn/ai/higgsfield",
@@ -321,7 +362,15 @@
           "idempotentReplay": 0
         },
         "artifact": ".local/gsc/operations/daily-catalog-higgsfield-2026-12-09.json",
-        "currentReviewAction": "Dec09 scheduled Higgsfield delivery complete: one platform entity, current Tool/candidate dedupe clear, three complementary official sources and full EN/CN/TW editorial. Free0 monthly credits, billing periods, selected-model/web/term Unlimited restrictions and input/portrait/third-party rights conditions disclosed; no hands-on quality or cost guarantee. One exact-object independent QA and original generic real-rollback/commit/postcheck/zero-write replay; exact cover deployment READY. Once actual three-language full-content/link/media/selfcanonical/noindex acceptance PASS, sitemap156 set unchanged and new Tool excluded. Counts once as a newly public accepted Tool, not index release/growth; actual fact reviewDec16 via existing daily owner."
+        "currentReviewAction": "Dec16 actual due review of current official pricing.md and Terms; the latter rereads its Oct23 version rather than claiming new terms today. Current freshness distinguishes Plus first-month47 from regular59/month and360/year, with region/tax/offer/checkout limits; original full trilingual body, Claim/editorial dates, selected-model/period/web-only human-use Unlimited and rights conditions protected. Only en/zh freshness summary, maintenance review and nextDec23 changed; actual TW body and existing English freshness fallback retained. Same real independent QA, original generic preflight/real rollback0/commit1/postcheck0 and full exact protected row PASS. Once actual EN/CN/TW full body/current freshness/limits/official links/canonical/noindex plus original156 sitemap and media PASS. No intake, extra runtime/QA stage, index approval or growth claim.",
+        "lastFactReviewOn": "2026-12-16",
+        "latestMaintenance": {
+          "status": "production_verified",
+          "completedOn": "2026-12-16",
+          "acceptedAt": "2026-12-16T10:21:29.231837+00:00",
+          "productionWrites": 1,
+          "artifact": ".local/gsc/operations/daily-delivery-2026-12-16.json"
+        }
       },
       {
         "id": "tripo-scheduled-full-delivery",
