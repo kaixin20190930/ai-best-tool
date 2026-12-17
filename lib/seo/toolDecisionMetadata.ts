@@ -13,6 +13,22 @@ type LocalizedToolDecisionMetadata = {
 // CTR pilots are deliberately allowlisted. Expanding this registry requires
 // verified page evidence and a recorded snippet experiment.
 const TOOL_DECISION_METADATA_PILOTS: Record<string, LocalizedToolDecisionMetadata> = {
+  shutterstock: {
+    en: {
+      title: 'Shutterstock GenAI: Image & Video Plans, Features & Limits',
+      description:
+        'Review Shutterstock GenAI for image and video creation. Separate stock downloads from AI credits, compare trial and paid plans, and check licensing and review limits.',
+      primaryTask: 'Choose image and video generation alongside licensed stock',
+      decisionAngle: 'Generation credits, stock downloads, and license protection have different limits',
+    },
+    cn: {
+      title: 'Shutterstock GenAI 图像与视频：套餐、功能与限制',
+      description:
+        '了解 Shutterstock GenAI 图像与视频创作，区分图库下载与 AI 生成积分，比较试用和付费套餐，并核对授权、人工审核与赔偿保护限制。',
+      primaryTask: '比较图像、视频生成与授权图库素材的组合使用',
+      decisionAngle: '生成积分、素材下载和许可保护分别有适用边界',
+    },
+  },
   n8n: {
     en: {
       title: 'n8n Pricing & Costs: Cloud vs Self-Hosted (2026)',
