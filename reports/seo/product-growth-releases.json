@@ -51,6 +51,49 @@
     "cooldownScope": "Only discretionary edits to the released paths; never a product-wide or cluster-wide stop",
     "items": [
       {
+        "id": "shutterstock-genai-maintenance",
+        "deliveryType": "existing_tool_maintenance",
+        "status": "production_verified",
+        "ownerAutomation": "ai-best-tool-cluster",
+        "trigger": {
+          "kind": "manual_user_request",
+          "requestedOn": "2026-12-17"
+        },
+        "toolId": "603c7a89-e42f-4543-a7a6-2bcfdc00f00b",
+        "lastReviewedOn": "2026-12-17",
+        "latestMaintenanceCompletedOn": "2026-12-17",
+        "nextReviewDate": "2026-12-31",
+        "productionUrls": [
+          "https://aibesttool.com/ai/shutterstock",
+          "https://aibesttool.com/cn/ai/shutterstock",
+          "https://aibesttool.com/tw/ai/shutterstock"
+        ],
+        "currentContentCommit": "d6eef6ae25c712b614afe281fea275c7ba2f8398",
+        "latestMaintenanceCommit": "d6eef6ae25c712b614afe281fea275c7ba2f8398",
+        "latestMaintenanceDeploymentId": "dpl_6xF7tewnmk1ju5jJxtoad2yGyzQ9",
+        "latestMaintenanceAcceptedAt": "2026-12-17T15:08:05.131574+00:00",
+        "latestMaintenanceProductionWrites": 1,
+        "artifact": ".local/gsc/operations/shutterstock-maintenance-delivery-2026-12-17.json",
+        "historicalMaintenance": "scripts/refresh-shutterstock-decision-evidence.ts",
+        "currentReviewAction": "Dec17 same original GenAI entity maintained after actual current official product/plan/licensing review and one real independent QA. Separated stock downloads, generation credits, trial and annual-billing selections; retained Packs-credit ambiguity, conditional image review/indemnity and untested regional/account/video/model boundaries. Existing metadata pilot now states GenAI image+video plans/features/limits; original H1 identity and Productivity classification preserved. Original exact preimage/real rollback/one commit/protected postcheck PASS; exact production READY and once actual EN/CN/TW full-content/links/metadata/freshness/boundaries accepted. Original156 sitemap exact set unchanged.",
+        "limits": [
+          "Existing TW metadata uses CN fallback; newly maintained TW body/summary are traditional Chinese, untouched legacy card text is not claimed newly translated.",
+          "No account, checkout, generation-quality, credit-conversion or contractual-guarantee test; ordinary review does not renew original market validation or index approval.",
+          "Maintenance/title publication is not proof of Google recrawl, CTR improvement or new catalog delivery."
+        ],
+        "nextAction": "Existing daily owner reviews same Tool facts Dec31 or earlier real source change; no repeated intake/publication. Existing weekly search review may evaluate same-page/query after verified post-update crawl; no date-only refresh or automatic expansion.",
+        "snippetObservation": {
+          "status": "waiting_for_first_verified_post_update_crawl",
+          "updatedAt": "2026-12-17T15:07:43.999355+00:00",
+          "firstVerifiedPostUpdateCrawlAt": null,
+          "D14Due": null,
+          "D28Due": null,
+          "reviewOwner": "existing weekly search report with original daily observation evidence reuse",
+          "outboundMetric": "Qualified official-site outbound events, separately from submission intent/payment; unavailable until corresponding evidence exists.",
+          "newAutomation": false
+        }
+      },
+      {
         "id": "chatdata-scheduled-full-delivery",
         "deliveryType": "new_tool",
         "status": "production_verified",
