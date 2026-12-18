@@ -428,14 +428,21 @@ function run() {
     false,
     'route-level metadata must not redefine the profile product name',
   );
-  assert.deepEqual(extractedEvidence.claims.find(({ claimType }) => claimType === 'pricing_plan')?.claimValue, {
-    name: 'Pro',
-    priceText: '$19 per month',
-  });
+  const basicPlan = extractedEvidence.claims.find(({ claimType }) => claimType === 'pricing_plan')
+    ?.claimValue as Record<string, unknown>;
+  assert.deepEqual(
+    { name: basicPlan.name, priceText: basicPlan.priceText },
+    {
+      name: 'Pro',
+      priceText: '$19 per month',
+    },
+  );
   assert.equal(
     extractedEvidence.claims.some(({ claimType }) => claimType === 'free_trial'),
-    true,
+    false,
+    'plan trial must not become a global trial claim',
   );
+  assert.equal(basicPlan.trial, true);
   assert.equal(
     extractedEvidence.claims.every(({ sourceUrl, sourceExcerpt }) => Boolean(sourceUrl && sourceExcerpt)),
     true,
@@ -504,10 +511,13 @@ function run() {
   assert.deepEqual(
     pricingFaqHeadingsAreNotPlans.claims
       .filter(({ claimType }) => claimType === 'pricing_plan')
-      .map(({ claimValue }) => claimValue),
+      .map(({ claimValue }) => {
+        const p = claimValue as Record<string, unknown>;
+        return { name: p.name, priceText: p.priceText };
+      }),
     [
       { name: 'Starter', priceText: '$20 per month' },
-      { name: 'Free', priceText: 'Free' },
+      { name: 'Free', priceText: null },
     ],
   );
 

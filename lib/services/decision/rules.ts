@@ -115,6 +115,7 @@ export function normalizeVerifiedCost(evidence: DecisionEvidenceReference[]): No
     const value = reference.claimValue;
     const record =
       value && typeof value === 'object' && !Array.isArray(value) ? (value as Record<string, unknown>) : {};
+    if (record.candidateOnly === true) return [];
     const text = [record.priceText, record.price_text, record.display, typeof value === 'string' ? value : '']
       .filter((part): part is string => typeof part === 'string')
       .join(' ');

@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto';
 
-import { resolveProductIntelligenceConflicts, type ConflictResolutionResult } from './conflictResolver';
 import isVerifiedIntelligenceClaim from './claimVerification';
+import { resolveProductIntelligenceConflicts, type ConflictResolutionResult } from './conflictResolver';
 import type {
   IntelligenceClaimType,
   ProductIntelligenceAsset,
@@ -96,7 +96,8 @@ function getPricingPlans(claims: ProductIntelligenceClaim[] | undefined): Array<
 
   const plans = new Map<string, { name: string; priceText: string }>();
   for (const claim of claims) {
-    const value = claim.claimValue as { name?: unknown; priceText?: unknown } | null;
+    const value = claim.claimValue as { name?: unknown; priceText?: unknown; candidateOnly?: unknown } | null;
+    if (value?.candidateOnly === true) continue;
     const name = normalizedText(value?.name);
     const priceText = normalizedText(value?.priceText);
     if (!name || !priceText) continue;

@@ -448,3 +448,30 @@ export interface DistributionTargetMatchScore {
   summary: string;
   reasons: DistributionTargetMatchReason[];
 }
+
+/** Internal rule suggestions; never verified/public or checkout eligible. */
+export interface ExtractedPricingOffer {
+  amount: string;
+  symbol: string;
+  currency: 'USD' | 'EUR' | 'GBP' | null;
+  period: 'month' | 'year' | 'one_time' | null;
+  kind: 'monthly' | 'annual_total' | 'annual_equivalent' | 'one_time' | 'promotional' | 'renewal' | 'unknown';
+  unit: 'seat' | 'usage' | null;
+  minimumSeats: number | null;
+  raw: string;
+  context: string;
+  locator: string;
+}
+export interface ExtractedPricingPlanCandidate {
+  schemaVersion: 'pricing-rule-r1';
+  candidateOnly: true;
+  name: string;
+  priceText: string | null;
+  offers: ExtractedPricingOffer[];
+  trial: boolean | null;
+  freePlan: boolean | null;
+  reasons: string[];
+  excerpt: string;
+  domExcerpt: string;
+  locator: string;
+}

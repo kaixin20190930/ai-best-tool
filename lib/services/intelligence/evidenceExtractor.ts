@@ -127,16 +127,46 @@ function extractFeatureCandidates(document: Document): Array<{ value: string; ex
   return values;
 }
 
-function extractPricingPlans(document: Document): Array<{
-  name: string;
-  priceText: string;
-  excerpt: string;
-}> {
-  const plans: Array<{ name: string; priceText: string; excerpt: string }> = [];
-  const headings = Array.from(document.querySelectorAll<HTMLHeadingElement>('h2, h3'));
+// Pricing remains an internal suggestion. Never turn a display equivalent or an
+// unscoped page invitation into a verified price/plan entitlement.
+function visiblePricingText(node: Node): string {
+  if (node.nodeType === 3) return node.textContent || '';
+  if (node.nodeType !== 1) return '';
+  const element = node as HTMLElement;
+  if (
+    element.matches('script,style,template,noscript,del,s,[hidden],[aria-hidden="true"]') ||
+    /display\s*:\s*none|visibility\s*:\s*hidden/i.test(element.getAttribute('style') || '')
+  )
+    return '';
+  let result = '';
+  for (const child of Array.from(element.childNodes)) {
+    const text = visiblePricingText(child);
+    // Do not concatenate an already complete money amount with a quota sibling.
+    const boundary = child.nodeType === 1 && /^(?:DIV|P|LI|SECTION|ARTICLE|BR)$/.test((child as Element).tagName);
+    const numericBoundary = /\d$/.test(result) && /^\d/.test(text);
+    result += `${boundary || numericBoundary ? ' ' : ''}${text}${boundary ? ' ' : ''}`;
+  }
+  return result;
+}
 
-  for (const heading of headings) {
-    const name = normalizedText(heading.textContent, 80);
+function pricingLocator(element: Element): string {
+  const parts: string[] = [];
+  let current: Element | null = element;
+  while (current && parts.length < 8) {
+    const index = current.parentElement ? Array.from(current.parentElement.children).indexOf(current) + 1 : 1;
+    parts.unshift(`${current.tagName.toLowerCase()}:nth-child(${index})`);
+    current = current.parentElement;
+  }
+  return parts.join(' > ');
+}
+
+function extractPricingPlans(
+  document: Document,
+  warnings: string[],
+): import('./types').ExtractedPricingPlanCandidate[] {
+  const plans: import('./types').ExtractedPricingPlanCandidate[] = [];
+  for (const heading of Array.from(document.querySelectorAll<HTMLHeadingElement>('h2,h3'))) {
+    const name = normalizedText(visiblePricingText(heading), 80);
     if (
       !name ||
       name.includes('?') ||
@@ -144,47 +174,183 @@ function extractPricingPlans(document: Document): Array<{
       /^(?:pricing|plans?|what|why|how|when|where|who|which|can|could|do|does|did|is|are|will|would|should|choose|get|three|each|keep|submit|start|pick|compare)\b/i.test(
         name,
       )
-    ) {
+    )
       continue;
-    }
-
     let container: HTMLElement | null = heading.parentElement;
-    let depth = 0;
-    while (container && depth < 4) {
-      const localHeadings = container.querySelectorAll('h2, h3');
-      const localText = normalizedText(container.textContent, 700);
-      const hasNumericPrice = /[$€£]\s?\d+(?:[.,]\d+)?/i.test(localText);
-      const isExplicitFreePlan = /^free(?:\s+(?:plan|tier))?$/i.test(name);
+    let matched: HTMLElement | null = null;
+    for (let depth = 0; container && depth < 4; depth++, container = container.parentElement) {
+      if (container.matches('main,body,html,footer,aside,nav,header')) break;
+      if (container.querySelector('footer,aside,nav,header')) break;
+      // A quote from a sibling semantic region never belongs to this heading.
       if (
-        localHeadings.length === 1 &&
-        (hasNumericPrice || isExplicitFreePlan) &&
-        (isExplicitFreePlan ||
-          /(?:\bper\s+(?:month|year|user|seat)\b|\/(?:mo|month|yr|year)\b|\bone[- ]time\b)/i.test(localText))
+        Array.from(container.querySelectorAll('section,article,[role=region]')).some(
+          (region) => !region.contains(heading),
+        )
+      )
+        break;
+      const text = normalizedText(visiblePricingText(container), 2400);
+      if (container.querySelectorAll('h2,h3').length !== 1) break;
+      if (
+        /[$€£]\s*\d|\d\s*(?:USD|EUR|GBP|€|£)|contact\s+(?:sales|us)|custom pricing|request.*quote/i.test(text) ||
+        /^free(?:\s+(?:plan|tier))?$/i.test(name)
       ) {
+        matched = container;
         break;
       }
-      container = container.parentElement;
-      depth += 1;
+      // Only a title-only wrapper can be traversed. Once the local region has
+      // its own content (even an ordinary div), missing price means unknown;
+      // expanding farther would assign a sibling's quote to this plan.
+      const hasLocalContent = normalizedText(text.replace(name, '')).length > 0;
+      if (container.matches('section,article,[role=region]') || hasLocalContent) break;
     }
-    if (!container) continue;
-    const text = normalizedText(container.textContent, 700);
-    const numericPriceMatch = text.match(
-      /[$€£]\s?\d+(?:[.,]\d+)?(?:\s*\/\s*(?:mo|month|yr|year))?(?:\s+per\s+(?:month|year|user|seat))?/i,
+    if (!matched) {
+      warnings.push(`pricing_container_not_unique:${name}`);
+      continue;
+    }
+    const text = normalizedText(visiblePricingText(matched), 2400);
+    const reasons: string[] = [];
+    let offers: import('./types').ExtractedPricingOffer[] = [];
+    const money =
+      /(?<![\d.,])(?:(US\$|USD|EUR|GBP|[$€£])\s*((?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d{1,2})?)(?![\d.,])|((?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d{1,2})?)\s*(USD|EUR|GBP|€|£))(?![\d.,])/g;
+    // Price context stays inside the nearest block, not a neighbouring price card.
+    for (const match of Array.from(text.matchAll(money))) {
+      const symbol = match[1] || match[4];
+      const amount = (match[2] || match[3]).replace(/,/g, '');
+      const at = match.index || 0;
+      const tail = text.slice(at + match[0].length, at + match[0].length + 100);
+      const raw = match[0];
+      if (/^\s*(?:of\s+)?(?:service\s+)?credits?\b/i.test(tail)) {
+        reasons.push('credit_allowance_not_plan_price');
+        continue;
+      }
+      const periodTail = tail.replace(
+        /^\s*(?:per\s+(?:active\s+)?(?:user|seat|member)|\/(?:user|seat|member))\s*/i,
+        ' ',
+      );
+      const iso = /USD|US\$/i.test(symbol) ? 'USD' : /EUR|€/.test(symbol) ? 'EUR' : /GBP|£/.test(symbol) ? 'GBP' : null;
+      let period: import('./types').ExtractedPricingOffer['period'] = null;
+      if (/^\s*(?:\/\s*(?:mo(?:nth)?|m)\b|per month\b|monthly\b)/i.test(periodTail)) period = 'month';
+      else if (/^\s*(?:\/\s*(?:yr|year|y)\b|per year\b|yearly\b|annually\b)/i.test(periodTail)) period = 'year';
+      else if (/^\s*one[- ]time\b/i.test(periodTail)) period = 'one_time';
+      const annual = /bill(?:ed|ing)? (?:annually|yearly)|annual (?:billing|plan)|per year|\/year/i.test(text);
+      const promotion =
+        /first (?:\d+\s+)?(?:months?|years?)|then\s+[$€£]|renew(?:s|al)?(?: at| for)|introductory|for the first|today/i.test(
+          text,
+        );
+      const beforePrice = text.slice(Math.max(0, at - 32), at);
+      const kind = promotion
+        ? /(?:then|renews? at|renewal(?: price)?(?: is| of)?)\s*$/i.test(beforePrice)
+          ? 'renewal'
+          : /first (?:\d+\s+)?(?:months?|years?)|introductory|for the first/i.test(`${beforePrice} ${tail}`)
+            ? 'promotional'
+            : 'unknown'
+        : period === 'month' && annual
+          ? 'annual_equivalent'
+          : period === 'year'
+            ? 'annual_total'
+            : period === 'one_time'
+              ? 'one_time'
+              : period === 'month'
+                ? 'monthly'
+                : 'unknown';
+      const unit = /per (?:active )?(?:user|seat|member)|\/(?:user|seat|member)\b/i.test(text)
+        ? 'seat'
+        : /per (?:credit|token|image|second|request)|\/(?:credit|token|image|second|request)\b/i.test(text)
+          ? 'usage'
+          : null;
+      const minimum = text.match(/(?:minimum|min\.?)\s*(\d+)\s*(?:seats|users|members)/i);
+      offers.push({
+        amount,
+        symbol,
+        currency: iso,
+        period,
+        kind,
+        unit,
+        minimumSeats: minimum ? Number(minimum[1]) : null,
+        raw,
+        context: text,
+        locator: pricingLocator(matched),
+      });
+    }
+    if (offers.length > 1 && offers.some((o) => o.kind === 'annual_equivalent')) {
+      for (const offer of offers) if (offer.kind === 'annual_equivalent') offer.kind = 'unknown';
+      reasons.push('multiple_periods_require_review');
+    }
+    const inquiry = /contact\s+(?:sales|us)|custom pricing|request.*quote/i.test(text);
+    if (inquiry) reasons.push('contact_sales_not_zero');
+    if (offers.some((o) => !o.currency)) reasons.push('currency_iso_unknown');
+    if (offers.some((o) => !o.period)) reasons.push('billing_period_unknown');
+    if (offers.some((o) => o.kind === 'promotional' || o.kind === 'renewal'))
+      reasons.push('promotional_schedule_requires_review');
+    if (offers.some((o) => o.kind === 'annual_equivalent')) reasons.push('annual_equivalent_not_monthly_payment');
+    if (/[$€£]\s*\d+\s+\d|\d[\s\u00a0\u202f]+\d{3}(?:[.,]\d+)?\s*(?:USD|EUR|GBP|€|£)/.test(text)) {
+      reasons.push('split_digits_or_quota_boundary_requires_review');
+      offers = [];
+    }
+    // A cross-card/site footnote may qualify seat pricing, but cannot supply a price.
+    const pageText = normalizedText(visiblePricingText(document.body), 100000);
+    if (/per (?:active )?(?:user|seat|member)/i.test(pageText) && !offers.some((o) => o.unit))
+      reasons.push('possible_page_level_seat_qualifier');
+    if (/billed annually|billed yearly/i.test(pageText) && !/billed annually|billed yearly/i.test(text))
+      reasons.push('page_billing_selection_not_scoped');
+    const regular = offers.filter((o) => o.kind === 'monthly' || o.kind === 'one_time' || o.kind === 'annual_total');
+    if (offers.length !== 1) reasons.push(offers.length ? 'multiple_prices_require_review' : 'no_numeric_price');
+    const selected =
+      !inquiry &&
+      regular.length === 1 &&
+      offers.length === 1 &&
+      !reasons.some((r) => /split_digits|page_level_seat|page_billing/.test(r))
+        ? regular[0]
+        : null;
+    const trialDescription = matched.cloneNode(true) as HTMLElement;
+    for (const cta of Array.from(trialDescription.querySelectorAll('button,a,[role=button],[onclick]'))) cta.remove();
+    const trialText = normalizedText(visiblePricingText(trialDescription), 2400);
+    const descriptionWithoutInvitations = trialText.replace(
+      /\b(?:start|try|get|begin|claim|activate)\s+(?:a\s+|your\s+)?free trial[.!]?/gi,
+      '',
     );
-    const priceText = numericPriceMatch?.[0] || (/^free(?:\s+(?:plan|tier))?$/i.test(name) ? name : null);
-    if (!priceText) continue;
-    plans.push({ name, priceText, excerpt: text });
+    const featureTrial = /(?:feature|add-on|addon).*free trial|free trial.*(?:feature|add-on|addon)/i.test(
+      descriptionWithoutInvitations,
+    );
+    if (featureTrial) reasons.push('feature_trial_not_plan_trial');
+    const trial = featureTrial
+      ? null
+      : /\b(?:no|not|without)\s+(?:a\s+)?free trial\b/i.test(descriptionWithoutInvitations)
+        ? false
+        : /\bfree trial\b/i.test(descriptionWithoutInvitations)
+          ? true
+          : null;
+    if (trial === null) {
+      reasons.push('plan_trial_unknown');
+      if (/free trial/i.test(text)) reasons.push('trial_invitation_not_entitlement');
+    }
+    if (!offers.some((o) => o.unit)) reasons.push('price_unit_unknown');
+    plans.push({
+      schemaVersion: 'pricing-rule-r1',
+      candidateOnly: true,
+      name,
+      priceText: selected
+        ? normalizedText(
+            text.slice(text.indexOf(selected.raw), text.indexOf(selected.raw) + selected.raw.length + 24),
+          ).match(/^.*?(?:per month|per year|\/\s*(?:mo|month|yr|year)|one[- ]time)/i)?.[0] || selected.raw
+        : null,
+      offers,
+      trial,
+      freePlan: /^free(?:\s+(?:plan|tier))?$/i.test(name) ? true : null,
+      reasons: Array.from(new Set(reasons)),
+      excerpt: text,
+      domExcerpt: matched.outerHTML.slice(0, 1200),
+      locator: pricingLocator(matched),
+    });
     if (plans.length >= MAX_PRICING_PLANS_PER_PAGE) break;
   }
-
-  return plans.filter(
-    (plan, index) =>
-      plans.findIndex(
-        (candidate) =>
-          candidate.name.toLowerCase() === plan.name.toLowerCase() &&
-          candidate.priceText.toLowerCase() === plan.priceText.toLowerCase(),
-      ) === index,
-  );
+  for (const plan of plans) {
+    if (plans.filter((p) => p.name.toLowerCase() === plan.name.toLowerCase()).length > 1) {
+      plan.priceText = null;
+      plan.reasons.push('same_name_multiple_cards');
+    }
+  }
+  return plans;
 }
 
 function extractAssets(document: Document, pageUrl: URL): ExtractedIntelligenceAsset[] {
@@ -289,10 +455,10 @@ export function extractProductEvidence(input: ExtractProductEvidenceInput): Prod
       confidence: 0.9,
       expiresAt: null,
     });
-    for (const plan of extractPricingPlans(document)) {
+    for (const plan of extractPricingPlans(document, warnings)) {
       addClaim(claims, {
         claimType: 'pricing_plan',
-        claimValue: { name: plan.name, priceText: plan.priceText },
+        claimValue: plan,
         sourceUrl: pageUrl.toString(),
         sourceExcerpt: plan.excerpt,
         observedAt,
@@ -300,18 +466,8 @@ export function extractProductEvidence(input: ExtractProductEvidenceInput): Prod
         expiresAt: null,
       });
     }
-    const pageText = normalizedText(document.querySelector('main, article, body')?.textContent, 8_000);
-    if (/\bfree trial\b/i.test(pageText)) {
-      addClaim(claims, {
-        claimType: 'free_trial',
-        claimValue: true,
-        sourceUrl: pageUrl.toString(),
-        sourceExcerpt: normalizedText(pageText.match(/.{0,100}\bfree trial\b.{0,140}/i)?.[0]),
-        observedAt,
-        confidence: 0.8,
-        expiresAt: null,
-      });
-    }
+    // Trial evidence is plan-scoped in the candidate. A site-wide invitation
+    // must not populate the legacy global free_trial boolean.
   }
 
   return {
