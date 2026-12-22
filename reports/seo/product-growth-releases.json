@@ -46,10 +46,51 @@
     "gate": "R4 distribution decision and at least 14 days of valid signals; this does not block on-site evidence, comparison or recommendations"
   },
   "delivery": {
-    "updatedOn": "2026-12-21",
+    "updatedOn": "2026-12-22",
     "ownerAutomation": "ai-best-tool-cluster",
     "cooldownScope": "Only discretionary edits to the released paths; never a product-wide or cluster-wide stop",
     "items": [
+      {
+        "id": "openart-scheduled-full-delivery",
+        "deliveryType": "new_tool",
+        "status": "production_verified",
+        "ownerAutomation": "ai-best-tool-cluster",
+        "trigger": {
+          "kind": "scheduled_heartbeat",
+          "automationId": "ai-best-tool-cluster",
+          "triggeredAt": "2026-12-22T09:03:19.217Z"
+        },
+        "toolId": "a917953d-16d8-42a1-9825-50b84d921cdf",
+        "candidateId": "782ba8ff-accf-4eec-9e79-88f6615b2455",
+        "completedOn": "2026-12-22",
+        "monitorPublishedOn": "2026-12-22",
+        "publishedAt": "2026-12-22 13:55:20.10785+00",
+        "acceptedAt": "2026-12-22T13:56:38.820820+00:00",
+        "releasedOn": null,
+        "nextReviewDate": "2026-12-29",
+        "productionUrls": [
+          "https://aibesttool.com/ai/openart",
+          "https://aibesttool.com/cn/ai/openart",
+          "https://aibesttool.com/tw/ai/openart"
+        ],
+        "assetCommit": "34179a57932b6cc6f356b7f02379fb6d7e135fdb",
+        "contentCommit": "34179a57932b6cc6f356b7f02379fb6d7e135fdb",
+        "deploymentId": "dpl_3SWfEokz3LChVfYfahmTYygUgsXE",
+        "contentSelectionHash": "23c001e674a2a33487671d7b9c516dbe2dcda66838ff7f00d1cdbb4a563f1b5b",
+        "productionWrites": 5,
+        "writeBreakdown": {
+          "enqueue": 1,
+          "draftImport": 3,
+          "monitorPublication": 1,
+          "rollbackPostchecksIdempotentReplay": 0
+        },
+        "artifact": ".local/gsc/operations/daily-delivery-2026-12-22.json",
+        "currentReviewAction": "Dec22 independent weekly editorial selection delivered through original controlled preparation/publication, sole actual independent complete-object QA, exact READY asset deployment, original zero-write replay and once complete EN/CN/TW content/fees/limits/links/illustration/monitor-boundary acceptance. Sitemap156 exact unchanged; next same Tool factsDec29. Not index release, measured adoption or search growth.",
+        "limits": [
+          "Introductory40credits are not a permanent or monthly free allowance. First-period annual promotional monthly equivalents are not month-to-month prices or verified checkout totals; standard renewal differs.",
+          "Starter and free access are noncommercial; Plus and higher remain subject to input rights and terms. Private default is cloud/provider processing, not offline or rights clearance. Quality,credit use,checkout,integration and deletion were not tested."
+        ]
+      },
       {
         "id": "venice-scheduled-full-delivery",
         "deliveryType": "new_tool",
@@ -358,7 +399,7 @@
         "publishedAt": "2026-12-15 09:25:27.220447+00",
         "acceptedAt": "2026-12-15T09:27:36.182Z",
         "releasedOn": null,
-        "nextReviewDate": "2026-12-22",
+        "nextReviewDate": "2026-12-29",
         "productionUrls": [
           "https://aibesttool.com/ai/dictanote",
           "https://aibesttool.com/cn/ai/dictanote",
@@ -376,11 +417,30 @@
           "rollbackPostchecksIdempotentReplay": 0
         },
         "artifact": ".local/gsc/operations/daily-delivery-2026-12-15.json",
-        "currentReviewAction": "Dec15 original scheduled independent-editorial week-plan delivery complete: current identity/user-source alias dedupe, four complementary official sources, actual EN/CN/TW and owned editorial illustration. One current real independent QA, original controlled enqueue/import/publication/rollback/postcheck and zero-write replay. Formal exact asset commit READY; actual three-language content/limits/official destinations/canonical/noindex and original156 sitemap PASS. First TW request had no HTTP response; original failure retained, only that failed target retried once200 with all original assertions, other successful evidence reused. Freemium and monthly versus annual payment distinguished; separate VoiceIn/AudioScribe/Transcribe not bundled. Review this same Tool on Dec22; no repeated intake, no automatic user-draft free publication or index release.",
+        "currentReviewAction": "Dec22 complementary current official-source facts review retained original accurate full3-language body,prices,6limits,trueTW,Claim/editorial history and all index boundaries. Only scoped existing en/zhfreshness,maintenance review and nextDec29; TW freshness uses existing English fallback. Same real independent complete-object QA, original generic actualrollback0/commit1perTool/postcheck0/protected postimage and once3-language content/limits/boundary acceptance. Dictanote monthly8 versus yearly60=5 equivalent and browser-audio/server-notes boundaries verified; Tripo Free-commercial/15versus25exports/batch conflicts remain qualified, not resolved by assumption.",
         "limits": [
           "No account/checkout/microphone/accuracy/privacy implementation/browser-compatibility performance test.",
           "Public monitor/noindex, not Google indexing, adoption, traffic or measured growth."
-        ]
+        ],
+        "lastFactReviewOn": "2026-12-22",
+        "lastReviewedOn": "2026-12-22",
+        "latestMaintenanceCompletedOn": "2026-12-22",
+        "latestMaintenanceArtifact": ".local/gsc/operations/daily-delivery-2026-12-22.json",
+        "latestMaintenanceCommit": "34179a57932b6cc6f356b7f02379fb6d7e135fdb",
+        "latestMaintenanceDeploymentId": "dpl_3SWfEokz3LChVfYfahmTYygUgsXE",
+        "latestMaintenanceAcceptedAt": "2026-12-22T14:05:51.025131+00:00",
+        "latestMaintenanceProductionWrites": 1,
+        "currentContentCommit": "34179a57932b6cc6f356b7f02379fb6d7e135fdb",
+        "currentDeployment": "dpl_3SWfEokz3LChVfYfahmTYygUgsXE",
+        "nextAction": "Same Tool actual due factsDec29 or material exception; no repeated intake/publication or index release.",
+        "latestMaintenance": {
+          "status": "production_verified",
+          "completedOn": "2026-12-22",
+          "acceptedAt": "2026-12-22T14:05:51.025131+00:00",
+          "productionWrites": 1,
+          "artifact": ".local/gsc/operations/daily-delivery-2026-12-22.json"
+        },
+        "latestMaintenanceManifestSha256": "8ecc0d6a51aedd232af9aca8c1722f24c75ee022ce08ad4552f47d2721aca20f"
       },
       {
         "id": "gauth-scheduled-full-delivery",
@@ -702,7 +762,7 @@
         "publishedAt": "2026-12-08T09:12:54.040985+00:00",
         "acceptedAt": "2026-12-08T09:13:10.722685+00:00",
         "releasedOn": null,
-        "nextReviewDate": "2026-12-22",
+        "nextReviewDate": "2026-12-29",
         "productionUrls": [
           "https://aibesttool.com/ai/tripo-ai",
           "https://aibesttool.com/cn/ai/tripo-ai",
@@ -720,15 +780,26 @@
           "idempotentReplay": 0
         },
         "artifact": ".local/gsc/operations/daily-catalog-tripo-2026-12-08.json",
-        "currentReviewAction": "Dec15 due facts actually reviewed against four current complementary official pages. Existing full trilingual body and Free-commercial/export-count/batch-export conflicts remain accurate and protected; only existing en/zh freshness summary, maintenance review and nextReviewDateDec22 changed. Same real independent QA; original generic preflight/real rollback0/commit1/postcheck0 and full protected row PASS. Once EN/CN/TW actual current freshness plus unchanged complete body/limits/official links/canonical/noindex and full156 sitemap PASS. TW original English freshness fallback retained; original body/claim/editorial dates not renewed or claimed newly translated. Initial postimage verifier wrong field name retained, corrected offline on same row and sameQA PASS, no repeat DB/HTTP/write. NextDec22 via original owner; no re-intake, index approval or growth claim.",
-        "lastFactReviewOn": "2026-12-15",
+        "currentReviewAction": "Dec22 complementary current official-source facts review retained original accurate full3-language body,prices,6limits,trueTW,Claim/editorial history and all index boundaries. Only scoped existing en/zhfreshness,maintenance review and nextDec29; TW freshness uses existing English fallback. Same real independent complete-object QA, original generic actualrollback0/commit1perTool/postcheck0/protected postimage and once3-language content/limits/boundary acceptance. Dictanote monthly8 versus yearly60=5 equivalent and browser-audio/server-notes boundaries verified; Tripo Free-commercial/15versus25exports/batch conflicts remain qualified, not resolved by assumption.",
+        "lastFactReviewOn": "2026-12-22",
         "latestMaintenance": {
           "status": "production_verified",
-          "completedOn": "2026-12-15",
-          "acceptedAt": "2026-12-15T09:27:02.687Z",
+          "completedOn": "2026-12-22",
+          "acceptedAt": "2026-12-22T14:05:53.652710+00:00",
           "productionWrites": 1,
-          "artifact": ".local/gsc/operations/daily-delivery-2026-12-15.json"
-        }
+          "artifact": ".local/gsc/operations/daily-delivery-2026-12-22.json"
+        },
+        "lastReviewedOn": "2026-12-22",
+        "latestMaintenanceCompletedOn": "2026-12-22",
+        "latestMaintenanceArtifact": ".local/gsc/operations/daily-delivery-2026-12-22.json",
+        "latestMaintenanceCommit": "34179a57932b6cc6f356b7f02379fb6d7e135fdb",
+        "latestMaintenanceDeploymentId": "dpl_3SWfEokz3LChVfYfahmTYygUgsXE",
+        "latestMaintenanceAcceptedAt": "2026-12-22T14:05:53.652710+00:00",
+        "latestMaintenanceProductionWrites": 1,
+        "currentContentCommit": "34179a57932b6cc6f356b7f02379fb6d7e135fdb",
+        "currentDeployment": "dpl_3SWfEokz3LChVfYfahmTYygUgsXE",
+        "nextAction": "Same Tool actual due factsDec29 or material exception; no repeated intake/publication or index release.",
+        "latestMaintenanceManifestSha256": "8ecc0d6a51aedd232af9aca8c1722f24c75ee022ce08ad4552f47d2721aca20f"
       },
       {
         "id": "qoder-manual-full-delivery",
