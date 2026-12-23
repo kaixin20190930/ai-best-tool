@@ -46,10 +46,51 @@
     "gate": "R4 distribution decision and at least 14 days of valid signals; this does not block on-site evidence, comparison or recommendations"
   },
   "delivery": {
-    "updatedOn": "2026-12-22",
+    "updatedOn": "2026-12-23",
     "ownerAutomation": "ai-best-tool-cluster",
     "cooldownScope": "Only discretionary edits to the released paths; never a product-wide or cluster-wide stop",
     "items": [
+      {
+        "id": "wizgenerator-scheduled-full-delivery",
+        "deliveryType": "new_tool",
+        "status": "production_verified",
+        "ownerAutomation": "ai-best-tool-cluster",
+        "trigger": {
+          "kind": "scheduled_heartbeat",
+          "automationId": "ai-best-tool-cluster",
+          "triggeredAt": "2026-12-23T09:04:41.623Z"
+        },
+        "toolId": "3fc5e07d-89be-49ab-9c1f-d22209bac126",
+        "candidateId": "0a5afa9b-5e88-48f5-86a3-38dc9f2ce00a",
+        "completedOn": "2026-12-23",
+        "monitorPublishedOn": "2026-12-23",
+        "publishedAt": "2026-12-23 13:28:50.791067+00",
+        "acceptedAt": "2026-12-23T13:29:48.258178+00:00",
+        "releasedOn": null,
+        "nextReviewDate": "2026-12-30",
+        "productionUrls": [
+          "https://aibesttool.com/ai/wizgenerator",
+          "https://aibesttool.com/cn/ai/wizgenerator",
+          "https://aibesttool.com/tw/ai/wizgenerator"
+        ],
+        "assetCommit": "f2701a7698e21eec38377ce6e105284f68b31bb2",
+        "contentCommit": "f2701a7698e21eec38377ce6e105284f68b31bb2",
+        "deploymentId": "dpl_13bJC2hGwThSsvxwdjt3JMCDu8yi",
+        "contentSelectionHash": "7910240d210a79db06ace456a73ca992414eadd027521235fc1da7f6afc0a5cd",
+        "productionWrites": 5,
+        "writeBreakdown": {
+          "enqueue": 1,
+          "draftImport": 3,
+          "monitorPublication": 1,
+          "rollbackPostchecksIdempotentReplay": 0
+        },
+        "artifact": ".local/gsc/operations/daily-delivery-2026-12-23.json",
+        "currentReviewAction": "Dec23 original weekly independent editorial selection, current official functional-entry/form confirmed by ordinary GET without challenge bypass or generation call. Full real3-language content and original owned illustration signed by sole actual independent QA, original controlled enqueue/import/rollback/commit/postcheck/replay0. Exact business asset READY and once actual3-language complete content/limits/links/illustration/monitor acceptance; original156sitemap unchanged. Cached official source ages/home verification and all untested boundaries retained. Next sameTool factsDec30; no index release or growth claim.",
+        "limits": [
+          "Free core is advertised, not a guarantee of unlimited/permanent free use, no ads, uptime or specific output quantity. Root-home retrieval returned verification while one current official image tool form was readable; no generation/checkout/account test.",
+          "Text and image commercial-use wording and old broad image FAQ differ; input/provider/third-party rights still need checking. Privacy/output statements do not prove zero metadata or all model-provider processing, security or deletion behavior."
+        ]
+      },
       {
         "id": "openart-scheduled-full-delivery",
         "deliveryType": "new_tool",
@@ -358,7 +399,7 @@
         "publishedAt": "2026-12-16 10:20:18.195248+00",
         "acceptedAt": "2026-12-16T10:21:27.699666+00:00",
         "releasedOn": null,
-        "nextReviewDate": "2026-12-23",
+        "nextReviewDate": "2026-12-30",
         "productionUrls": [
           "https://aibesttool.com/ai/trancy",
           "https://aibesttool.com/cn/ai/trancy",
@@ -376,11 +417,30 @@
           "rollbackPostchecksIdempotentReplay": 0
         },
         "artifact": ".local/gsc/operations/daily-delivery-2026-12-16.json",
-        "currentReviewAction": "Dec16 original independent weekly selection delivered: current entity/alias/new-user-source dedupe, four complementary official sources and genuine EN/CN/TW editorial content. Exact-object real independent QA, original controlled enqueue/import/publication/real rollbacks/postchecks and once zero-write replay. Owned illustration exact production commit READY; actual three-language title/full body/limits/fit/pricing/official destinations/canonical/noindex/illustration labels passed once; same-day media200/hash reused and original156 sitemap unchanged. Pricing zero placeholders not accepted as a free entitlement: Free versus paid Premium/Advanced and trial separated; exact paid amounts unknown. NextDec23 facts on this same Tool, no re-intake or index release.",
+        "currentReviewAction": "Dec23 current complementary official-source review retained original accurate full3-language body,fees,6limits,trueTW,Claim/editorial history and all index boundaries. Only scoped existingen/zh freshness,maintenance and nextDec30; existing TW freshness Englishfallback preserved. One real independent complete-object QA, originalgeneric actualrollback0/commit1perTool/postcheck0/protected postimage and once actual3-language acceptance. Trancy paid zero placeholder remains unknown, notfree; trial and separate allowances retained. Higgsfield first-month47 then59monthly or360yearly/30equivalent, selected-model/time/web/active-subscription Unlimited and general training versus enterprise terms remain qualified, not tested.",
         "limits": [
           "Browser installation, caption accuracy, learning outcomes, account/checkout and privacy implementation not tested. Personal-learning/content rights and Google API Limited Use scope retained.",
           "Public monitor/noindex, not Google indexing, adoption, traffic or measured growth."
-        ]
+        ],
+        "lastFactReviewOn": "2026-12-23",
+        "lastReviewedOn": "2026-12-23",
+        "latestMaintenanceCompletedOn": "2026-12-23",
+        "latestMaintenanceArtifact": ".local/gsc/operations/daily-delivery-2026-12-23.json",
+        "latestMaintenanceCommit": "f2701a7698e21eec38377ce6e105284f68b31bb2",
+        "latestMaintenanceDeploymentId": "dpl_13bJC2hGwThSsvxwdjt3JMCDu8yi",
+        "latestMaintenanceAcceptedAt": "2026-12-23T13:29:51.647876+00:00",
+        "latestMaintenanceProductionWrites": 1,
+        "currentContentCommit": "f2701a7698e21eec38377ce6e105284f68b31bb2",
+        "currentDeployment": "dpl_13bJC2hGwThSsvxwdjt3JMCDu8yi",
+        "nextAction": "Same Tool actual due factsDec30 or material exception; no repeated intake/publication or index release.",
+        "latestMaintenance": {
+          "status": "production_verified",
+          "completedOn": "2026-12-23",
+          "acceptedAt": "2026-12-23T13:29:51.647876+00:00",
+          "productionWrites": 1,
+          "artifact": ".local/gsc/operations/daily-delivery-2026-12-23.json"
+        },
+        "latestMaintenanceManifestSha256": "d5f542942442bcc9565d21e41acc948961eb84b9ea6a1a56d2542b832f14d843"
       },
       {
         "id": "dictanote-scheduled-full-delivery",
@@ -717,7 +777,7 @@
         "publishedAt": "2026-12-09T12:00:54.676600+00:00",
         "acceptedAt": "2026-12-09T12:01:10.909225+00:00",
         "releasedOn": null,
-        "nextReviewDate": "2026-12-23",
+        "nextReviewDate": "2026-12-30",
         "productionUrls": [
           "https://aibesttool.com/ai/higgsfield",
           "https://aibesttool.com/cn/ai/higgsfield",
@@ -735,15 +795,26 @@
           "idempotentReplay": 0
         },
         "artifact": ".local/gsc/operations/daily-catalog-higgsfield-2026-12-09.json",
-        "currentReviewAction": "Dec16 actual due review of current official pricing.md and Terms; the latter rereads its Oct23 version rather than claiming new terms today. Current freshness distinguishes Plus first-month47 from regular59/month and360/year, with region/tax/offer/checkout limits; original full trilingual body, Claim/editorial dates, selected-model/period/web-only human-use Unlimited and rights conditions protected. Only en/zh freshness summary, maintenance review and nextDec23 changed; actual TW body and existing English freshness fallback retained. Same real independent QA, original generic preflight/real rollback0/commit1/postcheck0 and full exact protected row PASS. Once actual EN/CN/TW full body/current freshness/limits/official links/canonical/noindex plus original156 sitemap and media PASS. No intake, extra runtime/QA stage, index approval or growth claim.",
-        "lastFactReviewOn": "2026-12-16",
+        "currentReviewAction": "Dec23 current complementary official-source review retained original accurate full3-language body,fees,6limits,trueTW,Claim/editorial history and all index boundaries. Only scoped existingen/zh freshness,maintenance and nextDec30; existing TW freshness Englishfallback preserved. One real independent complete-object QA, originalgeneric actualrollback0/commit1perTool/postcheck0/protected postimage and once actual3-language acceptance. Trancy paid zero placeholder remains unknown, notfree; trial and separate allowances retained. Higgsfield first-month47 then59monthly or360yearly/30equivalent, selected-model/time/web/active-subscription Unlimited and general training versus enterprise terms remain qualified, not tested.",
+        "lastFactReviewOn": "2026-12-23",
         "latestMaintenance": {
           "status": "production_verified",
-          "completedOn": "2026-12-16",
-          "acceptedAt": "2026-12-16T10:21:29.231837+00:00",
+          "completedOn": "2026-12-23",
+          "acceptedAt": "2026-12-23T13:29:53.070882+00:00",
           "productionWrites": 1,
-          "artifact": ".local/gsc/operations/daily-delivery-2026-12-16.json"
-        }
+          "artifact": ".local/gsc/operations/daily-delivery-2026-12-23.json"
+        },
+        "lastReviewedOn": "2026-12-23",
+        "latestMaintenanceCompletedOn": "2026-12-23",
+        "latestMaintenanceArtifact": ".local/gsc/operations/daily-delivery-2026-12-23.json",
+        "latestMaintenanceCommit": "f2701a7698e21eec38377ce6e105284f68b31bb2",
+        "latestMaintenanceDeploymentId": "dpl_13bJC2hGwThSsvxwdjt3JMCDu8yi",
+        "latestMaintenanceAcceptedAt": "2026-12-23T13:29:53.070882+00:00",
+        "latestMaintenanceProductionWrites": 1,
+        "currentContentCommit": "f2701a7698e21eec38377ce6e105284f68b31bb2",
+        "currentDeployment": "dpl_13bJC2hGwThSsvxwdjt3JMCDu8yi",
+        "nextAction": "Same Tool actual due factsDec30 or material exception; no repeated intake/publication or index release.",
+        "latestMaintenanceManifestSha256": "d5f542942442bcc9565d21e41acc948961eb84b9ea6a1a56d2542b832f14d843"
       },
       {
         "id": "tripo-scheduled-full-delivery",
