@@ -1502,7 +1502,7 @@
         "status": "production_verified",
         "dueOn": "2026-10-23",
         "completedOn": "2026-11-12",
-        "nextReviewDate": "2026-12-24",
+        "nextReviewDate": "2027-01-02",
         "toolId": "2b5a4ac9-16a2-48f2-b53e-38fc6467aab0",
         "artifact": "docs/PIPEDREAM_FRESHNESS_SCHEDULED_2026-11-12_CN.md",
         "trigger": {
@@ -1517,22 +1517,23 @@
           "https://aibesttool.com/cn/ai/pipedream",
           "https://aibesttool.com/tw/ai/pipedream"
         ],
-        "nextAction": "Review this same Tool on 2026-12-24; reopen earlier only for real fact change or anomaly. Do not repeat completed writes.",
-        "lastReviewedOn": "2026-12-17",
-        "currentReviewAction": "Dec17 actual due review, same real independent QA and original controlled rollback0/commit1/postcheck0 with complete protected postimage. Corrected existing EN/CN/ZH export instructions to dedicated Workflows export page and first500 project limit; obsolete File Store prerequisite removed. Shutdown/deletion/refund/Connect boundaries and original editorial dates retained. Once actual EN/CN/TW content and unchanged index/media/link boundaries accepted. No repeat intake or index write.",
+        "nextAction": "Review same Tool on2027-01-02 or earlier real source change/anomaly; reuse this accepted write and keep existing index boundary.",
+        "lastReviewedOn": "2026-12-26",
+        "currentReviewAction": "Dec26 current official notice supersedes old March31 operation schedule: Workflows offline afterDec4 and Workflows/String deprecatedDec17; Connect unaffected, export and data deletionApr30,2027. Corrected existing content/body/cards/audience/use-cases and only two static metadata/evidence branches; historical compute terms labeled historical. Exact full-row rollback0/commit1/postcheck0, same QA and once EN/CN/TW full content/static metadata/limits/source/index acceptance; nextJan2.",
         "maintenanceStatus": "production_verified",
-        "latestMaintenanceCompletedOn": "2026-12-17",
-        "latestMaintenanceArtifact": ".local/gsc/operations/daily-delivery-2026-12-17.json",
-        "latestMaintenanceCommit": "cf77f931e9001094b924e8cf539100e480afe35b",
-        "latestMaintenanceDeploymentId": "dpl_2XnEceewCYkcmWzN72Z2tU9uXu9K",
-        "latestMaintenanceAcceptedAt": "2026-12-17T09:41:32.847920+00:00",
+        "latestMaintenanceCompletedOn": "2026-12-26",
+        "latestMaintenanceArtifact": ".local/gsc/operations/daily-scheduled-delivery-2026-12-26.json",
+        "latestMaintenanceCommit": "0905055704e8eedda89500802462cc0671b1969b",
+        "latestMaintenanceDeploymentId": "dpl_3vakLZK23nRq4hNHQWh9Bgujc526",
+        "latestMaintenanceAcceptedAt": "2026-12-26T10:13:03.891Z",
         "latestMaintenanceProductionWrites": 1,
         "latestMaintenanceWrites": 1,
         "verifiedUrls": [
           "https://aibesttool.com/ai/pipedream",
           "https://aibesttool.com/cn/ai/pipedream",
           "https://aibesttool.com/tw/ai/pipedream"
-        ]
+        ],
+        "ownerAutomation": "ai-best-tool-cluster"
       },
       {
         "id": "gumloop-conditional-comparison-manual-replay",
@@ -1672,17 +1673,17 @@
       {
         "id": "make-freshness-catch-up",
         "status": "production_verified",
-        "lastReviewedOn": "2026-12-18",
-        "latestMaintenanceCompletedOn": "2026-12-18",
+        "lastReviewedOn": "2026-12-26",
+        "latestMaintenanceCompletedOn": "2026-12-26",
         "latestMaintenanceProductionWrites": 1,
         "ownerAutomation": "ai-best-tool-cluster",
-        "currentReviewAction": "Dec18 actual seven-source review corrected only the precise EN/CN/ZH empty-trigger credit statement: each check is an operation, but no returned new data consumes no credits under current feature guide. Original dated historical scope and other body/claims protected; nextDec25. Same real independent QA, original exact-preimage real rollback/commit1/postcheck0 and once EN/CN/TW full-content/boundary acceptance PASS. No re-intake, Tool republish, market or index write.",
+        "currentReviewAction": "Dec26 current no-new-data trigger, Stop/bundles, webhook queue/rate and run-credit history reviewed. Only maintenance/date changed; current expiry/exhaustion source unavailable, gap explicit and original dated body retained. Related exact promises now require checking current terms; no invented policy reversal. Same QA, exact rollback0/commit1/postcheck0 and once EN/CN/TW acceptance; nextJan2.",
         "dueOn": "2026-10-22",
         "toolId": "c0bb3aba-33be-4e14-903e-5f1d036eec4a",
         "artifact": "docs/MAKE_FRESHNESS_CATCH_UP_2026-11-12_CN.md",
-        "nextAction": "Completed under explicit user authorization: six current official sources, independent QA bound to manifest 953338ac18b53c77d3a00e2017ae5f53f6b1de13d4f5ef21c02102ccf3d501ed; actual EN/CN/ZH billing/data paragraphs updated, unverified fixed-price/Free-entitlement current assertions removed, BYOK paid built-in eligibility/embedding/module exceptions and queue rejection clarified. Generic fresh preflight0/rollback0/commit1/postcheck0. One actual EN/CN/TW-route sample passed exact new paragraphs, official destination, canonical/noindex/sitemap0 and exact DB postimage; TW retains existing English-detail fallback, not a new translation. Initial title-verifier expectation corrected offline against the same saved HTML; no repeated HTTP or DB commit. No runtime/build/full tests or market/index/relation writes. Review on 2026-11-26 or real source change; do not repeat completed catch-up. Index distribution remains held separately.",
+        "nextAction": "Review same Tool on2027-01-02 or earlier real source change/anomaly; reuse this accepted write and keep existing index boundary.",
         "completedOn": "2026-11-12",
-        "nextReviewDate": "2026-12-25",
+        "nextReviewDate": "2027-01-02",
         "maintenanceStatus": "production_verified",
         "latestMaintenanceWrites": 1,
         "verifiedUrls": [
@@ -1690,11 +1691,11 @@
           "https://aibesttool.com/cn/ai/make",
           "https://aibesttool.com/tw/ai/make"
         ],
-        "latestMaintenanceArtifact": ".local/gsc/operations/daily-delivery-2026-12-18.json",
-        "latestMaintenanceAcceptedAt": "2026-12-18T13:02:01.523087+00:00",
+        "latestMaintenanceArtifact": ".local/gsc/operations/daily-scheduled-delivery-2026-12-26.json",
+        "latestMaintenanceAcceptedAt": "2026-12-26T10:13:03.891Z",
         "latestMaintenanceStatus": "production_verified",
-        "latestMaintenanceCommit": "d5839d44c7b2587924afa311ddc6703812ff665e",
-        "latestMaintenanceDeploymentId": "dpl_7eZ3986QZ8YP9ugUvNJarcFajn1i"
+        "latestMaintenanceCommit": "0905055704e8eedda89500802462cc0671b1969b",
+        "latestMaintenanceDeploymentId": "dpl_3vakLZK23nRq4hNHQWh9Bgujc526"
       },
       {
         "id": "activepieces-manual-creation-review",
@@ -1730,16 +1731,16 @@
         "id": "lindy-freshness-identity",
         "status": "production_verified",
         "artifact": ".local/gsc/operations/automation-lindy-repair-readiness-2026-11-12.json",
-        "nextAction": "Review this same Tool on 2026-12-24; reopen earlier only for real fact change or anomaly. Do not repeat completed writes.",
-        "lastReviewedOn": "2026-12-17",
-        "nextReviewDate": "2026-12-24",
+        "nextAction": "Review same Tool on2027-01-02 or earlier real source change/anomaly; reuse this accepted write and keep existing index boundary.",
+        "lastReviewedOn": "2026-12-26",
+        "nextReviewDate": "2027-01-02",
         "maintenanceStatus": "production_verified",
-        "currentReviewAction": "Dec17 actual due review, same real independent QA and original controlled rollback0/commit1/postcheck0 with complete protected postimage. Current usage caps, top-up and expired-run boundaries rechecked; original body/Claim dates retained. Once actual EN/CN/TW content and unchanged index/media/link boundaries accepted. No repeat intake or index write.",
-        "latestMaintenanceCompletedOn": "2026-12-17",
-        "latestMaintenanceArtifact": ".local/gsc/operations/daily-delivery-2026-12-17.json",
-        "latestMaintenanceCommit": "cf77f931e9001094b924e8cf539100e480afe35b",
-        "latestMaintenanceDeploymentId": "dpl_2XnEceewCYkcmWzN72Z2tU9uXu9K",
-        "latestMaintenanceAcceptedAt": "2026-12-17T09:41:30.606114+00:00",
+        "currentReviewAction": "Dec26 actual current paid-seat pool, personal-cap, inflight overrun, top-up and expired-run review; only existing EN/ZH freshness plus maintenance/date changed. Original historical body/editorial/Claim preserved. Same independent QA, original exact rollback0/commit1/postcheck0 and once EN/CN/TW full consumer acceptance; nextJan2.",
+        "latestMaintenanceCompletedOn": "2026-12-26",
+        "latestMaintenanceArtifact": ".local/gsc/operations/daily-scheduled-delivery-2026-12-26.json",
+        "latestMaintenanceCommit": "0905055704e8eedda89500802462cc0671b1969b",
+        "latestMaintenanceDeploymentId": "dpl_3vakLZK23nRq4hNHQWh9Bgujc526",
+        "latestMaintenanceAcceptedAt": "2026-12-26T10:13:03.891Z",
         "latestMaintenanceProductionWrites": 1,
         "latestMaintenanceWrites": 1,
         "verifiedUrls": [
@@ -1747,29 +1748,30 @@
           "https://aibesttool.com/cn/ai/lindy",
           "https://aibesttool.com/tw/ai/lindy"
         ],
-        "toolId": "df16d4cc-a1f6-454e-971f-fcfe7dca31c7"
+        "toolId": "df16d4cc-a1f6-454e-971f-fcfe7dca31c7",
+        "ownerAutomation": "ai-best-tool-cluster"
       },
       {
         "id": "automation-reviewed-recommendations",
         "status": "production_verified",
         "commit": "cc757dbff90fda0f20629592e31aa1b8035480f6",
         "artifact": "docs/PRODUCT_GROWTH_OPERATIONS_ACCEPTANCE_2026-11-12_CN.md",
-        "nextAction": "Actual per-pair due review using reviewedRelations; expired pairs remain hidden until real review. Do not replay completed publishing.",
-        "lastReviewedOn": "2026-12-18",
-        "nextReviewDate": "2026-12-24",
+        "nextAction": "Dec28 merge n8n fact review with the two n8n-target relationships; mutual Lindy/Make nextJan2. Other prior overdue relations stay in original queue, not renewed by this unit.",
+        "lastReviewedOn": "2026-12-26",
+        "nextReviewDate": "2026-12-28",
         "reviewStatus": "reviewed_production_verified",
         "reviewedRelations": {
           "lindy": {
-            "n8n": "2026-12-24",
-            "make": "2026-12-24"
+            "n8n": "2026-12-28",
+            "make": "2027-01-02"
           },
           "make": {
-            "n8n": "2026-12-25",
-            "lindy": "2026-12-24"
+            "n8n": "2026-12-28",
+            "lindy": "2027-01-02"
           }
         },
-        "currentContentCommit": "d5839d44c7b2587924afa311ddc6703812ff665e",
-        "currentDeployment": "dpl_7eZ3986QZ8YP9ugUvNJarcFajn1i",
+        "currentContentCommit": "0905055704e8eedda89500802462cc0671b1969b",
+        "currentDeployment": "dpl_3vakLZK23nRq4hNHQWh9Bgujc526",
         "latestProductionWrites": 0,
         "verifiedUrls": [
           "https://aibesttool.com/ai/lindy",
@@ -1779,24 +1781,25 @@
           "https://aibesttool.com/cn/ai/make",
           "https://aibesttool.com/tw/ai/make"
         ],
-        "currentReviewAction": "Dec18 actual eight currently due directional relations reviewed against shared current Make/Bardeen facts and valid original other-source evidence. Only sixteen date literals changed; full reasons and non-due definitions protected. Same real independent QA, required fact commits/postchecks first, exact production READY and once actual affected EN/CN/TW full native localized reasons/links/target anchors accepted. TW reasons retain original English fallback. Follow individual current dates, not old combined historical batches; no Tool/Research/index write.",
-        "latestReviewCompletedOn": "2026-12-18",
-        "latestReviewCommit": "d5839d44c7b2587924afa311ddc6703812ff665e",
-        "latestReviewDeploymentId": "dpl_7eZ3986QZ8YP9ugUvNJarcFajn1i",
-        "latestReviewArtifact": ".local/gsc/operations/daily-delivery-2026-12-18.json",
+        "currentReviewAction": "Dec26 four existing Lindy/Make→n8n/each-other reasons actually reviewed with current facts and valid original n8n support. Eight date literals plus two EN/CN current-term qualifications only; Make expiry/exhaustion unavailable, no false reversal. Fact commits/postchecks precede same-QA config deployment. Exact READY and once actual native localized full reasons/links/anchors with original canonical/robots/sitemap/keylinks PASS. TW reasons retain original EN fallback; no new Pipedream relation, Tool intake/Research/index write.",
+        "latestReviewCompletedOn": "2026-12-26",
+        "latestReviewCommit": "0905055704e8eedda89500802462cc0671b1969b",
+        "latestReviewDeploymentId": "dpl_3vakLZK23nRq4hNHQWh9Bgujc526",
+        "latestReviewArtifact": ".local/gsc/operations/daily-scheduled-delivery-2026-12-26.json",
         "latestReviewProductionWrites": 0,
-        "latestReviewAcceptedAt": "2026-12-18T13:02:10.000289+00:00",
-        "configSha256": "da3aa2a686c4c1c9912b785d5ad84a2edf74036c64cb9eecc25853675c18f4bb",
+        "latestReviewAcceptedAt": "2026-12-26T10:13:03.891Z",
+        "configSha256": "ec50d992e19dac25a0f8c6799971541e73ca293ac8c38456df8156b03cc264f2",
         "relationshipReviewedOn": {
           "lindy": {
-            "n8n": "2026-12-17",
-            "make": "2026-12-18"
+            "n8n": "2026-12-26",
+            "make": "2026-12-26"
           },
           "make": {
-            "n8n": "2026-12-18",
-            "lindy": "2026-12-18"
+            "n8n": "2026-12-26",
+            "lindy": "2026-12-26"
           }
-        }
+        },
+        "ownerAutomation": "ai-best-tool-cluster"
       },
       {
         "id": "lindy-index-distribution",
