@@ -130,8 +130,8 @@ export const REVIEWED_TOOL_RELATIONSHIPS: Record<string, ReviewedToolRelationshi
     {
       "relatedToolSlug": "n8n",
       "relationshipType": "overlaps",
-      "reviewedAt": "2026-12-17",
-      "reviewDueAt": "2026-12-24",
+      "reviewedAt": "2026-12-26",
+      "reviewDueAt": "2026-12-28",
       "rationale": {
         "cn": "必须自行托管工作流并承担数据库、队列、升级和备份责任时比较 n8n；偏好在团队频道或私聊委派研究、跟进和定时例行任务时继续评估 Lindy。两者都有 AI/Agent，工作入口与运维所有权才是取舍。n8n Community 不包含全部付费治理功能；面向外部客户搭建或操作工作流须另核许可，不能把可自托管理解为任意用途免费。Lindy 付费席位共用 credits，任务用量不固定，个人上限也不保证运行中任务立即停止。用同一任务核对连接权限、人工审核、失败恢复及平台、模型和运维费用；未实测成本或可靠性。",
         "en": "Compare n8n when you must self-host workflows and own databases, queues, upgrades, and backups; evaluate Lindy for research, follow-up, and scheduled routines delegated in team channels or DMs. Both offer AI/agents; entry points and operations ownership are the trade-off. n8n Community does not include every paid governance feature, and workflows built or operated for outside clients require a separate license check: self-hosting does not mean every use is free. Lindy paid seats share credits, task usage varies, and a personal cap does not guarantee an immediate stop for a running task. Pilot the same job to check connection permissions, human review, failure recovery, and platform, model, and operations costs. Cost and reliability have not been tested."
@@ -140,11 +140,11 @@ export const REVIEWED_TOOL_RELATIONSHIPS: Record<string, ReviewedToolRelationshi
     {
       "relatedToolSlug": "make",
       "relationshipType": "overlaps",
-      "reviewedAt": "2026-12-18",
-      "reviewDueAt": "2026-12-24",
+      "reviewedAt": "2026-12-26",
+      "reviewDueAt": "2027-01-02",
       "rationale": {
-        "cn": "需要在托管 scenario 画布定义跨应用步骤并查看运行级积分历史时比较 Make；偏好在团队频道或私聊委派任务时评估 Lindy。两者都有流程、AI/Agent 和执行记录，不是独有能力。Make 的模块、模型用量与 Lindy 席位共享 credits 不能按相同单位直接比价；Make 额度耗尽会暂停 scenario，webhook 队列满后拒绝超限请求。Lindy 个人上限可能被运行中任务超出，充值不自动提高个人上限；暂停或过期任务须先查已完成步骤再重启。用同一任务核对账号、外部写入审批、恢复及实际总费用；未实测成本或可靠性。",
-        "en": "Compare Make for defining cross-app steps on a managed scenario canvas and inspecting run-level credit history; evaluate Lindy when you prefer delegating tasks in team channels or DMs. Both offer workflows, AI/agents, and execution records; these are not exclusive capabilities. Make module and model usage cannot be equated directly with Lindy seat-pooled credits. Make pauses scenarios when credits run out and rejects excess requests when the webhook queue is full. Lindy running tasks may exceed a personal cap, and top-ups do not automatically raise that cap; inspect completed steps before restarting a paused or expired task. Pilot the same job to check accounts, external-write approvals, recovery, and total charges. Cost and reliability have not been tested."
+        "cn": "需要在托管 scenario 画布定义跨应用步骤并查看运行级积分历史时比较 Make；偏好在团队频道或私聊委派任务时评估 Lindy。两者都有流程、AI/Agent 和执行记录，不是独有能力。Make 的模块、模型用量与 Lindy 席位共享 credits 不能按相同单位直接比价；Make 的 webhook 队列满后拒绝超限请求，速率限制也会影响恢复；积分有效期及用尽后的行为须另核当前条款。Lindy 个人上限可能被运行中任务超出，充值不自动提高个人上限；暂停或过期任务须先查已完成步骤再重启。用同一任务核对账号、外部写入审批、恢复及实际总费用；未实测成本或可靠性。",
+        "en": "Compare Make for defining cross-app steps on a managed scenario canvas and inspecting run-level credit history; evaluate Lindy when you prefer delegating tasks in team channels or DMs. Both offer workflows, AI/agents, and execution records; these are not exclusive capabilities. Make module and model usage cannot be equated directly with Lindy seat-pooled credits. Make rejects excess requests when its webhook queue is full and applies rate limits; confirm current credit expiry and exhaustion behavior before relying on them. Lindy running tasks may exceed a personal cap, and top-ups do not automatically raise that cap; inspect completed steps before restarting a paused or expired task. Pilot the same job to check accounts, external-write approvals, recovery, and total charges. Cost and reliability have not been tested."
       }
     },
   ],
@@ -152,8 +152,8 @@ export const REVIEWED_TOOL_RELATIONSHIPS: Record<string, ReviewedToolRelationshi
     {
       "relatedToolSlug": "n8n",
       "relationshipType": "overlaps",
-      "reviewedAt": "2026-12-18",
-      "reviewDueAt": "2026-12-25",
+      "reviewedAt": "2026-12-26",
+      "reviewDueAt": "2026-12-28",
       "rationale": {
         "cn": "必须自行托管并掌握数据库、队列、升级和备份时比较 n8n，先核对版本及实际用途的许可；自托管核心不包含全部付费治理功能。希望使用托管 scenario 画布和运行级积分历史时继续评估 Make。两者都有流程与 AI/Agent，不能只比较首页标价。Make 的 Stop 要等待当前模块处理完全部 bundles，默认 webhook 200 仅表示入队接收，不代表后续操作完成；先确认已执行步骤，再重试或迁移。用同一任务分开核算平台、模型和运维费用，未实测成本、取消或失败恢复可靠性。",
         "en": "Compare n8n when you must self-host and own databases, queues, upgrades, and backups, checking the edition and license for your actual use; a self-hosted core does not include every paid governance feature. Evaluate Make if you prefer a managed scenario canvas and run-level credit history. Both offer workflows and AI/agents, so do not compare headline prices alone. Make Stop waits for the current module to finish all its bundles, and a default webhook 200 means queue acceptance rather than completed downstream actions. Check completed steps before retrying or migrating. Pilot the same job and separate platform, model, and operations costs; cost, cancellation, and failure-recovery reliability have not been tested."
@@ -162,11 +162,11 @@ export const REVIEWED_TOOL_RELATIONSHIPS: Record<string, ReviewedToolRelationshi
     {
       "relatedToolSlug": "lindy",
       "relationshipType": "overlaps",
-      "reviewedAt": "2026-12-18",
-      "reviewDueAt": "2026-12-24",
+      "reviewedAt": "2026-12-26",
+      "reviewDueAt": "2027-01-02",
       "rationale": {
-        "cn": "希望在团队频道或私聊委派研究、跟进和定时例行任务时比较 Lindy；偏好托管 scenario 画布与运行级用量归因时继续评估 Make。两者都有流程与 AI/Agent，工作入口与控制方式才是取舍，外部写入审批仍须按所选连接器核对。Lindy 付费席位共享 credits，个人上限可能被运行中任务超出，充值不自动提高个人上限；Make 也有积分到期、额度耗尽暂停、webhook 满队列拒绝和速率限制。先检查暂停或过期任务及已完成外部写入，再决定恢复或重跑，避免重复执行。用同一任务核对连接账号、外部写入审批及平台和模型总费用；未实测成本或可靠性。",
-        "en": "Compare Lindy when you prefer research, follow-up, and scheduled routines delegated in team channels or DMs; evaluate Make for a managed scenario canvas and run-level usage attribution. Both offer workflows and AI/agents; entry points and control are the trade-off, while external-write approvals still need checks for the chosen connectors. Lindy paid seats share credits, running tasks can exceed a personal cap, and top-ups do not automatically raise that cap. Make also has credit expiry, exhaustion pauses, full-webhook-queue rejection, and rate limits. Inspect paused or expired tasks and completed external writes before resuming or rerunning to avoid duplicate work. Pilot the same task to check connected accounts, external-write approvals, and total platform and model charges; cost and reliability have not been tested."
+        "cn": "希望在团队频道或私聊委派研究、跟进和定时例行任务时比较 Lindy；偏好托管 scenario 画布与运行级用量归因时继续评估 Make。两者都有流程与 AI/Agent，工作入口与控制方式才是取舍，外部写入审批仍须按所选连接器核对。Lindy 付费席位共享 credits，个人上限可能被运行中任务超出，充值不自动提高个人上限；Make 也有 webhook 满队列拒绝和速率限制；积分有效期及用尽后的行为须另核当前条款。先检查暂停或过期任务及已完成外部写入，再决定恢复或重跑，避免重复执行。用同一任务核对连接账号、外部写入审批及平台和模型总费用；未实测成本或可靠性。",
+        "en": "Compare Lindy when you prefer research, follow-up, and scheduled routines delegated in team channels or DMs; evaluate Make for a managed scenario canvas and run-level usage attribution. Both offer workflows and AI/agents; entry points and control are the trade-off, while external-write approvals still need checks for the chosen connectors. Lindy paid seats share credits, running tasks can exceed a personal cap, and top-ups do not automatically raise that cap. Make also has full-webhook-queue rejection and rate limits; confirm current credit expiry and exhaustion behavior before relying on them. Inspect paused or expired tasks and completed external writes before resuming or rerunning to avoid duplicate work. Pilot the same task to check connected accounts, external-write approvals, and total platform and model charges; cost and reliability have not been tested."
       }
     },
   ],

@@ -1747,65 +1747,73 @@ function getPriorityToolOfficialEvidence(websiteName: string, locale: string): P
   if (key === 'pipedream') {
     return isChinese
       ? {
-          label: '官方事实快照',
-          title: 'Compute credits、Connect 计费与执行可靠性',
-          summary:
-            '以下信息来自 Pipedream 官方文档；Workflows 与 Connect 的计费单位不同，生产使用前应先按真实负载测试 credits、并发和事件顺序。',
-          checkedAt: '2026-09-01',
-          facts: [
-            {
-              label: 'Workflows 计费',
-              value:
-                '默认 256MB 下，每个 workflow segment 每 30 秒计算 1 credit；提高内存会按比例增加 credits，开发和测试运行不收费，也不是按步骤数收费。',
-            },
-            {
-              label: 'Connect 计费',
-              value:
-                'Connect 的 action、MCP tool call、已部署 trigger emit 和 proxy 请求会消耗 credits；标准套餐还会按连接账户的独立外部用户数计费。',
-            },
-            {
-              label: '执行与数据边界',
-              value:
-                '并行事件不保证顺序；事件队列不支持原生 HTTP、cron、SDK 和 email triggers。Workflow code 和 data store 可保留到主动删除，execution event/log 则按账户保留规则处理。',
-            },
-          ],
-          sources: [
-            { label: '套餐与 Credits', href: 'https://pipedream.com/docs/pricing' },
-            { label: '平台限制', href: 'https://pipedream.com/docs/workflows/limits' },
-            { label: '预算与用量设置', href: 'https://pipedream.com/docs/account/billing-settings' },
-            { label: '数据保留', href: 'https://pipedream.com/docs/privacy-and-security' },
-          ],
-        }
+  "label": "官方事实快照",
+  "title": "Workflows已弃用，Connect独立受支持",
+  "summary": "12月26日核对当前官方公告：Workflows在12月4日事故后离线，Workflows与String自12月17日起已弃用，不能依赖旧3月31日运行安排。Connect不受影响。",
+  "checkedAt": "2026-12-26",
+  "facts": [
+    {
+      "label": "导出与数据期限",
+      "value": "导出工具可用至2027年4月30日，Workflows数据、凭证和OAuth tokens同日永久删除；结构导出不含凭证、环境变量、事件历史或数据存储，不等于可运行迁移或完整备份。"
+    },
+    {
+      "label": "Connect计费",
+      "value": "Connect继续受支持；Free仅开发使用，生产需要付费。消耗积分的调用与连接账号的独立外部用户分别计费，须核对目标账号。"
+    },
+    {
+      "label": "退款与未实测",
+      "value": "公告称退款正处理，覆盖12月4日至账期结束。具体情况联系Pipedream支持；本站未操作或验证退款、导出、重建、账号执行或可靠性。"
+    }
+  ],
+  "sources": [
+    {
+      "label": "当前弃用公告",
+      "href": "https://pipedream.com/docs/workflows"
+    },
+    {
+      "label": "结构导出",
+      "href": "https://pipedream.com/docs/workflows/export-workflows"
+    },
+    {
+      "label": "Connect计费",
+      "href": "https://pipedream.com/docs/pricing"
+    }
+  ]
+}
       : {
-          label: 'Official fact snapshot',
-          title: 'Compute credits, Connect billing, and execution reliability',
-          summary:
-            'These facts come from Pipedream documentation. Workflows and Connect use different billing inputs, so test credits, concurrency, and event ordering against a real workload before production.',
-          checkedAt: '2026-09-01',
-          facts: [
-            {
-              label: 'Workflows billing',
-              value:
-                'At the default 256MB, each workflow segment costs one credit per 30 seconds. More memory raises credit use proportionally; development and testing runs are free, and billing is not based on step count.',
-            },
-            {
-              label: 'Connect billing',
-              value:
-                'Connect action runs, MCP tool calls, deployed trigger emits, and proxy requests consume credits; standard plans also bill by unique external users who connect accounts.',
-            },
-            {
-              label: 'Execution and data boundary',
-              value:
-                'Parallel events are not guaranteed to stay ordered, and event queues do not support native HTTP, cron, SDK, or email triggers. Workflow code and data stores persist until deletion, while execution events and logs follow account retention rules.',
-            },
-          ],
-          sources: [
-            { label: 'Plans and credits', href: 'https://pipedream.com/docs/pricing' },
-            { label: 'Platform limits', href: 'https://pipedream.com/docs/workflows/limits' },
-            { label: 'Budget and usage settings', href: 'https://pipedream.com/docs/account/billing-settings' },
-            { label: 'Data retention', href: 'https://pipedream.com/docs/privacy-and-security' },
-          ],
-        };
+  "label": "Official fact snapshot",
+  "title": "Deprecated Workflows; Connect remains supported",
+  "summary": "Reviewed December 26: the current notice says Workflows went offline after the December 4 incident and Workflows and String were deprecated effective December 17. The old March 31 operation schedule is superseded. Connect is not affected.",
+  "checkedAt": "2026-12-26",
+  "facts": [
+    {
+      "label": "Export and data deadline",
+      "value": "The export tool is available until April 30, 2027, when Workflows data, credentials and OAuth tokens are deleted. The structural export excludes credentials, environment variables, event history and data stores; it is not a running migration or full backup."
+    },
+    {
+      "label": "Connect billing",
+      "value": "Connect remains supported. Free is for development; production requires a paid plan. Credit-consuming calls and unique external users are separate billing inputs; check the target account."
+    },
+    {
+      "label": "Refund notice and review limits",
+      "value": "The notice says refunds are being processed from December 4 through the billing-period end. Contact Pipedream for account-specific questions; this directory has not executed or verified refunds, exports, rebuilds, account behavior or reliability."
+    }
+  ],
+  "sources": [
+    {
+      "label": "Current deprecation notice",
+      "href": "https://pipedream.com/docs/workflows"
+    },
+    {
+      "label": "Structural export",
+      "href": "https://pipedream.com/docs/workflows/export-workflows"
+    },
+    {
+      "label": "Connect billing",
+      "href": "https://pipedream.com/docs/pricing"
+    }
+  ]
+};
   }
 
   if (key === 'perplexity') {
@@ -2518,31 +2526,27 @@ function getPriorityToolSearchIntent(websiteName: string, locale: string): Prior
   if (key === 'pipedream') {
     return isChinese
       ? {
-          metadataTitle: 'Pipedream：Workflow、Connect、Credits 与生产限制',
-          metadataDescription:
-            '评估 Pipedream Workflows 与 Connect，了解 compute credits、外部用户计费、并发顺序、数据保留，以及与 n8n、Make 的选择边界。',
-          label: '自动化工作流判断重点',
-          summary:
-            '自动化工具的核心价值在于稳定执行真实流程，而不是“有很多模板”本身。先确认触发和失败重试是否可控，再决定是否继续扩展。',
-          checkpoints: [
-            '触发器、重试机制和中间状态是否可观测',
-            '集成与鉴权变更对现有流程的影响是否可控',
-            'compute credits、Connect 外部用户和并发成本是否可承受',
-          ],
-        }
+  "metadataTitle": "Pipedream：Connect集成与Workflows导出重建",
+  "metadataDescription": "Connect仍受支持；Workflows已在12月4日离线后于12月17日弃用。核对4月30日数据删除与导出期限、重建和Connect费用。",
+  "label": "集成与重建判断重点",
+  "summary": "现有Workflows应保存资料并在受支持平台重建，不再按旧停止日期规划运行；Connect是独立受支持的嵌入式集成选择。",
+  "checkpoints": [
+    "导出结构、缺失凭证和所需数据是否已另行保存",
+    "4月30日删除期限与重建后的验证安排",
+    "Connect的生产资格、用量积分和独立外部用户费用"
+  ]
+}
       : {
-          metadataTitle: 'Pipedream: Workflows, Connect, Credits & Production Limits',
-          metadataDescription:
-            'Evaluate Pipedream Workflows and Connect by compute credits, external-user billing, concurrency, data retention, and the tradeoffs versus n8n and Make.',
-          label: 'Automation workflow decision',
-          summary:
-            'The real value of automation tools is running real workflows reliably, not having many templates. Confirm trigger observability and retry behavior before committing.',
-          checkpoints: [
-            'Whether triggers, retries, and run state are observable',
-            'Whether integration and auth changes can be handled without breaking flows',
-            'Whether compute credits, Connect users, concurrency, and cost fit your operations',
-          ],
-        };
+  "metadataTitle": "Pipedream: Connect Integrations & Workflows Export",
+  "metadataDescription": "Connect remains supported; Workflows was deprecated December 17 after the December 4 outage. Review April 30 export/data-deletion deadlines, rebuilding and Connect costs.",
+  "label": "Integration and rebuild decision",
+  "summary": "Export existing Workflows and rebuild on a supported platform instead of planning execution until the old shutdown date. Connect is a separately supported embedded-integration option.",
+  "checkpoints": [
+    "Exported structure, missing credentials and separately preserved data",
+    "April 30 deletion deadline and verification of the rebuilt integration",
+    "Connect production eligibility, usage credits and unique external-user costs"
+  ]
+};
   }
 
   if (key === 'chatgpt') {

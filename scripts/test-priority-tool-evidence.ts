@@ -91,14 +91,14 @@ for (const [officialSnapshotSlug, expectedDate] of Object.entries({
   openrouter: '2026-09-04',
   n8n: '2026-11-01',
   perplexity: '2026-09-06',
-  pipedream: '2026-09-01',
+  pipedream: '2026-12-26',
   runway: '2026-09-01',
   'the-graph': '2026-09-01',
 })) {
   const branchStart = detailPage.indexOf(`if (key === '${officialSnapshotSlug}')`);
   const branchEnd = detailPage.indexOf('\n  if (key ===', branchStart + 1);
   const branch = detailPage.slice(branchStart, branchEnd > branchStart ? branchEnd : undefined);
-  const checkedCount = branch.match(new RegExp(`checkedAt: '${expectedDate}'`, 'g'))?.length || 0;
+  const checkedCount = branch.match(new RegExp(`["']?checkedAt["']?: ["']${expectedDate}["']`, 'g'))?.length || 0;
 
   if (checkedCount !== 2) {
     throw new Error(`${officialSnapshotSlug}: both localized official snapshots must use the latest review date.`);
