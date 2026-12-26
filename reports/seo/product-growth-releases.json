@@ -46,10 +46,92 @@
     "gate": "R4 distribution decision and at least 14 days of valid signals; this does not block on-site evidence, comparison or recommendations"
   },
   "delivery": {
-    "updatedOn": "2026-12-23",
+    "updatedOn": "2026-12-26",
     "ownerAutomation": "ai-best-tool-cluster",
     "cooldownScope": "Only discretionary edits to the released paths; never a product-wide or cluster-wide stop",
     "items": [
+      {
+        "id": "meshy-manual-full-delivery",
+        "deliveryType": "new_tool",
+        "status": "production_verified",
+        "ownerAutomation": "ai-best-tool-cluster",
+        "trigger": {
+          "kind": "manual_user_request",
+          "requestedOn": "2026-12-26",
+          "instruction": "Continue Composio and Meshy from actual stages through full public trilingual monitor delivery and online acceptance; no duplicate writes or GSC-dependent stop."
+        },
+        "toolId": "c29a07a6-9fba-41c7-bf56-182df5085f3a",
+        "candidateId": "1bac303f-8c02-4ff4-b741-8a9b4be854d6",
+        "completedOn": "2026-12-26",
+        "monitorPublishedOn": "2026-12-26",
+        "publishedAt": "2026-12-26 00:51:17.334366+00",
+        "acceptedAt": "2026-12-26T00:51:43.106061+00:00",
+        "releasedOn": null,
+        "nextReviewDate": "2027-01-02",
+        "productionUrls": [
+          "https://aibesttool.com/ai/meshy",
+          "https://aibesttool.com/cn/ai/meshy",
+          "https://aibesttool.com/tw/ai/meshy"
+        ],
+        "assetCommit": "b8f4a627761fca9ce2a9a1007a30f4a45ec26549",
+        "contentCommit": "b8f4a627761fca9ce2a9a1007a30f4a45ec26549",
+        "deploymentId": "dpl_DyW5E33Qf3USW5hC6U6n1cRnArUv",
+        "contentSelectionHash": "c9d7acc4287ecfa2072800b5ebd2ff5a247c9d8ea231a002b9068748be294d9b",
+        "productionWrites": 5,
+        "writeBreakdown": {
+          "enqueue": 1,
+          "draftImport": 3,
+          "monitorPublication": 1,
+          "rollbackPostchecksIdempotentReplay": 0
+        },
+        "artifact": ".local/gsc/operations/daily-delivery-2026-12-26.json",
+        "currentReviewAction": "User-authorized manual catch-up, not a first automatic run. Original current identity/all-status alias/user-source dedupe and actual stage readback; original generic preparation and monitor publication, same real independent complete-object QA, actual rollbacks/postchecks and once zero-write replay. Two owned SVGs share one exact READY asset deployment; each Tool published and its actual three-language content/limits/links/illustration/canonical/noindex/sitemap boundary accepted serially. Original156 sitemap set unchanged. No GSC dependency, index release or growth claim.",
+        "limits": [
+          "Free current credit/download limits and stated attribution license do not establish all input/output rights. Paid cards show localized PLN and annual promotions; no invented fixed USD/monthly checkout quote.",
+          "The public Terms page bears a future2027-01-01 date; its effective application is unknown. Community sharing, cloud/privacy and model/export conditions remain qualified. No generation, printing, game import, rights clearance or checkout test."
+        ]
+      },
+      {
+        "id": "composio-manual-full-delivery",
+        "deliveryType": "new_tool",
+        "status": "production_verified",
+        "ownerAutomation": "ai-best-tool-cluster",
+        "trigger": {
+          "kind": "manual_user_request",
+          "requestedOn": "2026-12-26",
+          "instruction": "Continue Composio and Meshy from actual stages through full public trilingual monitor delivery and online acceptance; no duplicate writes or GSC-dependent stop."
+        },
+        "toolId": "61575ee7-7a37-4d3f-9d2e-fa67af062735",
+        "candidateId": "d0d8b75d-a041-465c-902a-19042cefc70d",
+        "completedOn": "2026-12-26",
+        "monitorPublishedOn": "2026-12-26",
+        "publishedAt": "2026-12-26 00:49:14.075441+00",
+        "acceptedAt": "2026-12-26T00:50:12.094204+00:00",
+        "releasedOn": null,
+        "nextReviewDate": "2027-01-02",
+        "productionUrls": [
+          "https://aibesttool.com/ai/composio",
+          "https://aibesttool.com/cn/ai/composio",
+          "https://aibesttool.com/tw/ai/composio"
+        ],
+        "assetCommit": "b8f4a627761fca9ce2a9a1007a30f4a45ec26549",
+        "contentCommit": "b8f4a627761fca9ce2a9a1007a30f4a45ec26549",
+        "deploymentId": "dpl_DyW5E33Qf3USW5hC6U6n1cRnArUv",
+        "contentSelectionHash": "798b313f33f03d1e4bdf80863d52e3f931805c2bb5baa72cb77aff2d76950923",
+        "productionWrites": 5,
+        "writeBreakdown": {
+          "enqueue": 1,
+          "draftImport": 3,
+          "monitorPublication": 1,
+          "rollbackPostchecksIdempotentReplay": 0
+        },
+        "artifact": ".local/gsc/operations/daily-delivery-2026-12-26.json",
+        "currentReviewAction": "User-authorized manual catch-up, not a first automatic run. Original current identity/all-status alias/user-source dedupe and actual stage readback; original generic preparation and monitor publication, same real independent complete-object QA, actual rollbacks/postchecks and once zero-write replay. Two owned SVGs share one exact READY asset deployment; each Tool published and its actual three-language content/limits/links/illustration/canonical/noindex/sitemap boundary accepted serially. Original156 sitemap set unchanged. No GSC dependency, index release or growth claim.",
+        "limits": [
+          "For You and developer Platform pricing have separate scopes; Standard is coming soon, not currently available at the advertised future rate. Credits, overage and provider/execution add-ons are not universal free access.",
+          "Hosted OAuth credentials and tool discovery do not guarantee authorization, execution, security or complete connector compatibility. Log/ZDR exceptions and metadata remain; account, checkout and execution were not tested."
+        ]
+      },
       {
         "id": "wizgenerator-scheduled-full-delivery",
         "deliveryType": "new_tool",
