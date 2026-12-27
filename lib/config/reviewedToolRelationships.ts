@@ -83,18 +83,18 @@ export const REVIEWED_TOOL_RELATIONSHIPS: Record<string, ReviewedToolRelationshi
     {
       "relatedToolSlug": "make",
       "relationshipType": "overlaps",
-      "reviewedAt": "2026-12-19",
-      "reviewDueAt": "2026-12-25",
+      "reviewedAt": "2026-12-27",
+      "reviewDueAt": "2027-01-02",
       "rationale": {
-        "cn": "偏好 Make 的托管 scenario 画布与运行级用量历史时比较 Make；必须自行托管时，先核对 Activepieces 的版本范围和运维责任。两者都有流程、AI/Agent 与执行记录，不能把这些当成独有优势。Make 的 credits 在订阅期末到期，额度耗尽会暂停 scenario，webhook 队列满后拒绝超限请求；先用同一流程核对连接器、人工审核及恢复路径，并分开核算平台和模型费用。未实测成本或可靠性。",
-        "en": "Compare Make if you prefer its managed scenario canvas and run-level usage history. If self-hosting is required, check the Activepieces edition and operations ownership first. Both offer workflows, AI/agents, and execution records; these are not exclusive advantages. Make credits expire at the subscription-term end, exhausted credits pause scenarios, and a full webhook queue rejects excess requests. Pilot the same workflow to check connectors, human review, and recovery paths, separating platform and model charges. Cost and reliability have not been tested."
+        "cn": "偏好 Make 的托管 scenario 画布与运行级用量历史时比较 Make；必须自行托管时，先核对 Activepieces 的版本范围和运维责任。两者都有流程、AI/Agent 与执行记录，不能把这些当成独有优势。Make 的 webhook 队列满后拒绝超限请求，速率限制也会影响恢复；积分有效期及用尽后的行为须另核当前条款。先用同一流程核对连接器、人工审核及恢复路径，并分开核算平台和模型费用。未实测成本或可靠性。",
+        "en": "Compare Make if you prefer its managed scenario canvas and run-level usage history. If self-hosting is required, check the Activepieces edition and operations ownership first. Both offer workflows, AI/agents, and execution records; these are not exclusive advantages. A full Make webhook queue rejects excess requests and rate limits can affect recovery; confirm current credit expiry and exhaustion terms. Pilot the same workflow to check connectors, human review, and recovery paths, separating platform and model charges. Cost and reliability have not been tested."
       }
     },
     {
       "relatedToolSlug": "gumloop",
       "relationshipType": "overlaps",
-      "reviewedAt": "2026-12-20",
-      "reviewDueAt": "2026-12-26",
+      "reviewedAt": "2026-12-27",
+      "reviewDueAt": "2027-01-03",
       "rationale": {
         "cn": "需要按连接器区分读取与写入/删除、配置逐工具允许/询问/拒绝规则时比较 Gumloop；其写入审批预设也覆盖未知风险工具，应先确认使用个人、团队还是 Agent 持有的账号。偏好先明确触发、分支、循环及关键审批点时评估 Activepieces 流程。两者都有 Agent 与人工审批，不是能力二选一。用同一任务核对账号权限、审批及模型、工具、计算和编排费用；未实测成本或可靠性，配置审批不等于无人监督保证。",
         "en": "Compare Gumloop when you need connector read versus write/delete approval presets and per-tool allow/ask/deny rules. Its write-approval preset also covers unknown-risk tools; first check whether personal, team, or agent-owned accounts will be used. Evaluate Activepieces flows when you prefer explicit triggers, branches, loops, and key approval points. Both offer agents and human approvals, not mutually exclusive capabilities. Pilot the same task to check account permissions, approvals, and model, tool, compute, and orchestration charges. Cost and reliability have not been tested; configured approval does not guarantee safe unattended work."
@@ -106,21 +106,21 @@ export const REVIEWED_TOOL_RELATIONSHIPS: Record<string, ReviewedToolRelationshi
     {
       "relatedToolSlug": "make",
       "relationshipType": "overlaps",
-      "reviewedAt": "2026-12-20",
-      "reviewDueAt": "2026-12-25",
+      "reviewedAt": "2026-12-27",
+      "reviewDueAt": "2027-01-02",
       "rationale": {
-        "cn": "偏好用 scenario 模块画布检查跨应用步骤和运行级用量历史时比较 Make；需要明确连接账号、读取与写入/删除审批预设及逐工具允许/询问/拒绝规则时评估 Gumloop，其写入审批预设也覆盖未知风险工具。两者都有流程与 AI/Agent，不是固定流程和 Agent 的二选一。Make 额度耗尽会暂停 scenario，webhook 队列满后拒绝超限请求；先核对失败恢复。用同一任务分开核算平台与模型费用，Gumloop 还涉及工具、计算及编排用量；未实测成本或可靠性。",
-        "en": "Compare Make if you prefer a scenario module canvas for cross-app steps and run-level usage history. Evaluate Gumloop for explicit connected accounts, read versus write/delete approval presets, and per-tool allow/ask/deny rules; its write-approval preset also covers unknown-risk tools. Both offer workflows and AI/agents, not a choice between fixed flows and agents. Make pauses scenarios when credits run out and rejects excess requests when its webhook queue is full; check failure recovery first. Pilot the same task to separate platform and model charges; Gumloop also meters tool use, compute, and orchestration. Cost and reliability have not been tested."
+        "cn": "偏好用 scenario 模块画布检查跨应用步骤和运行级用量历史时比较 Make；需要明确连接账号、读取与写入/删除审批预设及逐工具允许/询问/拒绝规则时评估 Gumloop，其写入审批预设也覆盖未知风险工具。两者都有流程与 AI/Agent，不是固定流程和 Agent 的二选一。Make 的 webhook 队列满后拒绝超限请求，速率限制也会影响恢复；积分有效期及用尽后的行为须另核当前条款，并检查失败恢复。用同一任务分开核算平台与模型费用，Gumloop 还涉及工具、计算及编排用量；未实测成本或可靠性。",
+        "en": "Compare Make if you prefer a scenario module canvas for cross-app steps and run-level usage history. Evaluate Gumloop for explicit connected accounts, read versus write/delete approval presets, and per-tool allow/ask/deny rules; its write-approval preset also covers unknown-risk tools. Both offer workflows and AI/agents, not a choice between fixed flows and agents. Make rejects excess requests when its webhook queue is full and applies rate limits; confirm current credit expiry and exhaustion terms, and check failure recovery first. Pilot the same task to separate platform and model charges; Gumloop also meters tool use, compute, and orchestration. Cost and reliability have not been tested."
       }
     },
     {
       "relatedToolSlug": "lindy",
       "relationshipType": "overlaps",
-      "reviewedAt": "2026-12-20",
-      "reviewDueAt": "2026-12-24",
+      "reviewedAt": "2026-12-27",
+      "reviewDueAt": "2027-01-02",
       "rationale": {
-        "cn": "希望在团队频道或私聊委派研究、跟进和定时例行任务时比较 Lindy；偏好明确设置连接器账号及逐工具允许/询问/拒绝规则时评估 Gumloop。两者都有 Agent 和审批，工作入口及控制粒度是比较维度，不是独有能力。Lindy 活跃付费席位共用 credits；个人用量上限不是运行中任务的严格止损，充值也不自动提高个人上限。先检查暂停或过期任务的状态再重启，避免重复执行。用同一任务核对外部写入审批及实际用量；试用、上限和审批均不保证长期免费、固定成本或无人监督安全。",
-        "en": "Compare Lindy for research, follow-up, and scheduled routines delegated in team channels or DMs; evaluate Gumloop if explicit connector accounts and per-tool allow/ask/deny rules are your preference. Both offer agents and approvals; entry points and control granularity are comparison dimensions, not exclusive capabilities. Lindy active paid seats share credits; a personal cap is not a strict stop-loss for an in-progress task, and top-ups do not automatically raise that cap. Check paused or expired task status before restarting to avoid duplicate work. Pilot the same task to check external-write approvals and actual usage; trials, caps, and approval settings do not guarantee ongoing free use, fixed cost, or safe unattended work."
+        "cn": "希望在团队频道或私聊委派研究、跟进和定时例行任务时比较 Lindy；偏好明确设置连接器账号及逐工具允许/询问/拒绝规则时评估 Gumloop。两者都有 Agent 和审批，工作入口及控制粒度是比较维度，不是独有能力。Lindy 活跃付费席位共用 credits；个人用量上限不是运行中任务的严格止损，充值也不自动提高个人上限。先检查暂停或过期任务的状态再重启，避免重复执行。用同一任务核对外部写入审批及实际用量；用量上限和审批设置不保证固定成本或无人监督安全。",
+        "en": "Compare Lindy for research, follow-up, and scheduled routines delegated in team channels or DMs; evaluate Gumloop if explicit connector accounts and per-tool allow/ask/deny rules are your preference. Both offer agents and approvals; entry points and control granularity are comparison dimensions, not exclusive capabilities. Lindy active paid seats share credits; a personal cap is not a strict stop-loss for an in-progress task, and top-ups do not automatically raise that cap. Check paused or expired task status before restarting to avoid duplicate work. Pilot the same task to check external-write approvals and actual usage; usage caps and approval settings do not guarantee fixed cost or safe unattended work."
       }
     }
   ],
