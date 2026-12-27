@@ -19,7 +19,7 @@ interface WebNavCardProps extends Omit<WebNavigationListRow, 'id'> {
   toolId?: string;
   averageRating?: number;
   ratingCount?: number;
-  contextLabel?: 'latest' | 'popular';
+  contextLabel?: 'latest' | 'popular' | 'new' | 'earlier';
   locale?: string;
   density?: 'regular' | 'compact';
 }
@@ -59,7 +59,7 @@ export default function WebNavCard({
   title,
   url,
   content,
-  isFavorited = false,
+  isFavorited,
   toolId,
   averageRating = 0,
   ratingCount = 0,
@@ -70,11 +70,22 @@ export default function WebNavCard({
   isFeatured,
   density = 'regular',
 }: WebNavCardProps) {
-  const freshnessLabel = getFreshnessLabel(createdAt, updatedAt);
+  const isNewPage = contextLabel === 'new' || contextLabel === 'earlier';
+  const freshnessLabel = isNewPage ? null : getFreshnessLabel(createdAt, updatedAt);
   const isChinese = locale === 'cn' || locale === 'tw';
-  const officialSiteLabel = isChinese ? '打开官网' : 'Open official site';
+  const officialSiteLabel = isNewPage && locale === 'tw' ? '開啟官網' : isChinese ? '打开官网' : 'Open official site';
   const compareActionLabel = compareLabel || (isChinese ? '查看比较' : 'Compare');
   const isCompact = density === 'compact';
+  const detailPath = getLocalizedToolPath(name, locale);
+  const heading = (
+    <h3
+      className={`break-words font-bold text-slate-950 ${isNewPage ? 'line-clamp-2' : 'line-clamp-1'} ${
+        isCompact ? 'text-sm lg:text-base' : 'text-base lg:text-lg'
+      }`}
+    >
+      {title}
+    </h3>
+  );
 
   return (
     <div
@@ -82,20 +93,22 @@ export default function WebNavCard({
         isCompact ? 'gap-2.5 p-2.5 lg:p-3' : 'gap-3 p-3 lg:p-3.5'
       }`}
     >
-      <Link href={getLocalizedToolPath(name, locale)} title={title}>
+      <Link href={detailPath} title={title}>
         <ToolCardMedia imageUrl={imageUrl} name={name} thumbnailUrl={thumbnailUrl} title={title} compact={isCompact} />
       </Link>
       <div className='flex min-w-0 items-center justify-between gap-2.5'>
-        <a href={url} title={title} target='_blank' rel='noreferrer' className='min-w-0 flex-1 hover:text-slate-700'>
-          <h3
-            className={`line-clamp-1 break-words font-bold text-slate-950 ${
-              isCompact ? 'text-sm lg:text-base' : 'text-base lg:text-lg'
-            }`}
-          >
-            {title}
-          </h3>
-        </a>
-        {toolId && <FavoriteButton toolId={toolId} initialState={isFavorited} />}
+        {isNewPage ? (
+          <Link href={detailPath} title={title} className='min-w-0 flex-1 hover:underline'>
+            {heading}
+          </Link>
+        ) : (
+          <a href={url} title={title} target='_blank' rel='noreferrer' className='min-w-0 flex-1 hover:text-slate-700'>
+            {heading}
+          </a>
+        )}
+        {toolId && (!isNewPage || isFavorited !== undefined) && (
+          <FavoriteButton toolId={toolId} initialState={isFavorited} locale={locale} />
+        )}
       </div>
       <div className={`flex flex-col ${isCompact ? 'gap-2' : 'gap-2.5'}`}>
         {contextLabel === 'popular' && (
@@ -104,16 +117,16 @@ export default function WebNavCard({
             Trending
           </span>
         )}
-        {contextLabel === 'latest' && (
+        {(contextLabel === 'latest' || contextLabel === 'new') && (
           <span className='inline-flex w-fit items-center gap-1 rounded-full bg-cyan-50 px-2 py-1 text-xs font-semibold text-cyan-700'>
             <Sparkles className='size-3.5' />
-            New
+            {isNewPage && isChinese ? (locale === 'tw' ? '新收錄' : '新收录') : 'New'}
           </span>
         )}
         {isFeatured && (
           <span className='inline-flex w-fit items-center gap-1 rounded-full bg-fuchsia-50 px-2 py-1 text-xs font-semibold text-fuchsia-700'>
             <Megaphone className='size-3.5' />
-            Featured
+            {isNewPage && isChinese ? (locale === 'tw' ? '精選' : '精选') : 'Featured'}
           </span>
         )}
         {freshnessLabel && (
@@ -162,7 +175,7 @@ export default function WebNavCard({
             </TrackableCompareLink>
           )}
         </div>
-        {toolId && !isCompact && (
+        {toolId && !isCompact && !isNewPage && (
           <RatingStars
             toolId={toolId}
             averageRating={averageRating}

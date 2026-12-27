@@ -5,19 +5,38 @@ import { getTranslations } from 'next-intl/server';
 import { buildLocalizedPageMetadata } from '@/lib/seo/metadata';
 import { getAllCategories, getLocalizedField as getLocalizedCategoryField } from '@/lib/services/categories';
 import { toolToListRow } from '@/lib/services/toolPresenter';
-import { getLatestTools } from '@/lib/services/tools';
+import { getLatestTools, type Tool } from '@/lib/services/tools';
+import { createClient } from '@/lib/supabase/server';
 import WebNavCardList from '@/components/webNav/WebNavCardList';
 import { Link } from '@/app/navigation';
 
 export const revalidate = 3600;
 
-function isWithinLastDays(dateLike: string | Date | undefined, days: number) {
-  if (!dateLike) return false;
+function wasPublishedRecently(tool: Tool, now: number) {
+  const review = tool.features?.submission?.review;
+  if (review?.publishMode !== 'monitor_noindex' || typeof review.approvedAt !== 'string') return false;
+  const age = now - Date.parse(review.approvedAt);
+  return age >= 0 && age < 7 * 24 * 60 * 60 * 1000;
+}
 
-  const timestamp = new Date(dateLike).getTime();
-  if (Number.isNaN(timestamp)) return false;
-
-  return Date.now() - timestamp <= days * 24 * 60 * 60 * 1000;
+// Keep account state out of the shared directory cache. One lookup for both lists.
+async function getFavoriteIds(tools: Tool[]) {
+  if (!tools.length) return new Set<string>();
+  const supabase = await createClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+  if (!user) return new Set<string>();
+  const { data, error } = await supabase
+    .from('favorites')
+    .select('tool_id')
+    .eq('user_id', user.id)
+    .in(
+      'tool_id',
+      tools.map((tool) => tool.id),
+    );
+  if (error) return undefined;
+  return new Set<string>(data.map((row: { tool_id: string }) => row.tool_id));
 }
 
 export async function generateMetadata({ params: { locale } }: { params: { locale: string } }): Promise<Metadata> {
@@ -26,10 +45,12 @@ export async function generateMetadata({ params: { locale } }: { params: { local
   return buildLocalizedPageMetadata({
     locale,
     path: '/new',
-    title: isChinese ? '本周新增 AI 工具' : 'New This Week AI Tools',
+    title: locale === 'tw' ? '最新收錄的 AI 工具' : isChinese ? '最新收录的 AI 工具' : 'Recently Added AI Tools',
     description: isChinese
-      ? '查看 AI Best Tool 本周新增和最近收录的工具，快速跟上最近补进来的真实内容。'
-      : 'Catch up on the newest AI tools added to AI Best Tool this week and see the latest reviewed additions in one place.',
+      ? locale === 'tw'
+        ? '查看最近 7 天新增的 AI 工具，了解功能、定價與限制。'
+        : '查看最近 7 天新增的 AI 工具，了解功能、定价与限制。'
+      : 'Browse AI tools published in the last seven days and compare their features, pricing and limits.',
     indexable: false,
   });
 }
@@ -41,11 +62,15 @@ export default async function NewToolsPage({ params: { locale } }: { params: { l
   const latestTools = latestToolsResult.status === 'fulfilled' ? latestToolsResult.value : [];
   const categories = categoriesResult.status === 'fulfilled' ? categoriesResult.value : [];
   const categoryMap = new Map(categories.map((category) => [category.id, category]));
-  const rows = latestTools.map((tool) => toolToListRow(tool, locale));
-  const thisWeekRows = rows.filter((row) => isWithinLastDays(row.createdAt, 7));
-  const recentRows = rows.filter((row) => !thisWeekRows.some((item) => item.id === row.id));
-  const groupedThisWeek = latestTools
-    .filter((tool) => isWithinLastDays(tool.createdAt, 7))
+  const favoriteIds = await getFavoriteIds(latestTools).catch(() => undefined);
+  const now = Date.now();
+  const current = latestTools.filter((tool) => wasPublishedRecently(tool, now));
+  const thisWeekRows = current.map((tool) => toolToListRow(tool, locale));
+  const recentRows = latestTools
+    .filter((tool) => !current.includes(tool))
+    .slice(0, 12)
+    .map((tool) => toolToListRow(tool, locale));
+  const groupedThisWeek = current
     .reduce<
       Array<{
         categoryId: string;
@@ -82,10 +107,13 @@ export default async function NewToolsPage({ params: { locale } }: { params: { l
     .sort((a, b) => b.rows.length - a.rows.length || a.categoryName.localeCompare(b.categoryName))
     .slice(0, 4);
 
-  const heroTitle = isChinese ? '本周新增' : 'New this week';
+  const tw = locale === 'tw';
+  const heroTitle = tw ? '最新收錄' : isChinese ? '最新收录' : 'Recently added';
   const heroDescription = isChinese
-    ? '查看最近加入目录的工具，按发布日期浏览，并在详情页核对功能、价格与限制。'
-    : 'Browse tools recently added to the directory by publication date, then check features, pricing, and limits on their detail pages.';
+    ? tw
+      ? '選擇工具名稱或圖片查看功能、價格與限制，也可直接前往官網。'
+      : '点击名称或图片查看功能、价格与限制，也可以直接前往官网。'
+    : 'Select a name or image to check features, prices and limits, or go straight to the official site.';
 
   return (
     <div className='bg-slate-50'>
@@ -111,7 +139,7 @@ export default async function NewToolsPage({ params: { locale } }: { params: { l
                   href='/explore?sort=latest'
                   className='inline-flex items-center gap-2 rounded-lg bg-slate-950 px-5 py-3 text-sm font-semibold text-white hover:bg-slate-800'
                 >
-                  {isChinese ? '按时间继续浏览' : 'Browse by latest'}
+                  {tw ? '繼續瀏覽' : isChinese ? '继续浏览' : 'Browse by latest'}
                   <ArrowRight className='size-4' />
                 </Link>
               </div>
@@ -119,20 +147,24 @@ export default async function NewToolsPage({ params: { locale } }: { params: { l
 
             <aside className='grid gap-3'>
               <div className='rounded-lg bg-slate-950 p-5 text-white shadow-sm'>
-                <p className='text-sm text-slate-300'>{isChinese ? '本周新增工具' : 'Added this week'}</p>
+                <p className='text-sm text-slate-300'>{isChinese ? '最近 7 天新增' : 'Added in the last 7 days'}</p>
                 <p className='mt-2 text-3xl font-bold'>{thisWeekRows.length}</p>
               </div>
               <div className='rounded-lg bg-white p-5 shadow-sm ring-1 ring-slate-200'>
-                <p className='text-sm text-slate-500'>{isChinese ? '近期目录条目' : 'Recent directory entries'}</p>
-                <p className='mt-2 text-3xl font-bold text-slate-950'>{rows.length}</p>
+                <p className='text-sm text-slate-500'>
+                  {tw ? '本頁工具' : isChinese ? '本页工具' : 'Tools on this page'}
+                </p>
+                <p className='mt-2 text-3xl font-bold text-slate-950'>{thisWeekRows.length + recentRows.length}</p>
                 <p className='mt-2 text-sm leading-6 text-slate-600'>
                   {isChinese
-                    ? '按加入目录的时间浏览，具体功能与限制请查看详情页。'
-                    : 'Browse by the date added to the directory, then open a detail page for capabilities and limits.'}
+                    ? tw
+                      ? '登入後可收藏工具，稍後再比較。'
+                      : '登录后可收藏工具，稍后再比较。'
+                    : 'Sign in to save tools for comparison later.'}
                 </p>
               </div>
               <div className='rounded-lg bg-white p-5 shadow-sm ring-1 ring-slate-200'>
-                <p className='text-sm text-slate-500'>{isChinese ? '继续探索' : 'Keep exploring'}</p>
+                <p className='text-sm text-slate-500'>{tw ? '繼續探索' : isChinese ? '继续探索' : 'Keep exploring'}</p>
                 <Link
                   href='/guides'
                   className='mt-3 inline-flex items-center gap-2 text-sm font-semibold text-cyan-700 hover:text-cyan-800'
@@ -154,17 +186,21 @@ export default async function NewToolsPage({ params: { locale } }: { params: { l
             </h2>
             <p className='max-w-3xl text-sm leading-6 text-slate-600'>
               {isChinese
-                ? '查看最近 7 天正式加入目录的工具。'
-                : 'Start here if you want the shortest answer to “what is actually new on the site this week?”'}
+                ? tw
+                  ? '查看最近 7 天正式加入目錄的工具。'
+                  : '查看最近 7 天正式加入目录的工具。'
+                : 'These tools were published in the directory in the last seven days.'}
             </p>
           </div>
           {thisWeekRows.length > 0 ? (
-            <WebNavCardList locale={locale} dataList={thisWeekRows} contextLabel='latest' />
+            <WebNavCardList locale={locale} dataList={thisWeekRows} contextLabel='new' favoriteIds={favoriteIds} />
           ) : (
             <div className='rounded-lg border border-slate-200 bg-white p-6 text-sm leading-6 text-slate-600'>
               {isChinese
-                ? '最近 7 天还没有新的正式收录工具，可以查看此前加入的条目。'
-                : 'There were no newly published tools in the last 7 days, so the recent additions below are the next best place to look.'}
+                ? tw
+                  ? '目前沒有可顯示的近期收錄紀錄。'
+                  : '目前没有可显示的近期收录记录。'
+                : 'No recent publication records are available.'}
             </div>
           )}
         </section>
@@ -173,12 +209,14 @@ export default async function NewToolsPage({ params: { locale } }: { params: { l
           <section>
             <div className='mb-5 flex flex-col gap-2 lg:mb-6'>
               <h2 className='text-2xl font-bold text-slate-950 lg:text-3xl'>
-                {isChinese ? '按分类看本周新增' : 'Browse this week by category'}
+                {tw ? '依分類瀏覽' : isChinese ? '按分类浏览' : 'Browse by category'}
               </h2>
               <p className='max-w-3xl text-sm leading-6 text-slate-600'>
                 {isChinese
-                  ? '如果你只关心某一类工具，这里会把最近 7 天新增内容按分类拆开，方便你直接进入。'
-                  : 'If you only care about certain use cases, this section groups the newest additions by category so you can jump in faster.'}
+                  ? tw
+                    ? '依用途探索最近 7 天新增的工具。'
+                    : '按用途探索最近 7 天新增的工具。'
+                  : 'Explore the latest additions by use case.'}
               </p>
             </div>
 
@@ -191,20 +229,20 @@ export default async function NewToolsPage({ params: { locale } }: { params: { l
                   <div className='mb-4 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between'>
                     <div>
                       <p className='text-sm font-semibold uppercase tracking-wide text-cyan-700'>
-                        {isChinese ? '分类入口' : 'Category'}
+                        {tw ? '分類入口' : isChinese ? '分类入口' : 'Category'}
                       </p>
                       <h3 className='mt-1 text-xl font-bold text-slate-950'>{group.categoryName}</h3>
                       <p className='mt-1 text-sm leading-6 text-slate-600'>
                         {isChinese
-                          ? `最近 7 天新增 ${group.rows.length} 个工具，适合从这个分类继续往下看。`
-                          : `${group.rows.length} newly added tools in the last 7 days.`}
+                          ? `最近 7 天新增 ${group.rows.length} ${tw ? '個' : '个'}工具`
+                          : `${group.rows.length} new ${group.rows.length === 1 ? 'tool' : 'tools'} in the last 7 days.`}
                       </p>
                     </div>
                     <Link
                       href={`/categories/${group.categorySlug}?sort=latest`}
                       className='inline-flex items-center gap-2 text-sm font-semibold text-slate-700 hover:text-slate-950'
                     >
-                      {isChinese ? '进入分类' : 'Open category'}
+                      {tw ? '進入分類' : isChinese ? '进入分类' : 'Open category'}
                       <ArrowRight className='size-4' />
                     </Link>
                   </div>
@@ -217,16 +255,16 @@ export default async function NewToolsPage({ params: { locale } }: { params: { l
         {recentRows.length > 0 && (
           <section>
             <div className='mb-5 flex flex-col gap-2 lg:mb-6'>
-              <h2 className='text-2xl font-bold text-slate-950 lg:text-3xl'>
-                {isChinese ? '此前加入的工具' : 'Earlier additions'}
-              </h2>
+              <h2 className='text-2xl font-bold text-slate-950 lg:text-3xl'>{isChinese ? '更多工具' : 'More tools'}</h2>
               <p className='max-w-3xl text-sm leading-6 text-slate-600'>
                 {isChinese
-                  ? '这些工具在本周之前加入目录，可按功能、价格和使用限制继续比较。'
-                  : 'These tools joined the directory before this week. Compare their capabilities, pricing, and usage limits.'}
+                  ? tw
+                    ? '依功能、價格和使用限制繼續比較。'
+                    : '按功能、价格和使用限制继续比较。'
+                  : 'Compare more tools by capabilities, pricing and usage limits.'}
               </p>
             </div>
-            <WebNavCardList locale={locale} dataList={recentRows.slice(0, 12)} contextLabel='latest' />
+            <WebNavCardList locale={locale} dataList={recentRows} contextLabel='earlier' favoriteIds={favoriteIds} />
           </section>
         )}
       </div>

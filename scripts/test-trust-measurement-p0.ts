@@ -35,8 +35,11 @@ assert.match(home, /getTools\(\{ status: 'published' \}, \{ page: 1, pageSize: 1
 assert.match(home, /totalVisibleTools === undefined/);
 assert.match(communityQuery, /HAVING COUNT\(DISTINCT f\.user_id\) > 0/);
 assert.doesNotMatch(communityQuery, /COALESCE\(t\.view_count, 0\) \/ 100/);
-assert.match(community, /detailHref=\{`\/\$\{locale\}\/ai\/\$\{tool\.name\}`\}/);
-assert.match(community, /href=\{`\/\$\{locale\}\$\{compareHref\}`\}/);
+assert.ok(community.includes('detailHref={generateLocalizedPath(`/ai/${tool.name}`, locale)}'));
+assert.ok(community.includes('href={generateLocalizedPath(compareHref, locale)}'));
+assert.ok(webNavCard.includes('const detailPath = getLocalizedToolPath(name, locale)'));
+assert.equal(webNavCard.match(/<Link href=\{detailPath\}/g)?.length, 2);
+assert.ok(read('components/webNav/WebNavCardList.tsx').includes('toolId: item.id'));
 assert.match(community, /if \(!highlights\.length && !discussions\.length && !risingTools\.length\) return null/);
 assert.match(comparison, /capabilitySources/);
 assert.match(comparison, /publicDetailText\(capability\.limitations, locale\)/);

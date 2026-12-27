@@ -55,7 +55,7 @@ export interface ToolFilters {
 /**
  * 排序选项
  */
-export type SortBy = 'latest' | 'recent' | 'popular' | 'rating' | 'views' | 'clicks';
+export type SortBy = 'latest' | 'recent' | 'published' | 'popular' | 'rating' | 'views' | 'clicks';
 
 const featuredActiveCondition = `
   COALESCE(features->'submission'->'commercial'->>'isSponsoredPlacement', 'false') = 'true'
@@ -182,6 +182,12 @@ function buildOrderByClause(sortBy: SortBy): string {
   `;
 
   switch (sortBy) {
+    case 'published':
+      // The publication bridge writes UTC as either ISO or PostgreSQL text.
+      // Sort before LIMIT so a long-lived draft can surface when approved.
+      return `ORDER BY CASE WHEN features #>> '{submission,review,publishMode}' = 'monitor_noindex'
+        THEN left(replace(features #>> '{submission,review,approvedAt}', 'T', ' '), 19)
+        END DESC NULLS LAST, created_at DESC, id DESC`;
     case 'recent':
       return 'ORDER BY created_at DESC, id DESC';
     case 'latest':
@@ -543,12 +549,12 @@ export async function getPopularTools(limit: number = 10): Promise<Tool[]> {
  */
 export async function getLatestTools(limit: number = 10): Promise<Tool[]> {
   return cached(
-    `latest-tools:${limit}`,
+    `published-tools:${limit}`,
     async () => {
       const result = await getTools(
         { status: 'published' },
         { page: 1, pageSize: limit },
-        'recent'
+        'published'
       );
       return result.data;
     },

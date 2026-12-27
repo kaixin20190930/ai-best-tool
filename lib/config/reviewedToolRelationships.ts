@@ -34,21 +34,21 @@ export const REVIEWED_TOOL_RELATIONSHIPS: Record<string, ReviewedToolRelationshi
     {
       "relatedToolSlug": "make",
       "relationshipType": "overlaps",
-      "reviewedAt": "2026-12-18",
-      "reviewDueAt": "2026-12-25",
+      "reviewedAt": "2026-12-27",
+      "reviewDueAt": "2027-01-02",
       "rationale": {
-        "cn": "需要可视化跨应用 scenario 和运行级积分归因时比较 Make；重点是网页线索采集、AI 筛选和补全导出时继续评估 Bardeen。Bardeen 多步动作可分别按输出行累积积分，补全计量另有区别，未用积分在计费期末到期，不能只按最终线索数估算。Make 额度耗尽会暂停 scenario，webhook 队列满后拒绝超限请求；先核对重试和恢复路径。两者都有 AI；用同一任务核对连接器、来源权限及平台和模型费用。未实测成本优劣、可靠性或关闭浏览器后的执行。",
-        "en": "Compare Make for visual cross-app scenarios and run-level credit attribution; evaluate Bardeen for web lead sourcing, AI qualification, and enriched exports. Bardeen steps can each accumulate credits by output row, enrichment is metered differently, and unused credits expire at the billing-period end: do not estimate usage from final leads alone. Make pauses scenarios when credits run out and rejects excess requests when the webhook queue is full; check retry and recovery paths first. Both offer AI. Pilot the same task to check connectors, source permissions, and platform and model charges. Relative cost, reliability, and execution with the browser closed have not been tested."
+        "cn": "当工作重点从收集网页线索转向跨应用编排，且需要按运行查看积分时，可比较 Make。需要抓取、筛选和补全网页线索时，先评估 Bardeen。它的多步操作可逐步按输出行计费，补全行费率更高，未用积分在计费期末失效。两者都有 AI。用同一批获准使用的数据核对来源权限、连接器、Make 积分条款、队列满时的处理和总费用。未实测成本、可靠性或关闭浏览器后的执行。",
+        "en": "Compare Make when work shifts from sourcing web leads to coordinating apps and checking credits per run. Consider Bardeen for scraping, qualifying and enriching leads. Its steps can each bill by output row, enrichment costs more per row, and unused credits expire at the end of the billing period. Both offer AI. Use the same permitted data to check source access, connectors, Make credit terms, queue limits and total charges. Costs, reliability and closed-browser execution were not tested."
       }
     },
     {
       "relatedToolSlug": "gumloop",
       "relationshipType": "overlaps",
-      "reviewedAt": "2026-12-20",
-      "reviewDueAt": "2026-12-25",
+      "reviewedAt": "2026-12-27",
+      "reviewDueAt": "2027-01-03",
       "rationale": {
-        "cn": "跨应用研究及后续写入需要逐工具允许、询问或拒绝设置时比较 Gumloop，先确认个人、团队或 Agent 持有的连接账号；其写入审批预设也覆盖未知风险工具。重点是网页线索采集、筛选和补全导出时继续评估 Bardeen。两者都有 AI/Agent。Gumloop 用量涉及模型、工具调用、计算及编排费，不能与 Bardeen 动作输出行积分直接等量比较；用同一任务核对来源权限、审批及总费用。未实测准确率或无人值守可靠性，审批设置不等于安全保证。",
-        "en": "Compare Gumloop when cross-app research and follow-up writes need per-tool allow, ask, or deny settings, first checking whether personal, team, or agent-owned accounts will be used. Its write-approval preset also covers unknown-risk tools. Evaluate Bardeen for web lead sourcing, qualification, and enriched exports. Both offer AI/agents. Gumloop usage includes models, tool calls, compute, and orchestration fees; do not equate it with Bardeen action-output-row credits. Pilot the same task to check source access, approvals, and total charges. Accuracy and unattended reliability have not been tested; approval settings are not a safety guarantee."
+        "cn": "当跨应用研究和写入需要逐工具允许、询问或拒绝时，比较 Gumloop，并先确认连接的是个人、团队还是代理账户。以网页线索提取和补全导出为主时，先评估 Bardeen。两者都有 AI。Gumloop 的模型、工具调用、计算和编排费用不能直接换算成 Bardeen 的动作输出行积分。用同一任务验证权限与写入审批，另核费用。未实测准确性、审批执行或无人值守可靠性。",
+        "en": "Compare Gumloop for cross-app research and writes that need per-tool allow, ask or deny controls. Check whose connected account is used. Evaluate Bardeen for web lead extraction and enriched exports. Both offer AI. Gumloop model, tool, compute and orchestration costs cannot be converted directly into Bardeen action-output-row credits. Pilot the same job to verify permissions, approvals and fees. Accuracy, approval enforcement and unattended reliability were not tested."
       }
     }
   ],
@@ -58,21 +58,21 @@ export const REVIEWED_TOOL_RELATIONSHIPS: Record<string, ReviewedToolRelationshi
     {
       "relatedToolSlug": "make",
       "relationshipType": "overlaps",
-      "reviewedAt": "2026-12-18",
-      "reviewDueAt": "2026-12-24",
+      "reviewedAt": "2026-12-27",
+      "reviewDueAt": "2027-01-02",
       "rationale": {
-        "cn": "重视托管 scenario 画布及流程和 AI Agent 的运行级积分历史时比较 Make。Zapier 也有分支、AI 和运行记录；代码支持的 Zap 现可在运行历史查看每次运行的任务总数，但 Task History 仍待提供。平台外 SDK 仍只显示账号总量，不能查看逐脚本/运行明细。SDK inbox-lease 每实际租用一个事件计一个 task，免费 By Zapier 应用也适用，空租用不计；不能套用 Classic 触发器免任务的规则。Make 积分到期、额度耗尽暂停及队列上限也影响恢复。先用同一流程核对连接器、账号、人工审核、失败恢复和平台及模型费用；未实测成本或可靠性。",
-        "en": "Compare Make when a managed scenario canvas and run-level credit history for scenarios and AI agents matter. Zapier also offers branching, AI, and run records. Code-backed Zaps now show a task total for each run in run history, while Task History is still pending. SDK usage outside Zapier still has only an account total, without per-script or per-run detail. SDK inbox leases use one task per event actually leased, even for free By Zapier apps; empty leases use none. Do not apply Classic trigger exemptions to these leases. Make credit expiry, exhaustion pauses, and queue limits also affect recovery. Pilot the same workflow to check connectors, accounts, human review, failure recovery, and platform and model charges; cost and reliability have not been tested."
+        "cn": "需要托管的场景画布和逐次运行的积分记录时，可比较 Make。已有合适的应用连接且习惯按任务查看用量时，先核对 Zapier。代码型 Zap 的运行历史显示每次任务总数，外部 SDK 仍只显示账户总量。收件箱租用按实际取得的事件计费，空租用不计。两者都有 AI。用同一流程核对重试、队列、积分条款和模型费用，未实测成本或可靠性。",
+        "en": "Compare Make for a managed scenario canvas and run-level credit history. Check Zapier first if its connectors fit and you track usage in tasks. Code-backed Zap runs show task totals, while external SDK usage shows an account total only. Inbox leases bill per event leased, with no charge for an empty lease. Both offer AI. Check retry behavior, queue limits, credit terms and model fees on the same workflow. Costs and reliability were not tested."
       }
     },
     {
       "relatedToolSlug": "activepieces",
       "relationshipType": "overlaps",
-      "reviewedAt": "2026-12-19",
-      "reviewDueAt": "2026-12-24",
+      "reviewedAt": "2026-12-27",
+      "reviewDueAt": "2027-01-03",
       "rationale": {
-        "cn": "必须在自己的基础设施运行工作流时比较 Activepieces，先核对版本、许可及数据库、队列、升级和备份责任；不愿自管时评估托管 Zapier，Activepieces 也有托管云。两者都有流程与 AI/Agent，自托管核心不代表全部付费功能免费。Activepieces 免费积分按月刷新；官方定价页的 Free API/MCP 访问与工作流 FAQ 的付费 REST 自动化管理 API 资格仍有差异，须按所选账号核对；Zapier 的 Next Gen/SDK 任务计费已生效。用同一任务核对连接器权限、人工审核及平台和模型费用，未实测运维、成本或可靠性。",
-        "en": "Compare Activepieces when workflows must run on your infrastructure, checking edition, license, and ownership of databases, queues, upgrades, and backups. Evaluate managed Zapier if you do not want to operate it; Activepieces also offers managed cloud. Both offer workflows and AI/agents, and a self-hosted core does not include every paid feature. Activepieces Free credits refresh monthly; its pricing page lists Free API/MCP access while the workflow FAQ reserves REST automation-management API access for paid plans, so check the selected account. Zapier Next Gen/SDK task billing is now effective. Pilot the same task to check connector permissions, human review, and platform and model charges; operations, cost, and reliability have not been tested."
+        "cn": "必须在自己的基础设施运行工作流时，比较 Activepieces，并确认版本许可、数据库、队列、备份与升级责任。希望直接托管时可保留 Zapier，Activepieces 也提供云服务。两者都有 AI。自托管核心不包含所有付费能力，Activepieces 的定价页与工作流说明对 API 权限口径不同。核对实际账户、Zapier 任务和模型费用，未实测成本或可靠性。",
+        "en": "Compare Activepieces if workflows must run on your infrastructure. Verify the edition, license and who operates databases, queues, backups and upgrades. Stay with managed Zapier if it meets your needs without that work. Activepieces also offers cloud hosting. Both offer AI. The self-hosted core excludes some paid features, and Activepieces pricing and workflow guidance differ on API access. Check account permissions, Zapier tasks and model fees. Costs and reliability were not tested."
       }
     }
   ],

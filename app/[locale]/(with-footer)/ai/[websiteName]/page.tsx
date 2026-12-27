@@ -1606,10 +1606,10 @@ function getPriorityToolOfficialEvidence(websiteName: string, locale: string): P
       ? {
           label: '官方事实快照',
           title: '套餐价格、动态用量和数据保留',
-          summary: '以下信息来自 Anthropic 官方帮助中心；实际消息额度受对话、附件、工具和模型影响，并非固定消息数。',
-          checkedAt: '2026-09-01',
+          summary: '依据 Anthropic 定价页和帮助中心，实际消息额度受对话、附件、工具和模型影响，并非固定消息数。',
+          checkedAt: '2026-12-27',
           facts: [
-            { label: '个人套餐', value: 'Free 为 $0；Pro $20/月；Max 5x $100/月；Max 20x $200/月。' },
+            { label: '个人套餐', value: 'Free 免费。Pro 月付 20 美元或年付一次 200 美元，Max 每月 100 美元，Ultra 每月 200 美元。地区和税费可能不同。' },
             {
               label: '用量边界',
               value: '可用消息数会随消息长度、附件大小、对话长度、Research/web search、模型与 Artifacts 使用变化。',
@@ -1617,13 +1617,13 @@ function getPriorityToolOfficialEvidence(websiteName: string, locale: string): P
             {
               label: '个人数据保留',
               value:
-                '删除对话后会立即从历史记录移除，并在 30 天内从后端删除；若允许使用聊天或编程会话改进 Claude，去标识数据可能在训练流程中保留最长 5 年。',
+                '删除对话后通常会在 30 天内清除后端记录。若允许模型改进，去标识数据在训练流程中最长可保留 5 年。反馈、安全和法律要求另有例外。',
             },
           ],
           sources: [
             {
-              label: 'Claude 套餐选择',
-              href: 'https://support.claude.com/en/articles/11049762-choose-a-claude-plan',
+              label: 'Claude 套餐定价',
+              href: 'https://claude.com/pricing',
             },
             {
               label: '用量优化与影响因素',
@@ -1639,12 +1639,12 @@ function getPriorityToolOfficialEvidence(websiteName: string, locale: string): P
           label: 'Official fact snapshot',
           title: 'Plan pricing, variable usage, and data retention',
           summary:
-            'These facts come from the Anthropic help center. Actual message capacity depends on the conversation, attachments, tools, and model rather than a fixed message count.',
-          checkedAt: '2026-09-01',
+            'Sources include Anthropic pricing and help pages. Actual message capacity depends on the conversation, attachments, tools, and model rather than a fixed message count.',
+          checkedAt: '2026-12-27',
           facts: [
             {
               label: 'Individual plans',
-              value: 'Free is $0; Pro is $20/mo; Max 5x is $100/mo; and Max 20x is $200/mo.',
+              value: 'Free costs $0. Pro costs $20 monthly or $200 up front annually. Max costs $100 monthly and Ultra $200 monthly. Regional prices and taxes may vary.',
             },
             {
               label: 'Usage boundary',
@@ -1654,13 +1654,13 @@ function getPriorityToolOfficialEvidence(websiteName: string, locale: string): P
             {
               label: 'Consumer data retention',
               value:
-                'Deleting a conversation removes it from history immediately and from back-end systems within 30 days; if model improvement is enabled, de-identified chat or coding data may remain in training pipelines for up to five years.',
+                'Deleted chats normally leave back-end systems within 30 days. With model improvement enabled, de-identified data may remain in training pipelines for up to five years. Feedback, safety and legal exceptions apply.',
             },
           ],
           sources: [
             {
-              label: 'Choosing a Claude plan',
-              href: 'https://support.claude.com/en/articles/11049762-choose-a-claude-plan',
+              label: 'Claude pricing',
+              href: 'https://claude.com/pricing',
             },
             {
               label: 'Usage factors and practices',
