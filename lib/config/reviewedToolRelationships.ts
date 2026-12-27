@@ -171,24 +171,42 @@ export const REVIEWED_TOOL_RELATIONSHIPS: Record<string, ReviewedToolRelationshi
     },
   ],
   claude: [
-    relationship('gemini', 'alternative', {
-      cn: '两者都覆盖通用知识工作；优先比较生态集成、上下文工作流和数据边界。',
-      en: 'Both cover general knowledge work; compare ecosystem integration, context workflow, and data boundaries.',
-    }),
+    {
+      "relatedToolSlug": "gemini",
+      "relationshipType": "alternative",
+      "reviewedAt": "2026-12-27",
+      "reviewDueAt": "2027-01-03",
+      "rationale": {
+        "cn": "如果工作依赖已连接的 Google 应用，可用一份能分享的文件比较 Gemini 和 Claude。若主要在 Claude 内写作或编程，先看切换后要开放哪些权限。两边的付费套餐都有限额，API 权益需另查。个人账号关闭 Gemini 历史记录也不保证立即删除数据。未实测同一任务的成本和质量。",
+        "en": "If your work depends on connected Google apps, compare Gemini with Claude on a file you can share. For writing or coding inside Claude, check which permissions a switch would require. Paid plans have usage limits. Check API access separately. Turning off Gemini History on a personal account does not guarantee immediate deletion. We have not tested cost or quality on the same task."
+      }
+    },
     relationship('gpt_4o', 'alternative', {
       cn: '两者都可处理多步骤文本与多模态任务；重点比较模型访问方式、额度和工具调用。',
       en: 'Both support multi-step text and multimodal work; compare model access, usage limits, and tool calling.',
     }),
-    relationship('poe', 'overlaps', {
-      cn: 'Poe 提供多模型入口而 Claude 是直接产品体验；适合比较模型选择自由度与原生功能。',
-      en: 'Poe offers a multi-model gateway while Claude is a direct product experience; compare model choice with native features.',
-    }),
+    {
+      "relatedToolSlug": "poe",
+      "relationshipType": "overlaps",
+      "reviewedAt": "2026-12-27",
+      "reviewDueAt": "2027-01-03",
+      "rationale": {
+        "cn": "想在一个入口试用多个机器人，可比较 Poe。若依赖 Claude 原生文件和工作区权限，先保留原有流程。上传文件或付款前，核对具体机器人的隐私标识和算力点消耗。Poe 点数、Claude 订阅和 API 权益分别计算。未实测输出质量或单次任务成本。",
+        "en": "Choose Poe to try several bots in one place. Stay with Claude if you rely on its own files and workspace controls. Check the selected bot’s privacy shield and compute points before uploading files or paying. Poe points, a Claude subscription and API access have separate terms. We have not compared output quality or cost per task."
+      }
+    },
   ],
   gemini: [
-    relationship('claude', 'alternative', {
-      cn: '两者都适合研究、写作和复杂问答；重点比较 Google 生态、长上下文和数据设置。',
-      en: 'Both fit research, writing, and complex questions; compare Google integration, long context, and data controls.',
-    }),
+    {
+      "relatedToolSlug": "claude",
+      "relationshipType": "alternative",
+      "reviewedAt": "2026-12-27",
+      "reviewDueAt": "2027-01-03",
+      "rationale": {
+        "cn": "需要在同一工作区处理文档或编程时，可试用 Claude。依赖 Google 应用的团队应先核对哪些资料要迁移、哪些连接要重新授权。分别比较付费限额、数据设置和 API 权益，工作或学校账号另看组织条款。未实测速度、质量和总成本。",
+        "en": "Try Claude for a document or coding task you can finish in its workspace. If you need connected Google apps, check what you would have to move or reconnect. Compare paid usage limits, data settings and API access separately. Work and school accounts can have different terms. We have not benchmarked speed, quality or total cost."
+      }
+    },
     relationship('gpt_4o', 'alternative', {
       cn: '两者都覆盖多模态助手场景；应比较输入类型、应用生态、额度与实际响应质量。',
       en: 'Both cover multimodal assistant workflows; compare input modes, app ecosystem, limits, and real response quality.',
@@ -227,14 +245,26 @@ export const REVIEWED_TOOL_RELATIONSHIPS: Record<string, ReviewedToolRelationshi
     }),
   ],
   poe: [
-    relationship('claude', 'overlaps', {
-      cn: 'Poe 可接入多种模型，Claude 提供原生体验；适合比较聚合入口与直接订阅的差异。',
-      en: 'Poe aggregates multiple models while Claude provides the native experience; compare gateway access with a direct subscription.',
-    }),
-    relationship('gemini', 'overlaps', {
-      cn: '两者都能完成通用助手任务，但 Poe 强在模型切换，Gemini 强在 Google 生态。',
-      en: 'Both handle general assistant tasks, but Poe emphasizes model switching while Gemini emphasizes Google integration.',
-    }),
+    {
+      "relatedToolSlug": "claude",
+      "relationshipType": "overlaps",
+      "reviewedAt": "2026-12-27",
+      "reviewDueAt": "2027-01-03",
+      "rationale": {
+        "cn": "需要 Claude 原生文档或编程工具时，建议直接比较 Claude。若常切换机器人，Poe 更方便集中试用，但同名模型的功能和隐私条款可能不同。把 Claude 套餐限额及独立 API 条款与具体机器人的点数消耗、数据权限分开核对。未实测性价比或可靠性。",
+        "en": "Compare Claude directly if you need its native document and coding tools. Poe is useful for switching bots, but matching model names do not guarantee the same features or privacy terms. Check Claude’s plan limits and separate API terms against the bot’s point cost and data access. We have not measured value or reliability."
+      }
+    },
+    {
+      "relatedToolSlug": "gemini",
+      "relationshipType": "overlaps",
+      "reviewedAt": "2026-12-27",
+      "reviewDueAt": "2027-01-03",
+      "rationale": {
+        "cn": "任务集中在 Google 账号和已连接的应用时，可考虑 Gemini。经常切换机器人时，保留 Poe 作为对照。比较具体机器人的点数消耗和隐私设置，以及 Gemini 账号的限额与数据保留政策。付费仍有限额，关闭历史记录也不保证立即删除。未实测质量或实际花费。",
+        "en": "Consider Gemini for tasks tied to your Google account and connected apps. Keep Poe in the comparison if you switch between bots. Compare Poe’s per-bot point costs and privacy settings with Gemini’s account limits and data retention. Paid use has limits and turning off History does not guarantee immediate deletion. We have not tested quality or spending."
+      }
+    },
   ],
   adobe: [
     relationship('shutterstock', 'overlaps', {
@@ -255,20 +285,32 @@ export const REVIEWED_TOOL_RELATIONSHIPS: Record<string, ReviewedToolRelationshi
       cn: '两者都服务创意素材获取和生产；重点比较授权边界、库存与编辑生态。',
       en: 'Both support creative asset sourcing and production; compare licensing boundaries, inventory, and editing ecosystem.',
     }),
-    relationship('fastimage-ai-sketch-to-image', 'complements', {
-      cn: '前者偏素材库与商业授权，后者偏从草图快速生成概念图。',
-      en: 'The former emphasizes stock assets and commercial licensing; the latter turns sketches into quick concepts.',
-    }),
+    {
+      "relatedToolSlug": "fastimage-ai-sketch-to-image",
+      "relationshipType": "complements",
+      "reviewedAt": "2026-12-27",
+      "reviewDueAt": "2026-12-31",
+      "rationale": {
+        "cn": "想先用草图试构图，再到 Shutterstock 选购授权素材，可单独试用 Fast Image AI。套餐卡显示零值，长期免费额度仍需核对试用条款和账号限制。Shutterstock 的图库下载与生成积分分开计算，赔偿保障还需确认套餐和图像审核条件。未实测集成与实际花费，也未核实生成图权利。",
+        "en": "Try Fast Image AI to explore a sketch before licensing final assets through Shutterstock. Check the trial terms and your account quota. Zero prices on the plan cards do not establish ongoing free use. Shutterstock counts stock downloads and generation credits separately. Check plan and review requirements for indemnification. We have not verified integration, output rights or actual cost."
+      }
+    },
   ],
   'fastimage-ai-sketch-to-image': [
     relationship('adobe', 'complements', {
       cn: '快速概念生成后通常还需要 Adobe 类工具完成精修、排版和交付。',
       en: 'Fast concept generation often still needs an Adobe-style workflow for refinement, layout, and delivery.',
     }),
-    relationship('shutterstock', 'complements', {
-      cn: '需要现成授权素材时可比较 Shutterstock，需要从草图生成时再看本工具。',
-      en: 'Use Shutterstock when licensed stock is the need; use this tool when the workflow starts from a sketch.',
-    }),
+    {
+      "relatedToolSlug": "shutterstock",
+      "relationshipType": "complements",
+      "reviewedAt": "2026-12-27",
+      "reviewDueAt": "2026-12-31",
+      "rationale": {
+        "cn": "草图进入交付阶段，需要授权图库或 GenAI 编辑时，可比较 Shutterstock。图库下载额度与生成积分分开核算，赔偿保障需确认所选套餐和图像审核条件。图库许可不会自动覆盖自己的草图。Fast Image AI 的长期额度和费用仍未核实。未实测集成或成图质量。",
+        "en": "Consider Shutterstock when your sketch needs licensed stock or GenAI editing for final delivery. Check stock downloads separately from generation credits and confirm the plan and image review required for indemnification. A stock license does not clear rights to your own sketch. Fast Image AI’s ongoing quota and price remain unverified. We have not tested integration or output quality."
+      }
+    },
   ],
 };
 

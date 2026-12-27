@@ -1,6 +1,6 @@
 const REVIEWS = {
   adobe: {
-    checkedAt: '2026-09-08',
+    checkedAt: '2026-12-27',
     summary: {
       cn: 'Adobe 是品牌范围，不是一个单独的 AI 工具。这条历史记录尚未完成具体产品范围核验，不能视为 Firefly 的已核验条目。',
       en: 'Adobe is a brand, not a single AI tool. This historical listing still needs product-scope review and is not a verified Firefly listing.',
@@ -13,7 +13,10 @@ const REVIEWS = {
       cn: '该历史品牌页已转为观察状态并停止索引，不进入 sitemap。后续如收录 Firefly，必须以独立产品身份重新核验，不能直接继承本页历史信号。',
       en: 'This historical brand page is now monitor-only and excluded from indexing and the sitemap. Firefly requires a separate product review and cannot inherit this page\'s legacy signals.',
     },
-    sources: [{ label: 'Adobe Firefly', url: 'https://www.adobe.com/products/firefly.html' }],
+    sources: [
+      { label: 'Adobe product catalog', url: 'https://www.adobe.com/products/catalog.html' },
+      { label: 'Adobe Firefly', url: 'https://www.adobe.com/products/firefly.html' },
+    ],
   },
   salesforce_einstein: {
     checkedAt: '2026-09-08',
@@ -41,12 +44,12 @@ const REVIEWS = {
     ],
   },
   'chatgpt-mac': {
-    checkedAt: '2026-09-06',
+    checkedAt: '2026-12-27',
     title: { cn: 'ChatGPT macOS 桌面应用', en: 'ChatGPT desktop app for macOS' },
     officialUrl: 'https://chatgpt.com/download/',
     summary: {
-      cn: '这条历史记录描述的是 ChatGPT 的 macOS 桌面入口，不是一个独立模型或独立产品。旧页面包含非官方 DMG 下载地址和已经过时的能力、套餐表述，现已隔离。',
-      en: 'This historical record describes the macOS desktop entry point for ChatGPT, not a separate model or product. Its former copy included an unofficial DMG and outdated capability and plan claims, so it is now isolated.',
+      cn: '这条历史记录描述的是 ChatGPT 的 macOS 桌面入口，不是一个独立模型或独立产品。请先确认 macOS 版本和处理器。Intel Mac 的官方支持将于 2027 年 1 月 15 日结束。',
+      en: 'This historical record describes the macOS desktop entry point for ChatGPT, not a separate model or product. Check the macOS version and processor. Official support for Intel Macs ends January 15, 2027.',
     },
     next: {
       cn: '只能通过 ChatGPT 官方下载页获取应用，并根据官方帮助中心核对系统要求。后续若保留，应并入 ChatGPT 主产品记录，而不是继续作为独立工具推荐。',
@@ -61,18 +64,19 @@ const REVIEWS = {
     ],
   },
   gpt_4o: {
-    checkedAt: '2026-09-06',
+    checkedAt: '2026-12-27',
     title: { cn: 'GPT-4o API 模型', en: 'GPT-4o API model' },
     officialUrl: 'https://developers.openai.com/api/docs/models/gpt-4o',
     summary: {
-      cn: 'GPT-4o 是 OpenAI API 模型，不是一个可独立注册的 ChatGPT 工具。它已于 2026 年 2 月退出 ChatGPT，但 API 仍可用；旧页面的价格、支持和合规表述均未得到当前官方资料支持。',
-      en: 'GPT-4o is an OpenAI API model, not a separately registered ChatGPT tool. It was retired from ChatGPT in February 2026 while remaining available in the API; the former pricing, support and compliance claims are not supported by current official material.',
+      cn: 'GPT-4o 是 OpenAI API 模型，不是一个可独立注册的 ChatGPT 工具。它已于 2026 年 2 月退出 ChatGPT。OpenAI 已弃用 gpt-4o，计划于 2027 年 1 月 14 日停止该 API 模型的服务。',
+      en: 'GPT-4o is an OpenAI API model, not a separately registered ChatGPT tool. It was retired from ChatGPT in February 2026. OpenAI has deprecated gpt-4o and lists January 14, 2027 as its planned API shutdown date.',
     },
     next: {
       cn: '需要 API 的开发者应以官方模型页核对输入输出、上下文和当前 token 价格。面向 ChatGPT 用户的选择不应再把 GPT-4o 描述为当前可选产品。',
       en: 'Developers who need the API should use the official model page for modalities, context and current token pricing. ChatGPT-facing guidance should no longer present GPT-4o as a current selectable product.',
     },
     sources: [
+      { label: 'OpenAI API deprecations', url: 'https://developers.openai.com/api/docs/deprecations' },
       { label: 'GPT-4o API model', url: 'https://developers.openai.com/api/docs/models/gpt-4o' },
       {
         label: 'Retiring GPT-4o from ChatGPT',

@@ -33,21 +33,21 @@ const guidance: Record<string, { cn: [string, string]; en: [string, string] }> =
   'chatgpt-mac': {
     cn: [
       '这是 ChatGPT 的 macOS 桌面应用入口，不是独立模型。',
-      '通过 ChatGPT 官方下载页获取应用，并在官方帮助中心核对系统要求。',
+      '从官方下载页获取应用并核对系统要求。Intel Mac 的官方支持将于 2027 年 1 月 15 日结束。',
     ],
     en: [
       'This is the macOS desktop application for ChatGPT, rather than a separate model.',
-      'Get the app through the official ChatGPT download page and check system requirements in the Help Center.',
+      'Use the official download and check system requirements. Support for Intel Macs ends January 15, 2027.',
     ],
   },
   gpt_4o: {
     cn: [
-      'GPT-4o 是 OpenAI API 模型，已于 2026 年 2 月退出 ChatGPT，API 仍可用。',
-      '需要 API 时，请从官方模型页核对输入输出类型、上下文和 token 价格。',
+      'GPT-4o 已于 2026 年 2 月退出 ChatGPT。OpenAI 已弃用 gpt-4o，计划于 2027 年 1 月 14 日停止该 API 模型的服务。',
+      '已有集成请按实际使用的模型 ID 核对停用时间，并在切换前验证兼容性。',
     ],
     en: [
-      'GPT-4o is an OpenAI API model. It was retired from ChatGPT in February 2026 while remaining available in the API.',
-      'For API use, check modalities, context, and token pricing on the official model page.',
+      'GPT-4o was retired from ChatGPT in February 2026. OpenAI has deprecated gpt-4o and lists January 14, 2027 as its planned API shutdown date.',
+      'Check the shutdown schedule for your exact model ID and verify compatibility before migrating.',
     ],
   },
   openai: {
@@ -93,8 +93,8 @@ export function getPublicToolDetail(slug: string, locale: string, original: stri
       en: 'Check the account workflow and output limits with non-sensitive material, and review current checkout terms before purchasing.',
     },
     'fastimage-ai-sketch-to-image': {
-      cn: '使用与你的任务相近的草图检查输出质量和账号限制；产品说明不能代替实际结果。',
-      en: 'Use a representative sketch to check output quality and account limits; product descriptions do not establish the result of your task.',
+      cn: '试用条款说明试用期间免费。套餐卡显示零值，长期额度和商用权利仍需确认。请核对账号限制，用有权分享的草图检查成图质量。',
+      en: 'The trial terms describe free use during the trial. Zero prices on the plan cards do not confirm a lasting allowance or commercial rights. Check your account limits and try a sketch you can share.',
     },
     honeydo: {
       cn: '先确认所在地区能否使用，再检查照片转清单结果、共享行为和订阅条款。',

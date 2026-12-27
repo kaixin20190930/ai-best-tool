@@ -842,15 +842,15 @@ function getPriorityToolOfficialEvidence(websiteName: string, locale: string): P
           label: '官方事实快照',
           title: '免费层、会议兼容性和录制同意',
           summary: '以下信息来自 Fathom 官方帮助中心；团队方案和新桌面体验仍在变化，启用前应复核当前账号可见配置。',
-          checkedAt: '2026-09-01',
+          checkedAt: '2026-12-27',
           facts: [
-            { label: '免费层', value: '个人免费层包含不限量录制、存储和 38 种语言转录；高级摘要每月前 5 次可用。' },
-            { label: '设备与采集', value: 'Mac 和 Windows 支持原有流程；较新的无机器人体验当前仅支持 Mac。' },
-            { label: '隐私边界', value: 'Fathom 不支持静默录制；参与者必须能看到录制通知、bot 或同意机制。' },
+            { label: '免费层', value: '免费版包含不限量录制和转录。高级摘要等 AI 功能有限，购买前请核对个人或团队套餐。' },
+            { label: '设备与采集', value: 'Fathom 3.0 支持 macOS 14.2 及以上版本和 Windows 11 及以上版本。无机器人采集还取决于账号、语言、会议平台与权限。' },
+            { label: '隐私边界', value: '录制前核对与会者通知和同意设置。使用无机器人模式时，检查会议聊天中的提示和管理员设置。' },
           ],
           sources: [
-            { label: '免费与 Premium', href: 'https://help.fathom.video/en/articles/5290881' },
-            { label: '设备与会议限制', href: 'https://help.fathom.video/en/articles/296576' },
+            { label: '套餐与额度', href: 'https://www.fathom.ai/pricing' },
+            { label: '桌面版要求', href: 'https://help.fathom.video/en/articles/11577345-how-does-bot-free-recording-work-in-fathom-3-0' },
             { label: '录制同意规则', href: 'https://help.fathom.video/en/articles/294272' },
           ],
         }
@@ -859,27 +859,27 @@ function getPriorityToolOfficialEvidence(websiteName: string, locale: string): P
           title: 'Free tier, meeting compatibility, and recording consent',
           summary:
             'These facts come from the Fathom help center. Team packaging and the newer desktop experience are still changing, so recheck the settings visible to your account.',
-          checkedAt: '2026-09-01',
+          checkedAt: '2026-12-27',
           facts: [
             {
               label: 'Free tier',
               value:
-                'The individual free tier includes unlimited recordings, storage, and transcription in 38 languages, with five advanced summaries per month.',
+                'Free includes unlimited recordings and transcripts. Check the current individual or team plan for advanced summaries and other AI limits.',
             },
             {
               label: 'Devices and capture',
               value:
-                'Mac and Windows support the established workflow; the newer bot-free experience is currently Mac-only.',
+                'Fathom 3.0 supports macOS 14.2+ and Windows 11+. Bot-free capture also depends on account eligibility, language, meeting platform and permissions.',
             },
             {
               label: 'Privacy boundary',
               value:
-                'Fathom does not support silent recording; participants must see a recording notice, bot, or consent mechanism.',
+                'Check participant notices and consent before recording. For bot-free capture, check chat notices and administrator settings.',
             },
           ],
           sources: [
-            { label: 'Free versus Premium', href: 'https://help.fathom.video/en/articles/5290881' },
-            { label: 'Device and meeting limits', href: 'https://help.fathom.video/en/articles/296576' },
+            { label: 'Plans and limits', href: 'https://www.fathom.ai/pricing' },
+            { label: 'Desktop requirements', href: 'https://help.fathom.video/en/articles/11577345-how-does-bot-free-recording-work-in-fathom-3-0' },
             { label: 'Recording consent rules', href: 'https://help.fathom.video/en/articles/294272' },
           ],
         };
@@ -1053,7 +1053,7 @@ function getPriorityToolOfficialEvidence(websiteName: string, locale: string): P
           title: 'Translator、Write、API 与文档边界',
           summary:
             '以下信息来自 DeepL 当前产品与帮助文档；产品组合、额度和文件限制会变化，购买前应按真实工作流再次核对。',
-          checkedAt: '2026-09-01',
+          checkedAt: '2026-12-27',
           facts: [
             {
               label: '产品边界',
@@ -1088,7 +1088,7 @@ function getPriorityToolOfficialEvidence(websiteName: string, locale: string): P
           title: 'Translator, Write, API, and document boundaries',
           summary:
             'These facts come from current DeepL product and help documentation. Product packaging, allowances, and file limits can change, so recheck them against the actual workflow before buying.',
-          checkedAt: '2026-09-01',
+          checkedAt: '2026-12-27',
           facts: [
             {
               label: 'Product boundary',
@@ -2104,22 +2104,22 @@ function getPriorityToolOfficialEvidence(websiteName: string, locale: string): P
           title: '模型透传价格、充值费用和日志边界',
           summary:
             '以下信息来自 OpenRouter 官方 Pricing、FAQ 与隐私文档；模型数量、provider 路由和免费限速会变化，生产调用应固定隐私与成本策略。',
-          checkedAt: '2026-09-04',
+          checkedAt: '2026-12-27',
           facts: [
             {
               label: '价格结构',
               value:
-                '模型推理按所选模型与 provider 的价格计费、不额外加价；Pay-as-you-go 购买 credits 当前收取 5.5% 平台费用，没有最低消费。',
+                '推理按所选服务商的模型标价计费。购买积分时 Standard 收取 5.5% 平台费，Business 收取 8%。',
             },
             {
               label: '免费与 BYOK',
               value:
-                'Free 当前列出 25+ 免费模型、4 个免费 provider 和每天 50 次请求；Pay-as-you-go 的 BYOK 每月前 $25,000 标价推理免平台费，之后为 5%，Enterprise 阈值另计。',
+                'Free 当前列出 25+ 免费模型、4 个免费 provider 和每天 50 次请求；Standard 和 Business 的 BYOK 每月前 $25,000 标价推理免平台费，之后为 5%，Enterprise 阈值另计。',
             },
             {
               label: '隐私边界',
               value:
-                'OpenRouter 默认记录 metadata 而不记录 prompt/completion；请求仍会发送给模型 provider，下游留存政策需单独核对，ZDR 也不自动覆盖插件和外部工具。',
+                '模型服务商的日志和留存策略各不相同。零数据留存设置适用于推理路由，启用插件和外部工具前请另查数据处理规则。',
             },
           ],
           sources: [
@@ -2137,22 +2137,22 @@ function getPriorityToolOfficialEvidence(websiteName: string, locale: string): P
           title: 'Pass-through model pricing, credit fees, and logging boundaries',
           summary:
             'These facts come from OpenRouter pricing, FAQ, and privacy documentation. Model counts, provider routing, and free-model limits change, so production calls should fix explicit privacy and cost policies.',
-          checkedAt: '2026-09-04',
+          checkedAt: '2026-12-27',
           facts: [
             {
               label: 'Pricing structure',
               value:
-                'Inference is billed at the selected model and provider price without an inference markup; pay-as-you-go credit purchases currently carry a 5.5% platform fee and no minimum spend.',
+                'Inference uses the selected provider’s list price. The platform fee on credit purchases is 5.5% on Standard and 8% on Business.',
             },
             {
               label: 'Free and BYOK',
               value:
-                'Free currently lists 25+ free models, four free providers, and 50 requests per day. Pay-as-you-go BYOK has no platform fee on the first $25,000 of list-price inference per month, followed by 5%; Enterprise has a separate threshold.',
+                'Free currently lists 25+ free models, four free providers, and 50 requests per day. On Standard and Business, BYOK has no platform fee on the first $25,000 of list-price inference per month, followed by 5%; Enterprise has a separate threshold.',
             },
             {
               label: 'Privacy boundary',
               value:
-                'OpenRouter logs metadata rather than prompts or completions by default; requests still go to model providers whose retention policies need separate review, and ZDR does not automatically cover plugins or external tools.',
+                'Providers set their own logging and retention policies. Zero data retention controls apply to inference routing. Check data handling separately for plugins and external tools.',
             },
           ],
           sources: [
@@ -2174,12 +2174,12 @@ function getPriorityToolOfficialEvidence(websiteName: string, locale: string): P
           title: 'Pro 计费、提示额度与账号级训练控制',
           summary:
             'Grammarly 仍是 Superhuman 旗下独立写作产品；购买前应分开核对计费周期、prompt 额度及实际账号的训练控制。',
-          checkedAt: '2026-09-20',
+          checkedAt: '2026-12-27',
           facts: [
             {
               label: 'Pro 价格',
               value:
-                'Free 为 $0；Pro 为 $30/月、$60/季度或 $144/年（年付折算 $12/月），公开套餐页含 7 天试用；地区结账价格可能不同。',
+                'Free 免费。Pro 月付 30 美元、季付 60 美元或年付 144 美元（折合每月 12 美元）。试用资格、期限及地区价格以实际注册与结账页面为准。',
             },
             {
               label: '生成式提示',
@@ -2189,7 +2189,7 @@ function getPriorityToolOfficialEvidence(websiteName: string, locale: string): P
             {
               label: '内容与训练',
               value:
-                '个人和直接购买的多人 Pro 默认开启 Product Improvement and Training，可主动关闭；销售管理的组织与教育账号默认关闭。Editor 文档保留到删除或账号/合同终止。',
+                '个人和官网直接购买的团队默认开启数据训练，可关闭。通过销售购买的组织账号默认关闭。Editor 文档可在账号内删除，也可在合同终止或到期后申请删除。',
             },
           ],
           sources: [
@@ -2201,6 +2201,7 @@ function getPriorityToolOfficialEvidence(websiteName: string, locale: string): P
               label: 'Grammarly 套餐',
               href: 'https://www.grammarly.com/plans',
             },
+            { label: '文档保留说明', href: 'https://support.grammarly.com/hc/en-us/articles/20916119474829-Privacy-and-security-FAQs' },
             {
               label: '训练控制',
               href: 'https://support.grammarly.com/hc/en-us/articles/25555503115277-Product-Improvement-and-Training-Control',
@@ -2212,12 +2213,12 @@ function getPriorityToolOfficialEvidence(websiteName: string, locale: string): P
           title: 'Pro billing, prompt limits, and account-level training controls',
           summary:
             'Grammarly remains a distinct writing product within Superhuman. Verify billing cadence, prompt allowance, and the actual account training control before buying.',
-          checkedAt: '2026-09-20',
+          checkedAt: '2026-12-27',
           facts: [
             {
               label: 'Pro pricing',
               value:
-                'Free is $0. Pro costs $30 monthly, $60 quarterly, or $144 annually ($12 monthly average); the public plan includes a seven-day trial and regional checkout can differ.',
+                'Free costs $0. Pro costs $30 monthly, $60 quarterly or $144 annually ($12 monthly equivalent). Confirm trial eligibility, duration and regional pricing at signup.',
             },
             {
               label: 'Generative prompts',
@@ -2227,7 +2228,7 @@ function getPriorityToolOfficialEvidence(websiteName: string, locale: string): P
             {
               label: 'Content and training',
               value:
-                'Training is on by default for individual and directly purchased multi-user Pro accounts with opt-out, but off by default for sales-managed organization and Education accounts. Editor documents persist until deletion or account or contract termination.',
+                'Data training defaults to on for individuals and teams buying directly, with an opt-out. It defaults to off for organizations buying through Sales. Delete Editor documents in the account or request deletion after contract termination or expiry.',
             },
           ],
           sources: [
@@ -2239,6 +2240,7 @@ function getPriorityToolOfficialEvidence(websiteName: string, locale: string): P
               label: 'Grammarly plans',
               href: 'https://www.grammarly.com/plans',
             },
+            { label: 'Document retention', href: 'https://support.grammarly.com/hc/en-us/articles/20916119474829-Privacy-and-security-FAQs' },
             {
               label: 'Training control',
               href: 'https://support.grammarly.com/hc/en-us/articles/25555503115277-Product-Improvement-and-Training-Control',
