@@ -46,10 +46,90 @@
     "gate": "R4 distribution decision and at least 14 days of valid signals; this does not block on-site evidence, comparison or recommendations"
   },
   "delivery": {
-    "updatedOn": "2026-12-26",
+    "updatedOn": "2026-12-27",
     "ownerAutomation": "ai-best-tool-cluster",
     "cooldownScope": "Only discretionary edits to the released paths; never a product-wide or cluster-wide stop",
     "items": [
+      {
+        "id": "photoroom-scheduled-full-delivery",
+        "deliveryType": "new_tool",
+        "status": "production_verified",
+        "ownerAutomation": "ai-best-tool-cluster",
+        "trigger": {
+          "kind": "scheduled_heartbeat",
+          "automationId": "ai-best-tool-cluster",
+          "triggeredAt": "2026-12-27T09:01:24.274Z"
+        },
+        "toolId": "63a822d9-223b-4dc8-97e2-f6276023822a",
+        "candidateId": "ab7843a4-16af-4841-8f80-86f716be0293",
+        "publishedAt": "2026-12-27 09:19:12.724413+00",
+        "acceptedAt": "2026-12-27T09:19:34.062Z",
+        "completedOn": "2026-12-27",
+        "monitorPublishedOn": "2026-12-27",
+        "releasedOn": null,
+        "nextReviewDate": "2027-01-03",
+        "productionUrls": [
+          "https://aibesttool.com/ai/photoroom",
+          "https://aibesttool.com/cn/ai/photoroom",
+          "https://aibesttool.com/tw/ai/photoroom"
+        ],
+        "assetCommit": "6a0185e15501eff874006869e18d02348806c98c",
+        "contentCommit": "6a0185e15501eff874006869e18d02348806c98c",
+        "deploymentId": "dpl_BH8h5mP3tY4oUMzKDgkwJPm8fu7T",
+        "contentSelectionHash": "211850755d446d2d3c357ffcfb71433ef35a4370d60bf9451722daa98b04e301",
+        "productionWrites": 5,
+        "writeBreakdown": {
+          "enqueue": 1,
+          "draftImport": 3,
+          "monitorPublication": 1,
+          "rollbackPostchecksIdempotentReplay": 0
+        },
+        "artifact": ".local/gsc/operations/daily-scheduled-delivery-2026-12-27.json",
+        "currentReviewAction": "Independent editorial selection, EN/CN/TW published and verified. Monitor/noindex, sitemap excluded. No account or payment test.",
+        "limits": [
+          "Restricted personal non-commercial Free Account. Exact price and trial duration unconfirmed. Privacy and opt-out limits disclosed."
+        ]
+      },
+      {
+        "id": "turboscribe-scheduled-full-delivery",
+        "deliveryType": "new_tool",
+        "status": "production_verified",
+        "ownerAutomation": "ai-best-tool-cluster",
+        "trigger": {
+          "kind": "scheduled_heartbeat",
+          "automationId": "ai-best-tool-cluster",
+          "triggeredAt": "2026-12-27T09:01:24.274Z"
+        },
+        "toolId": "92060a96-2feb-4d39-86fc-ea19c5529285",
+        "candidateId": "cd4c858a-59fc-40ad-9468-0eb1dcf5028d",
+        "publishedAt": "2026-12-27 09:18:33.340553+00",
+        "acceptedAt": "2026-12-27T09:18:52.995Z",
+        "completedOn": "2026-12-27",
+        "monitorPublishedOn": "2026-12-27",
+        "releasedOn": null,
+        "nextReviewDate": "2027-01-03",
+        "productionUrls": [
+          "https://aibesttool.com/ai/turboscribe",
+          "https://aibesttool.com/cn/ai/turboscribe",
+          "https://aibesttool.com/tw/ai/turboscribe"
+        ],
+        "assetCommit": "6a0185e15501eff874006869e18d02348806c98c",
+        "contentCommit": "6a0185e15501eff874006869e18d02348806c98c",
+        "deploymentId": "dpl_BH8h5mP3tY4oUMzKDgkwJPm8fu7T",
+        "contentSelectionHash": "b47c758c6e89da3c697f7464b0a012f28a0d3fb56b4dad5e10668c7c43fc4f4f",
+        "productionWrites": 5,
+        "writeBreakdown": {
+          "enqueue": 1,
+          "draftImport": 3,
+          "monitorPublication": 1,
+          "rollbackPostchecksIdempotentReplay": 0
+        },
+        "artifact": ".local/gsc/operations/daily-scheduled-delivery-2026-12-27.json",
+        "currentReviewAction": "Independent editorial selection, EN/CN/TW published and verified. Monitor/noindex, sitemap excluded. No account or payment test.",
+        "limits": [
+          "Free file limits, annual billing and single-person scope disclosed. Immediate erasure of every backup is unconfirmed."
+        ]
+      },
       {
         "id": "meshy-manual-full-delivery",
         "deliveryType": "new_tool",
@@ -1009,13 +1089,13 @@
         "status": "production_verified",
         "commit": "402606883610a9cbb57ef6f9dfbfca7b0c80101d",
         "completedOn": "2026-11-19",
-        "nextReviewDate": "2026-12-26",
+        "nextReviewDate": "2027-01-02",
         "supersededByLatestObjectReviews": [
           "activepieces-manual-creation-review",
           "gumloop-updated-daily-manual-replay",
           "automation-conditional-comparison-manual-replay"
         ],
-        "currentReviewAction": "Historical combined Nov19 unit superseded; never replay whole batch. Current APfactsDec12/nextDec19, MakefactsDec11/nextDec18, GLfactsDec13/nextDec20. AP→Make actualDec12/nextDec18, AP→GL actualDec13/nextDec19, GL→Make actualDec13/nextDec18 and →Lindy/nextDec17. Follow latest per-object facts/reasons.",
+        "currentReviewAction": "Historical unit only. Follow individual current Tool and relationship entries, no batch replay.",
         "ownerAutomation": "ai-best-tool-cluster",
         "artifact": "docs/AUTOMATION_DUE_REVIEW_2026-11-19_CN.md",
         "trigger": {
@@ -1039,7 +1119,7 @@
           "https://aibesttool.com/cn/ai/make",
           "https://aibesttool.com/tw/ai/make"
         ],
-        "nextAction": "Historical aggregate only: AP actual factsDec19→Dec26 and Gumloop actual factsDec20→Dec27 are recorded in their current individual delivery entries; do not repeat the stale Dec17 aggregate. Relations retain their own earlier dates."
+        "nextAction": "Earliest related reviews on January 2. Activepieces and Gumloop facts on January 3."
       },
       {
         "id": "owner-catalog-moxion",
@@ -1539,60 +1619,62 @@
         "id": "gumloop-conditional-comparison-manual-replay",
         "status": "production_verified",
         "reviewStatus": "reviewed_production_verified",
-        "lastReviewedOn": "2026-12-20",
-        "latestReviewCommit": "0f65bfd1b68d139b442da284a967e277bef3ec5a",
-        "latestReviewDeploymentId": "dpl_6umT3fwt9dPp7ghBfZRgNxx4xuJN",
-        "latestReviewArtifact": ".local/gsc/operations/daily-delivery-2026-12-20.json",
+        "lastReviewedOn": "2026-12-27",
+        "latestReviewCommit": "6a0185e15501eff874006869e18d02348806c98c",
+        "latestReviewDeploymentId": "dpl_BH8h5mP3tY4oUMzKDgkwJPm8fu7T",
+        "latestReviewArtifact": ".local/gsc/operations/daily-scheduled-delivery-2026-12-27.json",
         "latestReviewTrigger": {
-          "kind": "manual_user_request",
-          "requestedOn": "2026-11-19"
+          "kind": "scheduled_heartbeat",
+          "automationId": "ai-best-tool-cluster",
+          "triggeredAt": "2026-12-27T09:01:24.274Z"
         },
-        "currentReviewAction": "Dec20 four actual due directional reasons reviewed against current Gumloop facts and valid original support evidence; full reasons accurate and retained, only eight date literals changed. Same QA, fact commit/postcheck before config push, exact READY and once full native localized reasons/links/target anchors and original technical boundary acceptance. TW retains existing English fallback; no Tool/Research/index write.",
+        "currentReviewAction": "Rechecked both directions from this page and verified links and complete reasons in EN/CN/TW. TW uses existing English fallback. Make expiry and exhaustion require confirmation.",
         "commit": "551f8087c4fc7d455071971ba8a7bc4386f3c8de",
         "completedOn": "2026-11-12",
-        "nextReviewDate": "2026-12-24",
+        "nextReviewDate": "2027-01-02",
         "toolId": "9e1d9c9c-f26e-4f98-a28e-f3547bbac2f2",
         "relatedToolSlugs": [
           "make",
           "lindy"
         ],
         "artifact": "docs/GUMLOOP_CONDITIONAL_COMPARISON_2026-11-12_CN.md",
-        "nextAction": "Review actual per-pair due dependencies before renewal; expiry hiding remains unchanged.",
+        "nextAction": "Review each relationship with its earliest due dependency. No automatic renewal.",
         "relationshipReviewDates": {
-          "make": "2026-12-25",
-          "lindy": "2026-12-24"
+          "make": "2027-01-02",
+          "lindy": "2027-01-02"
         },
-        "currentContentCommit": "0f65bfd1b68d139b442da284a967e277bef3ec5a",
-        "currentDeployment": "dpl_6umT3fwt9dPp7ghBfZRgNxx4xuJN",
+        "currentContentCommit": "6a0185e15501eff874006869e18d02348806c98c",
+        "currentDeployment": "dpl_BH8h5mP3tY4oUMzKDgkwJPm8fu7T",
         "latestProductionWrites": 0,
         "verifiedUrls": [
           "https://aibesttool.com/ai/gumloop",
           "https://aibesttool.com/cn/ai/gumloop",
           "https://aibesttool.com/tw/ai/gumloop"
         ],
-        "latestReviewCompletedOn": "2026-12-20",
+        "latestReviewCompletedOn": "2026-12-27",
         "relationshipReviewedOn": {
-          "make": "2026-12-20",
-          "lindy": "2026-12-20"
+          "make": "2026-12-27",
+          "lindy": "2026-12-27"
         },
-        "configSha256": "237e22c18c4d3d7d507b46693a9946bb722ecac9b8b07999b115c59198b981d2",
+        "configSha256": "98643b653b3dbf9cdcdb6b914cfa439b9ef6509929a9d9a54f6dfdbf814d2230",
         "latestReviewProductionWrites": 0,
-        "latestReviewAcceptedAt": "2026-12-20T09:26:28.840888+00:00",
+        "latestReviewAcceptedAt": "2026-12-27T09:18:14.069Z",
         "reviewedRelations": {
           "gumloop": {
-            "make": "2026-12-25",
-            "lindy": "2026-12-24"
+            "make": "2027-01-02",
+            "lindy": "2027-01-02"
           }
-        }
+        },
+        "ownerAutomation": "ai-best-tool-cluster"
       },
       {
         "id": "automation-conditional-comparison-manual-replay",
         "status": "production_verified",
         "commit": "a6cbc3d9e4d9c1e3d2c28509635bd95a52dd9d6d",
         "completedOn": "2026-11-12",
-        "nextReviewDate": "2026-12-25",
-        "lastReviewedOn": "2026-12-20",
-        "latestReviewCompletedOn": "2026-12-20",
+        "nextReviewDate": "2027-01-02",
+        "lastReviewedOn": "2026-12-27",
+        "latestReviewCompletedOn": "2026-12-27",
         "ownerAutomation": "ai-best-tool-cluster",
         "latestReviewProductionWrites": 0,
         "productionUrls": [
@@ -1601,40 +1683,45 @@
           "https://aibesttool.com/tw/ai/activepieces"
         ],
         "reviewStatus": "reviewed_production_verified",
-        "latestReviewArtifact": ".local/gsc/operations/daily-delivery-2026-12-20.json",
-        "latestReviewCommit": "0f65bfd1b68d139b442da284a967e277bef3ec5a",
-        "latestReviewDeploymentId": "dpl_6umT3fwt9dPp7ghBfZRgNxx4xuJN",
-        "currentReviewAction": "Dec20 four actual due directional reasons reviewed against current Gumloop facts and valid original support evidence; full reasons accurate and retained, only eight date literals changed. Same QA, fact commit/postcheck before config push, exact READY and once full native localized reasons/links/target anchors and original technical boundary acceptance. TW retains existing English fallback; no Tool/Research/index write.",
+        "latestReviewArtifact": ".local/gsc/operations/daily-scheduled-delivery-2026-12-27.json",
+        "latestReviewCommit": "6a0185e15501eff874006869e18d02348806c98c",
+        "latestReviewDeploymentId": "dpl_BH8h5mP3tY4oUMzKDgkwJPm8fu7T",
+        "currentReviewAction": "Rechecked both directions from this page and verified links and complete reasons in EN/CN/TW. TW uses existing English fallback. Make expiry and exhaustion require confirmation.",
         "toolId": "7d89de9d-8281-4b93-bff7-0d1bf299388e",
         "relatedToolSlugs": [
           "make",
           "gumloop"
         ],
         "artifact": "docs/AUTOMATION_CONDITIONAL_COMPARISON_2026-11-12_CN.md",
-        "nextAction": "Review actual per-pair due dependencies before renewal; expiry hiding remains unchanged.",
+        "nextAction": "Review each relationship with its earliest due dependency. No automatic renewal.",
         "relationshipReviewDates": {
-          "make": "2026-12-25",
-          "gumloop": "2026-12-26"
+          "make": "2027-01-02",
+          "gumloop": "2027-01-03"
         },
-        "currentContentCommit": "0f65bfd1b68d139b442da284a967e277bef3ec5a",
-        "currentDeployment": "dpl_6umT3fwt9dPp7ghBfZRgNxx4xuJN",
+        "currentContentCommit": "6a0185e15501eff874006869e18d02348806c98c",
+        "currentDeployment": "dpl_BH8h5mP3tY4oUMzKDgkwJPm8fu7T",
         "latestProductionWrites": 0,
         "verifiedUrls": [
           "https://aibesttool.com/ai/activepieces",
           "https://aibesttool.com/cn/ai/activepieces",
           "https://aibesttool.com/tw/ai/activepieces"
         ],
-        "configSha256": "237e22c18c4d3d7d507b46693a9946bb722ecac9b8b07999b115c59198b981d2",
+        "configSha256": "98643b653b3dbf9cdcdb6b914cfa439b9ef6509929a9d9a54f6dfdbf814d2230",
         "relationshipReviewedOn": {
-          "make": "2026-12-19",
-          "gumloop": "2026-12-20"
+          "make": "2026-12-27",
+          "gumloop": "2026-12-27"
         },
-        "latestReviewAcceptedAt": "2026-12-20T09:26:25.102107+00:00",
+        "latestReviewAcceptedAt": "2026-12-27T09:18:14.069Z",
         "reviewedRelations": {
           "activepieces": {
-            "make": "2026-12-25",
-            "gumloop": "2026-12-26"
+            "make": "2027-01-02",
+            "gumloop": "2027-01-03"
           }
+        },
+        "latestReviewTrigger": {
+          "kind": "scheduled_heartbeat",
+          "automationId": "ai-best-tool-cluster",
+          "triggeredAt": "2026-12-27T09:01:24.274Z"
         }
       },
       {
@@ -1643,9 +1730,9 @@
         "commit": "035ab9d0cc6ed9585be924df9ec6e80841974675",
         "monitorPublishedOn": "2026-11-12",
         "releasedOn": null,
-        "nextReviewDate": "2026-12-27",
-        "lastReviewedOn": "2026-12-20",
-        "latestMaintenanceCompletedOn": "2026-12-20",
+        "nextReviewDate": "2027-01-03",
+        "lastReviewedOn": "2026-12-27",
+        "latestMaintenanceCompletedOn": "2026-12-27",
         "latestMaintenanceProductionWrites": 1,
         "ownerAutomation": "ai-best-tool-cluster",
         "productionUrls": [
@@ -1653,22 +1740,22 @@
           "https://aibesttool.com/cn/ai/gumloop",
           "https://aibesttool.com/tw/ai/gumloop"
         ],
-        "latestMaintenanceArtifact": ".local/gsc/operations/daily-delivery-2026-12-20.json",
-        "latestMaintenanceCommit": "0f65bfd1b68d139b442da284a967e277bef3ec5a",
-        "latestMaintenancePatchSha256": "d7ba274d8b420a1cb0f791f4d8d939fd3b85e1015115b40468a74137dd0a9153",
-        "currentReviewAction": "Dec20 actual complementary official fee/limit/privacy review retained correct full body, prices, six limitations, trueTW and historical Claim/editorial dates. Only scoped en/zh freshness, maintenance review and next date changed; same QA, original realrollback/commit1/postcheck0/protected postimage and actual three-language content/boundary acceptance. Cached Duck bundled-plan FAQ gap explicitly preserved; no repeat intake/publication.",
+        "latestMaintenanceArtifact": ".local/gsc/operations/daily-scheduled-delivery-2026-12-27.json",
+        "latestMaintenanceCommit": "6a0185e15501eff874006869e18d02348806c98c",
+        "latestMaintenancePatchSha256": "8ce4a4b61b754401583feeead1797773c633c73b8b397f417492819d789309a9",
+        "currentReviewAction": "Current pricing shows custom Enterprise. Pro trial eligibility unconfirmed, removed the trial promise in all locales. Verified connector approval and usage costs.",
         "toolId": "9e1d9c9c-f26e-4f98-a28e-f3547bbac2f2",
         "candidateId": "03cca389-cce1-43bc-ad1f-84e41a2e6047",
         "artifact": "docs/DAILY_GUMLOOP_DELIVERY_AND_CATCHUP_2026-11-12_CN.md",
-        "nextAction": "Same Tool actual due factsDec27 or new material exception; preserve monitor/noindex and original rights.",
+        "nextAction": "Review the existing Tool on 2027-01-03. No index change.",
         "latestMaintenanceWrites": 1,
         "latestMaintenanceStatus": "production_verified",
-        "latestMaintenanceAcceptanceCompletedOn": "2026-12-13",
-        "latestMaintenanceAcceptedAt": "2026-12-20T09:26:28.840888+00:00",
-        "latestMaintenanceDeploymentId": "dpl_6umT3fwt9dPp7ghBfZRgNxx4xuJN",
-        "currentContentCommit": "0f65bfd1b68d139b442da284a967e277bef3ec5a",
-        "currentDeployment": "dpl_6umT3fwt9dPp7ghBfZRgNxx4xuJN",
-        "latestMaintenanceManifestSha256": "c55f41a1c22f5554a7a1dc5946b8d27dcc899432021be5e0f1fe282a4e2bb2b7"
+        "latestMaintenanceAcceptanceCompletedOn": "2026-12-27",
+        "latestMaintenanceAcceptedAt": "2026-12-27T09:18:14.069Z",
+        "latestMaintenanceDeploymentId": "dpl_BH8h5mP3tY4oUMzKDgkwJPm8fu7T",
+        "currentContentCommit": "6a0185e15501eff874006869e18d02348806c98c",
+        "currentDeployment": "dpl_BH8h5mP3tY4oUMzKDgkwJPm8fu7T",
+        "latestMaintenanceExpectedRowSha256": "a992fc861139fd7abab4dde1c24c7b4a381add53a9800d0807dbf840b7746215"
       },
       {
         "id": "make-freshness-catch-up",
@@ -1703,9 +1790,9 @@
         "commit": "4b8f3fedca68b7ba34e9f2aa74c2b8ee6d4467fe",
         "monitorPublishedOn": "2026-11-12",
         "releasedOn": null,
-        "nextReviewDate": "2026-12-26",
-        "lastReviewedOn": "2026-12-19",
-        "latestMaintenanceCompletedOn": "2026-12-20",
+        "nextReviewDate": "2027-01-03",
+        "lastReviewedOn": "2026-12-27",
+        "latestMaintenanceCompletedOn": "2026-12-27",
         "latestMaintenanceProductionWrites": 1,
         "ownerAutomation": "ai-best-tool-cluster",
         "productionUrls": [
@@ -1713,19 +1800,20 @@
           "https://aibesttool.com/cn/ai/activepieces",
           "https://aibesttool.com/tw/ai/activepieces"
         ],
-        "latestMaintenanceArtifact": ".local/gsc/operations/daily-delivery-2026-12-19.json",
-        "latestMaintenanceCommit": "aba33ba5d3ecd388ca195d9dea7531b91d27098e",
-        "currentReviewAction": "Dec19 actual official fee/limit review preserved correct full multilingual body and original Claim dates; scoped freshness/maintenance/date only. Same independent QA, original realrollback/commit1/postcheck0/protected postimage and once EN/CN/TW full-content/boundary acceptance. Actual acceptance Shanghai Dec20; next same Tool factsDec26.",
+        "latestMaintenanceArtifact": ".local/gsc/operations/daily-scheduled-delivery-2026-12-27.json",
+        "latestMaintenanceCommit": "6a0185e15501eff874006869e18d02348806c98c",
+        "currentReviewAction": "Checked Free reset, self-hosting and BYOK costs. API eligibility remains operation-specific. No account tests.",
         "toolId": "7d89de9d-8281-4b93-bff7-0d1bf299388e",
         "candidateId": "5692e4a0-fbd9-4b08-bca3-13eb1e11e0d0",
         "artifact": "docs/MANUAL_TOOL_CREATION_ACCEPTANCE_2026-11-12_CN.md",
-        "nextAction": "Only actual due factsDec26 or a real new exception; preserve monitor/noindex, no repeat intake/publication.",
-        "currentContentCommit": "aba33ba5d3ecd388ca195d9dea7531b91d27098e",
-        "currentDeployment": "dpl_9iWm9Lpt2xbp8ER5CaDqAikXxiwv",
-        "latestMaintenanceAcceptedAt": "2026-12-19T16:19:29.338303+00:00",
-        "latestMaintenanceDeploymentId": "dpl_9iWm9Lpt2xbp8ER5CaDqAikXxiwv",
-        "latestMaintenanceExpectedRowSha256": "15bae75eca5358ded889527c3b82a1c6b208fb8c315f7d6639baf40ca6b31afe",
-        "latestMaintenanceManifestSha256": "9dc10b21b6ed49ee0cb552a48871cec0431bb04dd0431d5220c292ac552c20c2"
+        "nextAction": "Review the existing Tool on 2027-01-03. No index change.",
+        "currentContentCommit": "6a0185e15501eff874006869e18d02348806c98c",
+        "currentDeployment": "dpl_BH8h5mP3tY4oUMzKDgkwJPm8fu7T",
+        "latestMaintenanceAcceptedAt": "2026-12-27T09:18:14.069Z",
+        "latestMaintenanceDeploymentId": "dpl_BH8h5mP3tY4oUMzKDgkwJPm8fu7T",
+        "latestMaintenanceExpectedRowSha256": "88d3ca30a655ee2b46a39ed6dd3a09b87257964e9a3590b85f617421d2cc4b72",
+        "latestMaintenanceManifestSha256": "d7eb82ec12750e262d59c2686550d0684017b4bbc711561de26d648be54a8b78",
+        "latestMaintenanceStatus": "production_verified"
       },
       {
         "id": "lindy-freshness-identity",
