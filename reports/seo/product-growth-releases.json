@@ -1173,7 +1173,7 @@
         "completedOn": "2026-11-19",
         "monitorPublishedOn": "2026-11-19",
         "releasedOn": null,
-        "nextReviewDate": "2026-12-17",
+        "nextReviewDate": "2026-12-31",
         "ownerAutomation": "ai-best-tool-cluster",
         "toolId": "6375624c-f221-431f-aad2-eee83cd5aac4",
         "candidateId": "4d8b93f4-8179-426b-a940-d3bc5af7c874",
@@ -1189,20 +1189,27 @@
           "https://aibesttool.com/cn/ai/moxion",
           "https://aibesttool.com/tw/ai/moxion"
         ],
-        "nextAction": "Resume only on verified original external index authorization/precise maintenance scope, real source change or Dec31 source review. Reuse unchanged hold; do not retry daily or block unrelated monitor deliveries.",
-        "lastReviewedOn": "2026-12-17",
-        "maintenanceStatus": "facts_reviewed_write_hold_external_index_authorization",
-        "latestMaintenanceWrites": 0,
+        "nextAction": "Dec 31 source check as scheduled. Keep the existing index authorization investigation separate.",
+        "lastReviewedOn": "2026-12-27",
+        "maintenanceStatus": "facts_production_verified_index_authorization_pending",
+        "latestMaintenanceWrites": 1,
         "verifiedUrls": [
           "https://aibesttool.com/ai/moxion",
           "https://aibesttool.com/cn/ai/moxion",
           "https://aibesttool.com/tw/ai/moxion"
         ],
-        "currentReviewAction": "Dec17 official facts checked and existing accurate body retained. No write: prior external index/sitemap authorization/provenance gap remains unresolved; observed continue_index/sitemap membership is not permission. Original DB next_review_date still Dec17, not renewed.",
+        "currentReviewAction": "User-directed factual maintenance only. Reviewed original sources again. The earlier external index authorization gap remains open. No index change or release.",
         "indexAuthorizationStatus": "pending_external_change_review",
         "indexAuthorizationNote": "Dec06 pre-batch sitemap added EN/CN Moxion and database showed continue_index before the Automation batch. No separate authorization/release entry is available in this chat ledger. Kept independent for owner clarification; ordinary Automation maintenance does not approve or alter Moxion.",
         "factsSourceNextCheck": "2026-12-31",
-        "latestMaintenanceArtifact": ".local/gsc/operations/daily-delivery-2026-12-17.json"
+        "latestMaintenanceArtifact": ".local/gsc/operations/backlog-delivery-2026-12-27.json",
+        "currentContentCommit": "813fc185f73515cefba8cc1e4fcb326139e9fba7",
+        "currentDeployment": "dpl_83K5Bq8GhwMxVGKLvEZNmpbnqiyG",
+        "latestMaintenanceCompletedOn": "2026-12-27",
+        "latestMaintenanceProductionWrites": 1,
+        "latestMaintenanceCommit": "813fc185f73515cefba8cc1e4fcb326139e9fba7",
+        "latestMaintenanceDeploymentId": "dpl_83K5Bq8GhwMxVGKLvEZNmpbnqiyG",
+        "latestMaintenanceAcceptedAt": "2026-12-27T12:41:36.336Z"
       },
       {
         "id": "owner-catalog-rapcraft",
@@ -2102,6 +2109,941 @@
           "Anonymous live page and isolated favorite states. No live account or event writes."
         ],
         "nextAction": "Use existing weekly evidence when available. No new release or collection."
+      },
+      {
+        "id": "gemini-existing-tool-maintenance",
+        "deliveryType": "existing_tool_maintenance",
+        "toolId": "ccddfbaa-b7eb-4192-b9d6-aafc40488719",
+        "trigger": {
+          "kind": "manual_user_request",
+          "requestedOn": "2026-12-27"
+        },
+        "artifact": ".local/gsc/operations/backlog-delivery-2026-12-27.json",
+        "productionWrites": 1,
+        "status": "production_verified",
+        "ownerAutomation": "ai-best-tool-cluster",
+        "currentContentCommit": "813fc185f73515cefba8cc1e4fcb326139e9fba7",
+        "currentDeployment": "dpl_83K5Bq8GhwMxVGKLvEZNmpbnqiyG",
+        "lastReviewedOn": "2026-12-27",
+        "productionUrls": [
+          "https://aibesttool.com/ai/gemini",
+          "https://aibesttool.com/cn/ai/gemini",
+          "https://aibesttool.com/tw/ai/gemini"
+        ],
+        "latestMaintenanceCompletedOn": "2026-12-27",
+        "latestMaintenanceProductionWrites": 1,
+        "latestMaintenanceCommit": "813fc185f73515cefba8cc1e4fcb326139e9fba7",
+        "latestMaintenanceDeploymentId": "dpl_83K5Bq8GhwMxVGKLvEZNmpbnqiyG",
+        "latestMaintenanceAcceptedAt": "2026-12-27T12:41:36.336Z",
+        "latestMaintenanceArtifact": ".local/gsc/operations/backlog-delivery-2026-12-27.json",
+        "nextReviewDate": "2027-01-03",
+        "currentReviewAction": "Corrected personal account History-off retention. Work and school terms remain separate.",
+        "nextAction": "Review the same Tool on 2027-01-03 or on a material change. Preserve the existing index boundary."
+      },
+      {
+        "id": "fastimage-ai-sketch-to-image-existing-tool-maintenance",
+        "deliveryType": "existing_tool_maintenance",
+        "toolId": "c00e172c-5121-4c9e-826d-b7cc40faf559",
+        "trigger": {
+          "kind": "manual_user_request",
+          "requestedOn": "2026-12-27"
+        },
+        "artifact": ".local/gsc/operations/backlog-delivery-2026-12-27.json",
+        "productionWrites": 1,
+        "status": "production_verified",
+        "ownerAutomation": "ai-best-tool-cluster",
+        "currentContentCommit": "813fc185f73515cefba8cc1e4fcb326139e9fba7",
+        "currentDeployment": "dpl_83K5Bq8GhwMxVGKLvEZNmpbnqiyG",
+        "lastReviewedOn": "2026-12-27",
+        "productionUrls": [
+          "https://aibesttool.com/ai/fastimage-ai-sketch-to-image",
+          "https://aibesttool.com/cn/ai/fastimage-ai-sketch-to-image",
+          "https://aibesttool.com/tw/ai/fastimage-ai-sketch-to-image"
+        ],
+        "latestMaintenanceCompletedOn": "2026-12-27",
+        "latestMaintenanceProductionWrites": 1,
+        "latestMaintenanceCommit": "813fc185f73515cefba8cc1e4fcb326139e9fba7",
+        "latestMaintenanceDeploymentId": "dpl_83K5Bq8GhwMxVGKLvEZNmpbnqiyG",
+        "latestMaintenanceAcceptedAt": "2026-12-27T12:41:36.336Z",
+        "latestMaintenanceArtifact": ".local/gsc/operations/backlog-delivery-2026-12-27.json",
+        "nextReviewDate": "2027-01-03",
+        "currentReviewAction": "Sketch workflow reverified. Trial terms and zero-price cards do not establish ongoing quotas, actual costs or commercial clearance. Prior guide unavailable. Monitor unchanged.",
+        "nextAction": "Review the same Tool on 2027-01-03 or on a material change. Preserve the existing index boundary."
+      },
+      {
+        "id": "openrouter-existing-tool-maintenance",
+        "deliveryType": "existing_tool_maintenance",
+        "toolId": "f77fb817-e8dc-4c22-b7cd-8edc2e5b0a5e",
+        "trigger": {
+          "kind": "manual_user_request",
+          "requestedOn": "2026-12-27"
+        },
+        "artifact": ".local/gsc/operations/backlog-delivery-2026-12-27.json",
+        "productionWrites": 1,
+        "status": "production_verified",
+        "ownerAutomation": "ai-best-tool-cluster",
+        "currentContentCommit": "813fc185f73515cefba8cc1e4fcb326139e9fba7",
+        "currentDeployment": "dpl_83K5Bq8GhwMxVGKLvEZNmpbnqiyG",
+        "lastReviewedOn": "2026-12-27",
+        "productionUrls": [
+          "https://aibesttool.com/ai/openrouter",
+          "https://aibesttool.com/cn/ai/openrouter",
+          "https://aibesttool.com/tw/ai/openrouter"
+        ],
+        "latestMaintenanceCompletedOn": "2026-12-27",
+        "latestMaintenanceProductionWrites": 1,
+        "latestMaintenanceCommit": "813fc185f73515cefba8cc1e4fcb326139e9fba7",
+        "latestMaintenanceDeploymentId": "dpl_83K5Bq8GhwMxVGKLvEZNmpbnqiyG",
+        "latestMaintenanceAcceptedAt": "2026-12-27T12:41:36.336Z",
+        "latestMaintenanceArtifact": ".local/gsc/operations/backlog-delivery-2026-12-27.json",
+        "nextReviewDate": "2027-01-03",
+        "currentReviewAction": "Separated credit purchase fees by plan, BYOK limits and data handling.",
+        "nextAction": "Review the same Tool on 2027-01-03 or on a material change. Preserve the existing index boundary."
+      },
+      {
+        "id": "replit-existing-tool-maintenance",
+        "deliveryType": "existing_tool_maintenance",
+        "toolId": "b14c8fe0-3dc5-47ed-8dd8-9d16c9892f85",
+        "trigger": {
+          "kind": "manual_user_request",
+          "requestedOn": "2026-12-27"
+        },
+        "artifact": ".local/gsc/operations/backlog-delivery-2026-12-27.json",
+        "productionWrites": 1,
+        "status": "production_verified",
+        "ownerAutomation": "ai-best-tool-cluster",
+        "currentContentCommit": "813fc185f73515cefba8cc1e4fcb326139e9fba7",
+        "currentDeployment": "dpl_83K5Bq8GhwMxVGKLvEZNmpbnqiyG",
+        "lastReviewedOn": "2026-12-27",
+        "productionUrls": [
+          "https://aibesttool.com/ai/replit",
+          "https://aibesttool.com/cn/ai/replit",
+          "https://aibesttool.com/tw/ai/replit"
+        ],
+        "latestMaintenanceCompletedOn": "2026-12-27",
+        "latestMaintenanceProductionWrites": 1,
+        "latestMaintenanceCommit": "813fc185f73515cefba8cc1e4fcb326139e9fba7",
+        "latestMaintenanceDeploymentId": "dpl_83K5Bq8GhwMxVGKLvEZNmpbnqiyG",
+        "latestMaintenanceAcceptedAt": "2026-12-27T12:41:36.336Z",
+        "latestMaintenanceArtifact": ".local/gsc/operations/backlog-delivery-2026-12-27.json",
+        "nextReviewDate": "2027-01-03",
+        "currentReviewAction": "Corrected Starter eligibility for new builders and usage boundaries.",
+        "nextAction": "Review the same Tool on 2027-01-03 or on a material change. Preserve the existing index boundary."
+      },
+      {
+        "id": "v0-by-vercel-existing-tool-maintenance",
+        "deliveryType": "existing_tool_maintenance",
+        "toolId": "2d598569-ba06-4f65-966b-dde8df1161cc",
+        "trigger": {
+          "kind": "manual_user_request",
+          "requestedOn": "2026-12-27"
+        },
+        "artifact": ".local/gsc/operations/backlog-delivery-2026-12-27.json",
+        "productionWrites": 1,
+        "status": "production_verified",
+        "ownerAutomation": "ai-best-tool-cluster",
+        "currentContentCommit": "813fc185f73515cefba8cc1e4fcb326139e9fba7",
+        "currentDeployment": "dpl_83K5Bq8GhwMxVGKLvEZNmpbnqiyG",
+        "lastReviewedOn": "2026-12-27",
+        "productionUrls": [
+          "https://aibesttool.com/ai/v0-by-vercel",
+          "https://aibesttool.com/cn/ai/v0-by-vercel",
+          "https://aibesttool.com/tw/ai/v0-by-vercel"
+        ],
+        "latestMaintenanceCompletedOn": "2026-12-27",
+        "latestMaintenanceProductionWrites": 1,
+        "latestMaintenanceCommit": "813fc185f73515cefba8cc1e4fcb326139e9fba7",
+        "latestMaintenanceDeploymentId": "dpl_83K5Bq8GhwMxVGKLvEZNmpbnqiyG",
+        "latestMaintenanceAcceptedAt": "2026-12-27T12:41:36.336Z",
+        "latestMaintenanceArtifact": ".local/gsc/operations/backlog-delivery-2026-12-27.json",
+        "nextReviewDate": "2027-01-03",
+        "currentReviewAction": "Rechecked entry and usage terms. Check account-specific limits before purchase.",
+        "nextAction": "Review the same Tool on 2027-01-03 or on a material change. Preserve the existing index boundary."
+      },
+      {
+        "id": "glean-existing-tool-maintenance",
+        "deliveryType": "existing_tool_maintenance",
+        "toolId": "fd861409-8228-4deb-9802-a9f807d66256",
+        "trigger": {
+          "kind": "manual_user_request",
+          "requestedOn": "2026-12-27"
+        },
+        "artifact": ".local/gsc/operations/backlog-delivery-2026-12-27.json",
+        "productionWrites": 1,
+        "status": "production_verified",
+        "ownerAutomation": "ai-best-tool-cluster",
+        "currentContentCommit": "813fc185f73515cefba8cc1e4fcb326139e9fba7",
+        "currentDeployment": "dpl_83K5Bq8GhwMxVGKLvEZNmpbnqiyG",
+        "lastReviewedOn": "2026-12-27",
+        "productionUrls": [
+          "https://aibesttool.com/ai/glean",
+          "https://aibesttool.com/cn/ai/glean",
+          "https://aibesttool.com/tw/ai/glean"
+        ],
+        "latestMaintenanceCompletedOn": "2026-12-27",
+        "latestMaintenanceProductionWrites": 1,
+        "latestMaintenanceCommit": "813fc185f73515cefba8cc1e4fcb326139e9fba7",
+        "latestMaintenanceDeploymentId": "dpl_83K5Bq8GhwMxVGKLvEZNmpbnqiyG",
+        "latestMaintenanceAcceptedAt": "2026-12-27T12:41:36.336Z",
+        "latestMaintenanceArtifact": ".local/gsc/operations/backlog-delivery-2026-12-27.json",
+        "nextReviewDate": "2027-01-03",
+        "currentReviewAction": "Rechecked enterprise search, connectors and permissions. No private quote assumed.",
+        "nextAction": "Review the same Tool on 2027-01-03 or on a material change. Preserve the existing index boundary."
+      },
+      {
+        "id": "grammarly-existing-tool-maintenance",
+        "deliveryType": "existing_tool_maintenance",
+        "toolId": "4d0bbf38-6b7e-4c44-8e25-9fe73f60bb18",
+        "trigger": {
+          "kind": "manual_user_request",
+          "requestedOn": "2026-12-27"
+        },
+        "artifact": ".local/gsc/operations/backlog-delivery-2026-12-27.json",
+        "productionWrites": 1,
+        "status": "production_verified",
+        "ownerAutomation": "ai-best-tool-cluster",
+        "currentContentCommit": "813fc185f73515cefba8cc1e4fcb326139e9fba7",
+        "currentDeployment": "dpl_83K5Bq8GhwMxVGKLvEZNmpbnqiyG",
+        "lastReviewedOn": "2026-12-27",
+        "productionUrls": [
+          "https://aibesttool.com/ai/grammarly",
+          "https://aibesttool.com/cn/ai/grammarly",
+          "https://aibesttool.com/tw/ai/grammarly"
+        ],
+        "latestMaintenanceCompletedOn": "2026-12-27",
+        "latestMaintenanceProductionWrites": 1,
+        "latestMaintenanceCommit": "813fc185f73515cefba8cc1e4fcb326139e9fba7",
+        "latestMaintenanceDeploymentId": "dpl_83K5Bq8GhwMxVGKLvEZNmpbnqiyG",
+        "latestMaintenanceAcceptedAt": "2026-12-27T12:41:36.336Z",
+        "latestMaintenanceArtifact": ".local/gsc/operations/backlog-delivery-2026-12-27.json",
+        "nextReviewDate": "2027-01-03",
+        "currentReviewAction": "Updated billing periods, trial eligibility and document retention terms.",
+        "nextAction": "Review the same Tool on 2027-01-03 or on a material change. Preserve the existing index boundary."
+      },
+      {
+        "id": "jasper-existing-tool-maintenance",
+        "deliveryType": "existing_tool_maintenance",
+        "toolId": "5a0c7e91-9a5c-4f84-923a-d8345edaa918",
+        "trigger": {
+          "kind": "manual_user_request",
+          "requestedOn": "2026-12-27"
+        },
+        "artifact": ".local/gsc/operations/backlog-delivery-2026-12-27.json",
+        "productionWrites": 1,
+        "status": "production_verified",
+        "ownerAutomation": "ai-best-tool-cluster",
+        "currentContentCommit": "813fc185f73515cefba8cc1e4fcb326139e9fba7",
+        "currentDeployment": "dpl_83K5Bq8GhwMxVGKLvEZNmpbnqiyG",
+        "lastReviewedOn": "2026-12-27",
+        "productionUrls": [
+          "https://aibesttool.com/ai/jasper",
+          "https://aibesttool.com/cn/ai/jasper",
+          "https://aibesttool.com/tw/ai/jasper"
+        ],
+        "latestMaintenanceCompletedOn": "2026-12-27",
+        "latestMaintenanceProductionWrites": 1,
+        "latestMaintenanceCommit": "813fc185f73515cefba8cc1e4fcb326139e9fba7",
+        "latestMaintenanceDeploymentId": "dpl_83K5Bq8GhwMxVGKLvEZNmpbnqiyG",
+        "latestMaintenanceAcceptedAt": "2026-12-27T12:41:36.336Z",
+        "latestMaintenanceArtifact": ".local/gsc/operations/backlog-delivery-2026-12-27.json",
+        "nextReviewDate": "2027-01-03",
+        "currentReviewAction": "Rechecked per-seat monthly and annual billing. No checkout test.",
+        "nextAction": "Review the same Tool on 2027-01-03 or on a material change. Preserve the existing index boundary."
+      },
+      {
+        "id": "notion-existing-tool-maintenance",
+        "deliveryType": "existing_tool_maintenance",
+        "toolId": "fffb8714-bf45-4e61-bbee-fde1c6f97fd8",
+        "trigger": {
+          "kind": "manual_user_request",
+          "requestedOn": "2026-12-27"
+        },
+        "artifact": ".local/gsc/operations/backlog-delivery-2026-12-27.json",
+        "productionWrites": 1,
+        "status": "production_verified",
+        "ownerAutomation": "ai-best-tool-cluster",
+        "currentContentCommit": "813fc185f73515cefba8cc1e4fcb326139e9fba7",
+        "currentDeployment": "dpl_83K5Bq8GhwMxVGKLvEZNmpbnqiyG",
+        "lastReviewedOn": "2026-12-27",
+        "productionUrls": [
+          "https://aibesttool.com/ai/notion",
+          "https://aibesttool.com/cn/ai/notion",
+          "https://aibesttool.com/tw/ai/notion"
+        ],
+        "latestMaintenanceCompletedOn": "2026-12-27",
+        "latestMaintenanceProductionWrites": 1,
+        "latestMaintenanceCommit": "813fc185f73515cefba8cc1e4fcb326139e9fba7",
+        "latestMaintenanceDeploymentId": "dpl_83K5Bq8GhwMxVGKLvEZNmpbnqiyG",
+        "latestMaintenanceAcceptedAt": "2026-12-27T12:41:36.336Z",
+        "latestMaintenanceArtifact": ".local/gsc/operations/backlog-delivery-2026-12-27.json",
+        "nextReviewDate": "2027-01-03",
+        "currentReviewAction": "Rechecked AI access by plan and limited trial terms.",
+        "nextAction": "Review the same Tool on 2027-01-03 or on a material change. Preserve the existing index boundary."
+      },
+      {
+        "id": "scispace-existing-tool-maintenance",
+        "deliveryType": "existing_tool_maintenance",
+        "toolId": "ec03d7b2-e6c7-44f0-9ae2-9ac23f156f16",
+        "trigger": {
+          "kind": "manual_user_request",
+          "requestedOn": "2026-12-27"
+        },
+        "artifact": ".local/gsc/operations/backlog-delivery-2026-12-27.json",
+        "productionWrites": 1,
+        "status": "production_verified",
+        "ownerAutomation": "ai-best-tool-cluster",
+        "currentContentCommit": "813fc185f73515cefba8cc1e4fcb326139e9fba7",
+        "currentDeployment": "dpl_83K5Bq8GhwMxVGKLvEZNmpbnqiyG",
+        "lastReviewedOn": "2026-12-27",
+        "productionUrls": [
+          "https://aibesttool.com/ai/scispace",
+          "https://aibesttool.com/cn/ai/scispace",
+          "https://aibesttool.com/tw/ai/scispace"
+        ],
+        "latestMaintenanceCompletedOn": "2026-12-27",
+        "latestMaintenanceProductionWrites": 1,
+        "latestMaintenanceCommit": "813fc185f73515cefba8cc1e4fcb326139e9fba7",
+        "latestMaintenanceDeploymentId": "dpl_83K5Bq8GhwMxVGKLvEZNmpbnqiyG",
+        "latestMaintenanceAcceptedAt": "2026-12-27T12:41:36.336Z",
+        "latestMaintenanceArtifact": ".local/gsc/operations/backlog-delivery-2026-12-27.json",
+        "nextReviewDate": "2027-01-03",
+        "currentReviewAction": "Search scope rechecked using public evidence. Current account pricing remains unverified.",
+        "nextAction": "Review the same Tool on 2027-01-03 or on a material change. Preserve the existing index boundary."
+      },
+      {
+        "id": "fireflies-existing-tool-maintenance",
+        "deliveryType": "existing_tool_maintenance",
+        "toolId": "57b270b9-78cf-41f8-8b74-dec46400cd65",
+        "trigger": {
+          "kind": "manual_user_request",
+          "requestedOn": "2026-12-27"
+        },
+        "artifact": ".local/gsc/operations/backlog-delivery-2026-12-27.json",
+        "productionWrites": 1,
+        "status": "production_verified",
+        "ownerAutomation": "ai-best-tool-cluster",
+        "currentContentCommit": "813fc185f73515cefba8cc1e4fcb326139e9fba7",
+        "currentDeployment": "dpl_83K5Bq8GhwMxVGKLvEZNmpbnqiyG",
+        "lastReviewedOn": "2026-12-27",
+        "productionUrls": [
+          "https://aibesttool.com/ai/fireflies",
+          "https://aibesttool.com/cn/ai/fireflies",
+          "https://aibesttool.com/tw/ai/fireflies"
+        ],
+        "latestMaintenanceCompletedOn": "2026-12-27",
+        "latestMaintenanceProductionWrites": 1,
+        "latestMaintenanceCommit": "813fc185f73515cefba8cc1e4fcb326139e9fba7",
+        "latestMaintenanceDeploymentId": "dpl_83K5Bq8GhwMxVGKLvEZNmpbnqiyG",
+        "latestMaintenanceAcceptedAt": "2026-12-27T12:41:36.336Z",
+        "latestMaintenanceArtifact": ".local/gsc/operations/backlog-delivery-2026-12-27.json",
+        "nextReviewDate": "2027-01-03",
+        "currentReviewAction": "Corrected team storage, per-seat billing and additional usage terms.",
+        "nextAction": "Review the same Tool on 2027-01-03 or on a material change. Preserve the existing index boundary."
+      },
+      {
+        "id": "otter-ai-existing-tool-maintenance",
+        "deliveryType": "existing_tool_maintenance",
+        "toolId": "b8d6a9bd-d9cd-4690-b801-15b1c1fe0a49",
+        "trigger": {
+          "kind": "manual_user_request",
+          "requestedOn": "2026-12-27"
+        },
+        "artifact": ".local/gsc/operations/backlog-delivery-2026-12-27.json",
+        "productionWrites": 1,
+        "status": "production_verified",
+        "ownerAutomation": "ai-best-tool-cluster",
+        "currentContentCommit": "813fc185f73515cefba8cc1e4fcb326139e9fba7",
+        "currentDeployment": "dpl_83K5Bq8GhwMxVGKLvEZNmpbnqiyG",
+        "lastReviewedOn": "2026-12-27",
+        "productionUrls": [
+          "https://aibesttool.com/ai/otter-ai",
+          "https://aibesttool.com/cn/ai/otter-ai",
+          "https://aibesttool.com/tw/ai/otter-ai"
+        ],
+        "latestMaintenanceCompletedOn": "2026-12-27",
+        "latestMaintenanceProductionWrites": 1,
+        "latestMaintenanceCommit": "813fc185f73515cefba8cc1e4fcb326139e9fba7",
+        "latestMaintenanceDeploymentId": "dpl_83K5Bq8GhwMxVGKLvEZNmpbnqiyG",
+        "latestMaintenanceAcceptedAt": "2026-12-27T12:41:36.336Z",
+        "latestMaintenanceArtifact": ".local/gsc/operations/backlog-delivery-2026-12-27.json",
+        "nextReviewDate": "2027-01-03",
+        "currentReviewAction": "Removed stale promotion language and rechecked per-seat terms and usage limits.",
+        "nextAction": "Review the same Tool on 2027-01-03 or on a material change. Preserve the existing index boundary."
+      },
+      {
+        "id": "descript-existing-tool-maintenance",
+        "deliveryType": "existing_tool_maintenance",
+        "toolId": "a8c41d20-6b48-4f75-9f17-7e34c84619d2",
+        "trigger": {
+          "kind": "manual_user_request",
+          "requestedOn": "2026-12-27"
+        },
+        "artifact": ".local/gsc/operations/backlog-delivery-2026-12-27.json",
+        "productionWrites": 1,
+        "status": "production_verified",
+        "ownerAutomation": "ai-best-tool-cluster",
+        "currentContentCommit": "813fc185f73515cefba8cc1e4fcb326139e9fba7",
+        "currentDeployment": "dpl_83K5Bq8GhwMxVGKLvEZNmpbnqiyG",
+        "lastReviewedOn": "2026-12-27",
+        "productionUrls": [
+          "https://aibesttool.com/ai/descript",
+          "https://aibesttool.com/cn/ai/descript",
+          "https://aibesttool.com/tw/ai/descript"
+        ],
+        "latestMaintenanceCompletedOn": "2026-12-27",
+        "latestMaintenanceProductionWrites": 1,
+        "latestMaintenanceCommit": "813fc185f73515cefba8cc1e4fcb326139e9fba7",
+        "latestMaintenanceDeploymentId": "dpl_83K5Bq8GhwMxVGKLvEZNmpbnqiyG",
+        "latestMaintenanceAcceptedAt": "2026-12-27T12:41:36.336Z",
+        "latestMaintenanceArtifact": ".local/gsc/operations/backlog-delivery-2026-12-27.json",
+        "nextReviewDate": "2027-01-03",
+        "currentReviewAction": "Retained Free media hours and the one-time AI credit grant. Account usage was not tested.",
+        "nextAction": "Review the same Tool on 2027-01-03 or on a material change. Preserve the existing index boundary."
+      },
+      {
+        "id": "elevenlabs-existing-tool-maintenance",
+        "deliveryType": "existing_tool_maintenance",
+        "toolId": "d7b63bf2-63c8-4015-b59d-2f627450813f",
+        "trigger": {
+          "kind": "manual_user_request",
+          "requestedOn": "2026-12-27"
+        },
+        "artifact": ".local/gsc/operations/backlog-delivery-2026-12-27.json",
+        "productionWrites": 1,
+        "status": "production_verified",
+        "ownerAutomation": "ai-best-tool-cluster",
+        "currentContentCommit": "813fc185f73515cefba8cc1e4fcb326139e9fba7",
+        "currentDeployment": "dpl_83K5Bq8GhwMxVGKLvEZNmpbnqiyG",
+        "lastReviewedOn": "2026-12-27",
+        "productionUrls": [
+          "https://aibesttool.com/ai/elevenlabs",
+          "https://aibesttool.com/cn/ai/elevenlabs",
+          "https://aibesttool.com/tw/ai/elevenlabs"
+        ],
+        "latestMaintenanceCompletedOn": "2026-12-27",
+        "latestMaintenanceProductionWrites": 1,
+        "latestMaintenanceCommit": "813fc185f73515cefba8cc1e4fcb326139e9fba7",
+        "latestMaintenanceDeploymentId": "dpl_83K5Bq8GhwMxVGKLvEZNmpbnqiyG",
+        "latestMaintenanceAcceptedAt": "2026-12-27T12:41:36.336Z",
+        "latestMaintenanceArtifact": ".local/gsc/operations/backlog-delivery-2026-12-27.json",
+        "nextReviewDate": "2027-01-03",
+        "currentReviewAction": "Clarified ElevenCreative, ElevenAgents and API usage terms. No cloning or output test.",
+        "nextAction": "Review the same Tool on 2027-01-03 or on a material change. Preserve the existing index boundary."
+      },
+      {
+        "id": "heygen-existing-tool-maintenance",
+        "deliveryType": "existing_tool_maintenance",
+        "toolId": "4f26ce1c-08fd-4f99-97c9-21864c35bf94",
+        "trigger": {
+          "kind": "manual_user_request",
+          "requestedOn": "2026-12-27"
+        },
+        "artifact": ".local/gsc/operations/backlog-delivery-2026-12-27.json",
+        "productionWrites": 1,
+        "status": "production_verified",
+        "ownerAutomation": "ai-best-tool-cluster",
+        "currentContentCommit": "813fc185f73515cefba8cc1e4fcb326139e9fba7",
+        "currentDeployment": "dpl_83K5Bq8GhwMxVGKLvEZNmpbnqiyG",
+        "lastReviewedOn": "2026-12-27",
+        "productionUrls": [
+          "https://aibesttool.com/ai/heygen",
+          "https://aibesttool.com/cn/ai/heygen",
+          "https://aibesttool.com/tw/ai/heygen"
+        ],
+        "latestMaintenanceCompletedOn": "2026-12-27",
+        "latestMaintenanceProductionWrites": 1,
+        "latestMaintenanceCommit": "813fc185f73515cefba8cc1e4fcb326139e9fba7",
+        "latestMaintenanceDeploymentId": "dpl_83K5Bq8GhwMxVGKLvEZNmpbnqiyG",
+        "latestMaintenanceAcceptedAt": "2026-12-27T12:41:36.336Z",
+        "latestMaintenanceArtifact": ".local/gsc/operations/backlog-delivery-2026-12-27.json",
+        "nextReviewDate": "2027-01-03",
+        "currentReviewAction": "Rechecked video duration and plan credits. No generation or checkout test.",
+        "nextAction": "Review the same Tool on 2027-01-03 or on a material change. Preserve the existing index boundary."
+      },
+      {
+        "id": "midjourney-existing-tool-maintenance",
+        "deliveryType": "existing_tool_maintenance",
+        "toolId": "f008c10a-7f0d-4b21-827e-724b305c1b73",
+        "trigger": {
+          "kind": "manual_user_request",
+          "requestedOn": "2026-12-27"
+        },
+        "artifact": ".local/gsc/operations/backlog-delivery-2026-12-27.json",
+        "productionWrites": 1,
+        "status": "production_verified",
+        "ownerAutomation": "ai-best-tool-cluster",
+        "currentContentCommit": "813fc185f73515cefba8cc1e4fcb326139e9fba7",
+        "currentDeployment": "dpl_83K5Bq8GhwMxVGKLvEZNmpbnqiyG",
+        "lastReviewedOn": "2026-12-27",
+        "productionUrls": [
+          "https://aibesttool.com/ai/midjourney",
+          "https://aibesttool.com/cn/ai/midjourney",
+          "https://aibesttool.com/tw/ai/midjourney"
+        ],
+        "latestMaintenanceCompletedOn": "2026-12-27",
+        "latestMaintenanceProductionWrites": 1,
+        "latestMaintenanceCommit": "813fc185f73515cefba8cc1e4fcb326139e9fba7",
+        "latestMaintenanceDeploymentId": "dpl_83K5Bq8GhwMxVGKLvEZNmpbnqiyG",
+        "latestMaintenanceAcceptedAt": "2026-12-27T12:41:36.336Z",
+        "latestMaintenanceArtifact": ".local/gsc/operations/backlog-delivery-2026-12-27.json",
+        "nextReviewDate": "2027-01-03",
+        "currentReviewAction": "Updated V9 and Editor limitations. No rendering test.",
+        "nextAction": "Review the same Tool on 2027-01-03 or on a material change. Preserve the existing index boundary."
+      },
+      {
+        "id": "character_ai-existing-tool-maintenance",
+        "deliveryType": "existing_tool_maintenance",
+        "toolId": "48256626-68c0-4cbc-a120-126f5ca03179",
+        "trigger": {
+          "kind": "manual_user_request",
+          "requestedOn": "2026-12-27"
+        },
+        "artifact": ".local/gsc/operations/backlog-delivery-2026-12-27.json",
+        "productionWrites": 1,
+        "status": "production_verified",
+        "ownerAutomation": "ai-best-tool-cluster",
+        "currentContentCommit": "813fc185f73515cefba8cc1e4fcb326139e9fba7",
+        "currentDeployment": "dpl_83K5Bq8GhwMxVGKLvEZNmpbnqiyG",
+        "lastReviewedOn": "2026-12-27",
+        "productionUrls": [
+          "https://aibesttool.com/ai/character_ai",
+          "https://aibesttool.com/cn/ai/character_ai",
+          "https://aibesttool.com/tw/ai/character_ai"
+        ],
+        "latestMaintenanceCompletedOn": "2026-12-27",
+        "latestMaintenanceProductionWrites": 1,
+        "latestMaintenanceCommit": "813fc185f73515cefba8cc1e4fcb326139e9fba7",
+        "latestMaintenanceDeploymentId": "dpl_83K5Bq8GhwMxVGKLvEZNmpbnqiyG",
+        "latestMaintenanceAcceptedAt": "2026-12-27T12:41:36.336Z",
+        "latestMaintenanceArtifact": ".local/gsc/operations/backlog-delivery-2026-12-27.json",
+        "nextReviewDate": "2027-01-03",
+        "currentReviewAction": "Rechecked the free tier and Reading Mode age restrictions. The support FAQ was available as an indexed official excerpt only.",
+        "nextAction": "Review the same Tool on 2027-01-03 or on a material change. Preserve the existing index boundary."
+      },
+      {
+        "id": "deepl-existing-tool-maintenance",
+        "deliveryType": "existing_tool_maintenance",
+        "toolId": "344e9732-ef03-4c23-993d-a35a65f4d41b",
+        "trigger": {
+          "kind": "manual_user_request",
+          "requestedOn": "2026-12-27"
+        },
+        "artifact": ".local/gsc/operations/backlog-delivery-2026-12-27.json",
+        "productionWrites": 1,
+        "status": "production_verified",
+        "ownerAutomation": "ai-best-tool-cluster",
+        "currentContentCommit": "813fc185f73515cefba8cc1e4fcb326139e9fba7",
+        "currentDeployment": "dpl_83K5Bq8GhwMxVGKLvEZNmpbnqiyG",
+        "lastReviewedOn": "2026-12-27",
+        "productionUrls": [
+          "https://aibesttool.com/ai/deepl",
+          "https://aibesttool.com/cn/ai/deepl",
+          "https://aibesttool.com/tw/ai/deepl"
+        ],
+        "latestMaintenanceCompletedOn": "2026-12-27",
+        "latestMaintenanceProductionWrites": 1,
+        "latestMaintenanceCommit": "813fc185f73515cefba8cc1e4fcb326139e9fba7",
+        "latestMaintenanceDeploymentId": "dpl_83K5Bq8GhwMxVGKLvEZNmpbnqiyG",
+        "latestMaintenanceAcceptedAt": "2026-12-27T12:41:36.336Z",
+        "latestMaintenanceArtifact": ".local/gsc/operations/backlog-delivery-2026-12-27.json",
+        "nextReviewDate": "2027-01-03",
+        "currentReviewAction": "Rechecked Translator, Write and API plan boundaries. Account limits can vary by plan.",
+        "nextAction": "Review the same Tool on 2027-01-03 or on a material change. Preserve the existing index boundary."
+      },
+      {
+        "id": "fathom-existing-tool-maintenance",
+        "deliveryType": "existing_tool_maintenance",
+        "toolId": "7ae4bbb2-847f-45cc-9294-e96663fa02a3",
+        "trigger": {
+          "kind": "manual_user_request",
+          "requestedOn": "2026-12-27"
+        },
+        "artifact": ".local/gsc/operations/backlog-delivery-2026-12-27.json",
+        "productionWrites": 1,
+        "status": "production_verified",
+        "ownerAutomation": "ai-best-tool-cluster",
+        "currentContentCommit": "813fc185f73515cefba8cc1e4fcb326139e9fba7",
+        "currentDeployment": "dpl_83K5Bq8GhwMxVGKLvEZNmpbnqiyG",
+        "lastReviewedOn": "2026-12-27",
+        "productionUrls": [
+          "https://aibesttool.com/ai/fathom",
+          "https://aibesttool.com/cn/ai/fathom",
+          "https://aibesttool.com/tw/ai/fathom"
+        ],
+        "latestMaintenanceCompletedOn": "2026-12-27",
+        "latestMaintenanceProductionWrites": 1,
+        "latestMaintenanceCommit": "813fc185f73515cefba8cc1e4fcb326139e9fba7",
+        "latestMaintenanceDeploymentId": "dpl_83K5Bq8GhwMxVGKLvEZNmpbnqiyG",
+        "latestMaintenanceAcceptedAt": "2026-12-27T12:41:36.336Z",
+        "latestMaintenanceArtifact": ".local/gsc/operations/backlog-delivery-2026-12-27.json",
+        "nextReviewDate": "2027-01-03",
+        "currentReviewAction": "Corrected advanced AI limits, desktop capture eligibility and participant notices. No live meeting tested.",
+        "nextAction": "Review the same Tool on 2027-01-03 or on a material change. Preserve the existing index boundary."
+      },
+      {
+        "id": "emdash-existing-tool-maintenance",
+        "deliveryType": "existing_tool_maintenance",
+        "toolId": "6f62a262-3cb3-4201-9127-b1c4eda6438f",
+        "trigger": {
+          "kind": "manual_user_request",
+          "requestedOn": "2026-12-27"
+        },
+        "artifact": ".local/gsc/operations/backlog-delivery-2026-12-27.json",
+        "productionWrites": 1,
+        "status": "production_verified",
+        "ownerAutomation": "ai-best-tool-cluster",
+        "currentContentCommit": "813fc185f73515cefba8cc1e4fcb326139e9fba7",
+        "currentDeployment": "dpl_83K5Bq8GhwMxVGKLvEZNmpbnqiyG",
+        "lastReviewedOn": "2026-12-27",
+        "productionUrls": [
+          "https://aibesttool.com/ai/emdash",
+          "https://aibesttool.com/cn/ai/emdash",
+          "https://aibesttool.com/tw/ai/emdash"
+        ],
+        "latestMaintenanceCompletedOn": "2026-12-27",
+        "latestMaintenanceProductionWrites": 1,
+        "latestMaintenanceCommit": "813fc185f73515cefba8cc1e4fcb326139e9fba7",
+        "latestMaintenanceDeploymentId": "dpl_83K5Bq8GhwMxVGKLvEZNmpbnqiyG",
+        "latestMaintenanceAcceptedAt": "2026-12-27T12:41:36.336Z",
+        "latestMaintenanceArtifact": ".local/gsc/operations/backlog-delivery-2026-12-27.json",
+        "nextReviewDate": "2027-01-03",
+        "currentReviewAction": "Separated the open-source Emdash Classic desktop scope from current product plans.",
+        "nextAction": "Review the same Tool on 2027-01-03 or on a material change. Preserve the existing index boundary."
+      },
+      {
+        "id": "lovable-existing-tool-maintenance",
+        "deliveryType": "existing_tool_maintenance",
+        "toolId": "8fee5c8b-f284-41d4-b691-c099e5bb230b",
+        "trigger": {
+          "kind": "manual_user_request",
+          "requestedOn": "2026-12-27"
+        },
+        "artifact": ".local/gsc/operations/backlog-delivery-2026-12-27.json",
+        "productionWrites": 1,
+        "status": "production_verified",
+        "ownerAutomation": "ai-best-tool-cluster",
+        "currentContentCommit": "813fc185f73515cefba8cc1e4fcb326139e9fba7",
+        "currentDeployment": "dpl_83K5Bq8GhwMxVGKLvEZNmpbnqiyG",
+        "lastReviewedOn": "2026-12-27",
+        "productionUrls": [
+          "https://aibesttool.com/ai/lovable",
+          "https://aibesttool.com/cn/ai/lovable",
+          "https://aibesttool.com/tw/ai/lovable"
+        ],
+        "latestMaintenanceCompletedOn": "2026-12-27",
+        "latestMaintenanceProductionWrites": 1,
+        "latestMaintenanceCommit": "813fc185f73515cefba8cc1e4fcb326139e9fba7",
+        "latestMaintenanceDeploymentId": "dpl_83K5Bq8GhwMxVGKLvEZNmpbnqiyG",
+        "latestMaintenanceAcceptedAt": "2026-12-27T12:41:36.336Z",
+        "latestMaintenanceArtifact": ".local/gsc/operations/backlog-delivery-2026-12-27.json",
+        "nextReviewDate": "2027-01-03",
+        "currentReviewAction": "Clarified shared credits, member limits and usage grants. No workspace billing test.",
+        "nextAction": "Review the same Tool on 2027-01-03 or on a material change. Preserve the existing index boundary."
+      },
+      {
+        "id": "writer-existing-tool-maintenance",
+        "deliveryType": "existing_tool_maintenance",
+        "toolId": "d2e93327-aaa4-47a1-a890-71024e4b13d0",
+        "trigger": {
+          "kind": "manual_user_request",
+          "requestedOn": "2026-12-27"
+        },
+        "artifact": ".local/gsc/operations/backlog-delivery-2026-12-27.json",
+        "productionWrites": 1,
+        "status": "production_verified",
+        "ownerAutomation": "ai-best-tool-cluster",
+        "currentContentCommit": "813fc185f73515cefba8cc1e4fcb326139e9fba7",
+        "currentDeployment": "dpl_83K5Bq8GhwMxVGKLvEZNmpbnqiyG",
+        "lastReviewedOn": "2026-12-27",
+        "productionUrls": [
+          "https://aibesttool.com/ai/writer",
+          "https://aibesttool.com/cn/ai/writer",
+          "https://aibesttool.com/tw/ai/writer"
+        ],
+        "latestMaintenanceCompletedOn": "2026-12-27",
+        "latestMaintenanceProductionWrites": 1,
+        "latestMaintenanceCommit": "813fc185f73515cefba8cc1e4fcb326139e9fba7",
+        "latestMaintenanceDeploymentId": "dpl_83K5Bq8GhwMxVGKLvEZNmpbnqiyG",
+        "latestMaintenanceAcceptedAt": "2026-12-27T12:41:36.336Z",
+        "latestMaintenanceArtifact": ".local/gsc/operations/backlog-delivery-2026-12-27.json",
+        "nextReviewDate": "2027-01-03",
+        "currentReviewAction": "Clarified Control Center migration and plan restrictions. No account test.",
+        "nextAction": "Review the same Tool on 2027-01-03 or on a material change. Preserve the existing index boundary."
+      },
+      {
+        "id": "suno_ai-existing-tool-maintenance",
+        "deliveryType": "existing_tool_maintenance",
+        "toolId": "fc8fce43-88ef-4817-ac3f-028231da4b4b",
+        "trigger": {
+          "kind": "manual_user_request",
+          "requestedOn": "2026-12-27"
+        },
+        "artifact": ".local/gsc/operations/backlog-delivery-2026-12-27.json",
+        "productionWrites": 1,
+        "status": "production_verified",
+        "ownerAutomation": "ai-best-tool-cluster",
+        "currentContentCommit": "813fc185f73515cefba8cc1e4fcb326139e9fba7",
+        "currentDeployment": "dpl_83K5Bq8GhwMxVGKLvEZNmpbnqiyG",
+        "lastReviewedOn": "2026-12-27",
+        "productionUrls": [
+          "https://aibesttool.com/ai/suno_ai",
+          "https://aibesttool.com/cn/ai/suno_ai",
+          "https://aibesttool.com/tw/ai/suno_ai"
+        ],
+        "latestMaintenanceCompletedOn": "2026-12-27",
+        "latestMaintenanceProductionWrites": 1,
+        "latestMaintenanceCommit": "813fc185f73515cefba8cc1e4fcb326139e9fba7",
+        "latestMaintenanceDeploymentId": "dpl_83K5Bq8GhwMxVGKLvEZNmpbnqiyG",
+        "latestMaintenanceAcceptedAt": "2026-12-27T12:41:36.336Z",
+        "latestMaintenanceArtifact": ".local/gsc/operations/backlog-delivery-2026-12-27.json",
+        "nextReviewDate": "2027-01-03",
+        "currentReviewAction": "Updated Platinum plan scope. No additional ownership rights inferred.",
+        "nextAction": "Review the same Tool on 2027-01-03 or on a material change. Preserve the existing index boundary."
+      },
+      {
+        "id": "viggle-existing-tool-maintenance",
+        "deliveryType": "existing_tool_maintenance",
+        "toolId": "a838bc9e-6653-4608-86d5-144cb703075b",
+        "trigger": {
+          "kind": "manual_user_request",
+          "requestedOn": "2026-12-27"
+        },
+        "artifact": ".local/gsc/operations/backlog-delivery-2026-12-27.json",
+        "productionWrites": 1,
+        "status": "production_verified",
+        "ownerAutomation": "ai-best-tool-cluster",
+        "currentContentCommit": "813fc185f73515cefba8cc1e4fcb326139e9fba7",
+        "currentDeployment": "dpl_83K5Bq8GhwMxVGKLvEZNmpbnqiyG",
+        "lastReviewedOn": "2026-12-27",
+        "productionUrls": [
+          "https://aibesttool.com/ai/viggle",
+          "https://aibesttool.com/cn/ai/viggle",
+          "https://aibesttool.com/tw/ai/viggle"
+        ],
+        "latestMaintenanceCompletedOn": "2026-12-27",
+        "latestMaintenanceProductionWrites": 1,
+        "latestMaintenanceCommit": "813fc185f73515cefba8cc1e4fcb326139e9fba7",
+        "latestMaintenanceDeploymentId": "dpl_83K5Bq8GhwMxVGKLvEZNmpbnqiyG",
+        "latestMaintenanceAcceptedAt": "2026-12-27T12:41:36.336Z",
+        "latestMaintenanceArtifact": ".local/gsc/operations/backlog-delivery-2026-12-27.json",
+        "nextReviewDate": "2027-01-03",
+        "currentReviewAction": "Corrected Pro Plus and Free usage and commercial limits. Checkout and availability remain conditional.",
+        "nextAction": "Review the same Tool on 2027-01-03 or on a material change. Preserve the existing index boundary."
+      },
+      {
+        "id": "claude-conditional-comparison-scheduled",
+        "status": "production_verified",
+        "ownerAutomation": "ai-best-tool-cluster",
+        "currentContentCommit": "813fc185f73515cefba8cc1e4fcb326139e9fba7",
+        "currentDeployment": "dpl_83K5Bq8GhwMxVGKLvEZNmpbnqiyG",
+        "lastReviewedOn": "2026-12-27",
+        "trigger": {
+          "kind": "manual_user_request",
+          "requestedOn": "2026-12-27"
+        },
+        "reviewStatus": "reviewed_production_verified",
+        "latestReviewCompletedOn": "2026-12-27",
+        "latestReviewCommit": "813fc185f73515cefba8cc1e4fcb326139e9fba7",
+        "latestReviewDeploymentId": "dpl_83K5Bq8GhwMxVGKLvEZNmpbnqiyG",
+        "latestReviewArtifact": ".local/gsc/operations/backlog-delivery-2026-12-27.json",
+        "productionUrls": [
+          "https://aibesttool.com/ai/claude",
+          "https://aibesttool.com/cn/ai/claude",
+          "https://aibesttool.com/tw/ai/claude"
+        ],
+        "relationshipReviewedOn": {
+          "gemini": "2026-12-27",
+          "poe": "2026-12-27"
+        },
+        "reviewedRelations": {
+          "claude": {
+            "gemini": "2027-01-03",
+            "poe": "2027-01-03"
+          }
+        },
+        "productionWrites": 0,
+        "latestReviewProductionWrites": 0,
+        "latestReviewAcceptedAt": "2026-12-27T12:41:36.336Z",
+        "nextReviewDate": "2027-01-03",
+        "currentReviewAction": "Verified directional reasons and localized destination anchors in three locales. TW uses English reasons. No new index release or performance comparison.",
+        "nextAction": "Check each direction on its due date with shared tool evidence. Preserve expiry hiding."
+      },
+      {
+        "id": "gemini-conditional-comparison-scheduled",
+        "status": "production_verified",
+        "ownerAutomation": "ai-best-tool-cluster",
+        "currentContentCommit": "813fc185f73515cefba8cc1e4fcb326139e9fba7",
+        "currentDeployment": "dpl_83K5Bq8GhwMxVGKLvEZNmpbnqiyG",
+        "lastReviewedOn": "2026-12-27",
+        "trigger": {
+          "kind": "manual_user_request",
+          "requestedOn": "2026-12-27"
+        },
+        "reviewStatus": "reviewed_production_verified",
+        "latestReviewCompletedOn": "2026-12-27",
+        "latestReviewCommit": "813fc185f73515cefba8cc1e4fcb326139e9fba7",
+        "latestReviewDeploymentId": "dpl_83K5Bq8GhwMxVGKLvEZNmpbnqiyG",
+        "latestReviewArtifact": ".local/gsc/operations/backlog-delivery-2026-12-27.json",
+        "productionUrls": [
+          "https://aibesttool.com/ai/gemini",
+          "https://aibesttool.com/cn/ai/gemini",
+          "https://aibesttool.com/tw/ai/gemini"
+        ],
+        "relationshipReviewedOn": {
+          "claude": "2026-12-27"
+        },
+        "reviewedRelations": {
+          "gemini": {
+            "claude": "2027-01-03"
+          }
+        },
+        "productionWrites": 0,
+        "latestReviewProductionWrites": 0,
+        "latestReviewAcceptedAt": "2026-12-27T12:41:36.336Z",
+        "nextReviewDate": "2027-01-03",
+        "currentReviewAction": "Verified directional reasons and localized destination anchors in three locales. TW uses English reasons. No new index release or performance comparison.",
+        "nextAction": "Check each direction on its due date with shared tool evidence. Preserve expiry hiding."
+      },
+      {
+        "id": "poe-conditional-comparison-scheduled",
+        "status": "production_verified",
+        "ownerAutomation": "ai-best-tool-cluster",
+        "currentContentCommit": "813fc185f73515cefba8cc1e4fcb326139e9fba7",
+        "currentDeployment": "dpl_83K5Bq8GhwMxVGKLvEZNmpbnqiyG",
+        "lastReviewedOn": "2026-12-27",
+        "trigger": {
+          "kind": "manual_user_request",
+          "requestedOn": "2026-12-27"
+        },
+        "reviewStatus": "reviewed_production_verified",
+        "latestReviewCompletedOn": "2026-12-27",
+        "latestReviewCommit": "813fc185f73515cefba8cc1e4fcb326139e9fba7",
+        "latestReviewDeploymentId": "dpl_83K5Bq8GhwMxVGKLvEZNmpbnqiyG",
+        "latestReviewArtifact": ".local/gsc/operations/backlog-delivery-2026-12-27.json",
+        "productionUrls": [
+          "https://aibesttool.com/ai/poe",
+          "https://aibesttool.com/cn/ai/poe",
+          "https://aibesttool.com/tw/ai/poe"
+        ],
+        "relationshipReviewedOn": {
+          "claude": "2026-12-27",
+          "gemini": "2026-12-27"
+        },
+        "reviewedRelations": {
+          "poe": {
+            "claude": "2027-01-03",
+            "gemini": "2027-01-03"
+          }
+        },
+        "productionWrites": 0,
+        "latestReviewProductionWrites": 0,
+        "latestReviewAcceptedAt": "2026-12-27T12:41:36.336Z",
+        "nextReviewDate": "2027-01-03",
+        "currentReviewAction": "Verified directional reasons and localized destination anchors in three locales. TW uses English reasons. No new index release or performance comparison.",
+        "nextAction": "Check each direction on its due date with shared tool evidence. Preserve expiry hiding."
+      },
+      {
+        "id": "shutterstock-conditional-comparison-scheduled",
+        "status": "production_verified",
+        "ownerAutomation": "ai-best-tool-cluster",
+        "currentContentCommit": "813fc185f73515cefba8cc1e4fcb326139e9fba7",
+        "currentDeployment": "dpl_83K5Bq8GhwMxVGKLvEZNmpbnqiyG",
+        "lastReviewedOn": "2026-12-27",
+        "trigger": {
+          "kind": "manual_user_request",
+          "requestedOn": "2026-12-27"
+        },
+        "reviewStatus": "reviewed_production_verified",
+        "latestReviewCompletedOn": "2026-12-27",
+        "latestReviewCommit": "813fc185f73515cefba8cc1e4fcb326139e9fba7",
+        "latestReviewDeploymentId": "dpl_83K5Bq8GhwMxVGKLvEZNmpbnqiyG",
+        "latestReviewArtifact": ".local/gsc/operations/backlog-delivery-2026-12-27.json",
+        "productionUrls": [
+          "https://aibesttool.com/ai/shutterstock",
+          "https://aibesttool.com/cn/ai/shutterstock",
+          "https://aibesttool.com/tw/ai/shutterstock"
+        ],
+        "relationshipReviewedOn": {
+          "fastimage-ai-sketch-to-image": "2026-12-27"
+        },
+        "reviewedRelations": {
+          "shutterstock": {
+            "fastimage-ai-sketch-to-image": "2026-12-31"
+          }
+        },
+        "productionWrites": 0,
+        "latestReviewProductionWrites": 0,
+        "latestReviewAcceptedAt": "2026-12-27T12:41:36.336Z",
+        "nextReviewDate": "2026-12-31",
+        "currentReviewAction": "Verified directional reasons and localized destination anchors in three locales. TW uses English reasons. No new index release or performance comparison.",
+        "nextAction": "Check each direction on its due date with shared tool evidence. Preserve expiry hiding."
+      },
+      {
+        "id": "fastimage-ai-sketch-to-image-conditional-comparison-scheduled",
+        "status": "production_verified",
+        "ownerAutomation": "ai-best-tool-cluster",
+        "currentContentCommit": "813fc185f73515cefba8cc1e4fcb326139e9fba7",
+        "currentDeployment": "dpl_83K5Bq8GhwMxVGKLvEZNmpbnqiyG",
+        "lastReviewedOn": "2026-12-27",
+        "trigger": {
+          "kind": "manual_user_request",
+          "requestedOn": "2026-12-27"
+        },
+        "reviewStatus": "reviewed_production_verified",
+        "latestReviewCompletedOn": "2026-12-27",
+        "latestReviewCommit": "813fc185f73515cefba8cc1e4fcb326139e9fba7",
+        "latestReviewDeploymentId": "dpl_83K5Bq8GhwMxVGKLvEZNmpbnqiyG",
+        "latestReviewArtifact": ".local/gsc/operations/backlog-delivery-2026-12-27.json",
+        "productionUrls": [
+          "https://aibesttool.com/ai/fastimage-ai-sketch-to-image",
+          "https://aibesttool.com/cn/ai/fastimage-ai-sketch-to-image",
+          "https://aibesttool.com/tw/ai/fastimage-ai-sketch-to-image"
+        ],
+        "relationshipReviewedOn": {
+          "shutterstock": "2026-12-27"
+        },
+        "reviewedRelations": {
+          "fastimage-ai-sketch-to-image": {
+            "shutterstock": "2026-12-31"
+          }
+        },
+        "productionWrites": 0,
+        "latestReviewProductionWrites": 0,
+        "latestReviewAcceptedAt": "2026-12-27T12:41:36.336Z",
+        "nextReviewDate": "2026-12-31",
+        "currentReviewAction": "Verified directional reasons and localized destination anchors in three locales. TW uses English reasons. No new index release or performance comparison.",
+        "nextAction": "Check each direction on its due date with shared tool evidence. Preserve expiry hiding."
+      },
+      {
+        "id": "legacy-scope-conditional-review-2026-12",
+        "ownerAutomation": "ai-best-tool-cluster",
+        "trigger": {
+          "kind": "manual_user_request",
+          "requestedOn": "2026-12-27"
+        },
+        "status": "held",
+        "lastReviewedOn": "2026-12-27",
+        "artifact": ".local/gsc/operations/backlog-delivery-2026-12-27.json",
+        "scopeContentStatus": "production_verified",
+        "currentContentCommit": "813fc185f73515cefba8cc1e4fcb326139e9fba7",
+        "currentDeployment": "dpl_83K5Bq8GhwMxVGKLvEZNmpbnqiyG",
+        "scopeAcceptedAt": "2026-12-27T12:41:36.336Z",
+        "productionUrls": [
+          "https://aibesttool.com/ai/adobe",
+          "https://aibesttool.com/cn/ai/adobe",
+          "https://aibesttool.com/tw/ai/adobe",
+          "https://aibesttool.com/ai/chatgpt-mac",
+          "https://aibesttool.com/cn/ai/chatgpt-mac",
+          "https://aibesttool.com/tw/ai/chatgpt-mac",
+          "https://aibesttool.com/ai/gpt_4o",
+          "https://aibesttool.com/cn/ai/gpt_4o",
+          "https://aibesttool.com/tw/ai/gpt_4o"
+        ],
+        "productionWrites": 0,
+        "heldRelationshipCount": 14,
+        "nextReviewDate": null,
+        "currentReviewAction": "Three legacy scope notices verified. Their Tool dates remain unchanged. Fourteen expired recommendations remain hidden because the scope pages lack a decision card and an eligible product identity.",
+        "nextAction": "Resume affected directions only after separate identity and scope disposition, fresh facts and target eligibility approval. No daily renewal or index release."
       }
     ]
   }
