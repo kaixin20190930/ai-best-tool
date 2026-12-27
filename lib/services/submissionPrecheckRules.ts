@@ -44,7 +44,19 @@ export type PrecheckIssue = { code: string; field: string; responsibility: 'subm
 export function precheckMaterialIssues(input: PrecheckMaterials): PrecheckIssue[] {
   const issues: PrecheckIssue[] = submissionMaterialGaps(input).map((message) => ({
     code: 'material_missing',
-    field: message,
+    field:
+      (
+        {
+          'Website URL': 'url',
+          'Product name': 'website',
+          Category: 'categoryId',
+          Pricing: 'pricing',
+          Tags: 'tags',
+          Logo: 'imageUrl',
+          Screenshot: 'thumbnailUrl',
+        } as Record<string, string>
+      )[message] ||
+      (message.startsWith('Summary') ? 'description' : message.startsWith('Details') ? 'detail' : 'materials'),
     responsibility: 'submitter',
     message,
   }));

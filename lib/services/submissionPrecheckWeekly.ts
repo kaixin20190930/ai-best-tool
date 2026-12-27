@@ -1,14 +1,30 @@
 import { createHash } from 'node:crypto';
 
-import { record } from './submissionPolicy';
+import { LEGACY_SUBMISSION_CUTOFF, record, SUBMISSION_POLICY_VERSION } from './submissionPolicy';
 import { effectivePrecheckState, PRECHECK_RULES_VERSION } from './submissionPrecheckRules';
 
-export function submissionPrecheckWeekly(rows: any[], end: string, liveSince?: string) {
+export function submissionPrecheckWeekly(
+  rows: any[],
+  end: string,
+  liveSince?: string,
+  flow: any[] = [],
+  editorial: any[] = [],
+) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(end)) throw new Error('Use --end YYYY-MM-DD (exclusive Asia/Shanghai midnight).');
   const endAt = Date.parse(`${end}T00:00:00+08:00`);
   if (!Number.isFinite(endAt) || new Date(`${end}T00:00:00Z`).toISOString().slice(0, 10) !== end)
     throw new Error('Invalid period end');
   const digest = (id: string) => createHash('sha256').update(`submission-account:${id}`).digest('hex');
+  function cohort(row: any) {
+    const submission = record(record(row.features).submission);
+    if (record(record(row.features).publicationSource).type === 'independent_editorial') return 'independent_editorial';
+    const created = Date.parse(row.created_at);
+    if (!Number.isFinite(created)) return 'unknown';
+    if (created < Date.parse(LEGACY_SUBMISSION_CUTOFF)) return 'legacy_edit';
+    if (submission.policyVersion !== SUBMISSION_POLICY_VERSION || submission.source !== 'user') return 'unknown';
+    if (!/^[a-f0-9]{64}$/i.test(record(submission.precheck).snapshotHash || '')) return 'unknown';
+    return liveSince && created < Date.parse(liveSince) ? 'transition_draft' : 'new_policy_new_draft';
+  }
   function period(days: number, until = endAt) {
     const start = until - days * 86400000,
       accounts = new Set<string>(),
@@ -18,11 +34,92 @@ export function submissionPrecheckWeekly(rows: any[], end: string, liveSince?: s
       reasons: Record<string, number> = {},
       events: Record<string, number> = {},
       seen = new Set<string>();
+    const cohorts: Record<
+      string,
+      {
+        savedAccounts: Set<string>;
+        resultAccounts: Set<string>;
+        englishRemoteAccounts: Set<string>;
+        events: Record<string, number>;
+        publicationStates: Record<string, number>;
+        unknownRemoteAccounts: Set<string>;
+      }
+    > = {};
+    const ui = flow.filter((item) => Date.parse(item.timestamp) >= start && Date.parse(item.timestamp) < until);
+    const sessions = (step: string, guest?: boolean) =>
+      new Set(
+        ui
+          .filter((x) => x.metadata.step === step && (guest === undefined || (x.metadata.entry === 'guest') === guest))
+          .map((x) => x.metadata.session),
+      );
+    const actions = (step: string) =>
+      new Set(ui.filter((x) => x.metadata.step === step && x.metadata.attempt).map((x) => x.metadata.attempt));
+    const received = new Set<string>(),
+      exposed = new Set<string>(),
+      confirmed = new Set<string>(),
+      active = new Set<string>();
+    const displayed = actions('result_shown'),
+      clicked = actions('check_click');
+    const offerViews = new Map<string, number>();
+    for (const { metadata: m, timestamp } of ui)
+      if (m.step === 'interest_visible' && m.account && m.snapshot) {
+        const k = m.account + ':' + m.snapshot;
+        offerViews.set(k, Math.min(offerViews.get(k) ?? Infinity, Date.parse(timestamp)));
+      }
+    function ratio(base: Set<string>, next: Set<string>) {
+      const n = Array.from(base).filter((x) => next.has(x)).length;
+      return { numerator: n, denominator: base.size, rate: base.size ? n / base.size : null };
+    }
+    const currentInterest = new Set<string>();
+    const originalEditorial = editorial.filter(
+      (item) => Date.parse(item.created_at) >= start && Date.parse(item.created_at) < until,
+    );
     let chargedRemoteAttempts = 0;
     for (const row of rows) {
       const p = record(record(record(row.features).submission).precheck);
-      if (p.rulesVersion !== PRECHECK_RULES_VERSION) continue;
+      if (!Array.isArray(p.events)) continue; // Retain original event versions; never silently filter old rules.
+      const name = cohort(row);
+      cohorts[name] ||= {
+        savedAccounts: new Set(),
+        resultAccounts: new Set(),
+        englishRemoteAccounts: new Set(),
+        events: {},
+        publicationStates: {},
+        unknownRemoteAccounts: new Set(),
+      };
+      const group = cohorts[name];
+      let included = false;
       const account = digest(String(row.submitted_by));
+      const isNew = name === 'new_policy_new_draft';
+      const offerKey = (hash: string) =>
+        account +
+        ':' +
+        createHash('sha256')
+          .update('offer:' + row.id + ':' + hash)
+          .digest('hex');
+      if (isNew) {
+        const intent = p.intent;
+        if (
+          intent?.active &&
+          intent.rulesVersion === PRECHECK_RULES_VERSION &&
+          intent.snapshotHash === p.snapshotHash &&
+          effectivePrecheckState(p) === 'precheck_complete' &&
+          Date.parse(intent.confirmedAt) >= start &&
+          Date.parse(intent.confirmedAt) < until
+        )
+          currentInterest.add(account);
+        const matching = offerViews.get(offerKey(p.snapshotHash));
+        if (matching !== undefined) exposed.add(account);
+        if (
+          intent?.active &&
+          intent.rulesVersion === PRECHECK_RULES_VERSION &&
+          intent.snapshotHash === p.snapshotHash &&
+          effectivePrecheckState(p) === 'precheck_complete' &&
+          Date.parse(intent.confirmedAt) >= (matching ?? Infinity) &&
+          Date.parse(intent.confirmedAt) < until
+        )
+          active.add(account);
+      }
       for (const event of p.events || []) {
         const at = Date.parse(event.at);
         if (
@@ -32,7 +129,24 @@ export function submissionPrecheckWeekly(rows: any[], end: string, liveSince?: s
           seen.has(`${row.id}:${event.key}`)
         )
           continue;
+        if (!Number.isFinite(at)) continue;
+        if (isNew && event.attempt && event.kind === 'check_received') received.add(event.attempt);
+        if (isNew && event.snapshotHash) {
+          const seenAt = offerViews.get(offerKey(event.snapshotHash));
+          if (seenAt !== undefined) {
+            exposed.add(account);
+            if (event.kind === 'intent_confirmed' && seenAt <= at) confirmed.add(account);
+          }
+        }
+        included = true;
         seen.add(`${row.id}:${event.key}`);
+        group.events[event.kind] = (group.events[event.kind] || 0) + 1;
+        if (event.kind === 'draft_saved') group.savedAccounts.add(account);
+        if (['local_check', 'remote_completed', 'platform_failure'].includes(event.kind))
+          group.resultAccounts.add(account);
+        if (event.englishRemoteChecked === true) group.englishRemoteAccounts.add(account);
+        if (event.kind === 'remote_completed' && typeof event.englishRemoteChecked !== 'boolean')
+          group.unknownRemoteAccounts.add(account);
         accounts.add(account);
         entities.add(createHash('sha256').update(`product:${row.id}`).digest('hex'));
         events[event.kind] = (events[event.kind] || 0) + 1;
@@ -40,6 +154,8 @@ export function submissionPrecheckWeekly(rows: any[], end: string, liveSince?: s
         if (event.charged) chargedRemoteAttempts++;
         if (event.kind === 'intent_confirmed') intentAccounts.add(account);
       }
+      if (included)
+        group.publicationStates[row.status || 'unknown'] = (group.publicationStates[row.status || 'unknown'] || 0) + 1;
       if (p.createdAt && Date.parse(p.createdAt) >= start && Date.parse(p.createdAt) < until) {
         const state = effectivePrecheckState(p, until);
         states[state] = (states[state] || 0) + 1;
@@ -49,18 +165,69 @@ export function submissionPrecheckWeekly(rows: any[], end: string, liveSince?: s
       startInclusive: new Date(start).toISOString(),
       endExclusive: new Date(until).toISOString(),
       windowComplete: until <= Date.now(),
+      // UI signals start at deployment. No backfill, and current validity is not a historical snapshot.
+      submissionFlow: ui.length
+        ? {
+            firstObservedAt: ui[0].timestamp,
+            sessionsByStep: Object.fromEntries(
+              Array.from(new Set(ui.map((x) => String(x.metadata.step)))).map((step) => [step, sessions(step).size]),
+            ),
+            primaryAfterVisible: ratio(sessions('visible', false), sessions('primary', false)),
+            signInAfterVisible: ratio(sessions('visible', true), sessions('sign_in', true)),
+            receivedAfterCheck: ratio(clicked, received),
+            shownAfterReceived: ratio(received, displayed),
+            intentConfirmedAfterView: ratio(exposed, confirmed),
+            stillActiveAtReadAfterView: ratio(exposed, active),
+            basis:
+              'Observed tabs and request keys, then matched new-policy accounts and snapshots. No sellable exposure. Missing client events may undercount.',
+          }
+        : null,
+      independentEditorialCreated: {
+        markedRecords: originalEditorial.length,
+        currentlyPublished: originalEditorial.filter((r) => r.status === 'published').length,
+        basis: 'Creation cohort, not verified weekly deliveries',
+      },
       accountCount: accounts.size,
       entityCount: entities.size,
       chargedRemoteAttempts,
       onSiteInterestAccounts: intentAccounts.size,
+      newPolicyConfirmedDuringPeriodStillActiveAtRead: currentInterest.size,
       events,
       currentRetainedStatesForCreatedCohort: states,
       reasonCounts: reasons,
+      cohorts: Object.fromEntries(
+        Object.entries(cohorts).map(([name, group]) => {
+          const numerator = Array.from(group.resultAccounts).filter((a) => group.savedAccounts.has(a)).length;
+          return [
+            name,
+            {
+              savedAccounts: group.savedAccounts.size,
+              resultAccounts: group.resultAccounts.size,
+              englishRemoteAccounts: group.unknownRemoteAccounts.size ? null : group.englishRemoteAccounts.size,
+              knownEnglishRemoteAccounts: group.englishRemoteAccounts.size,
+              unknownHistoricalRemoteAccounts: group.unknownRemoteAccounts.size,
+              resultAfterSave: {
+                numerator,
+                denominator: group.savedAccounts.size,
+                rate: group.savedAccounts.size ? numerator / group.savedAccounts.size : null,
+              },
+              events: group.events,
+              publicationStates: group.publicationStates,
+              visibilityClicksReceived:
+                name === 'new_policy_new_draft' && ui.length
+                  ? { matchedReceivedAttempts: ratio(clicked, received).numerator }
+                  : null,
+              qualificationExposures: name === 'new_policy_new_draft' && exposed.size ? exposed.size : null,
+            },
+          ];
+        }),
+      ),
     };
   }
   return {
     schemaVersion: 1,
-    policy: 'P1 noncharging preview and interest',
+    policy:
+      'Standard Listing USD 9 once per product. Free self-service precheck, interest only, no free user publication.',
     rulesVersion: PRECHECK_RULES_VERSION,
     timezone: 'Asia/Shanghai',
     actualLiveSince: liveSince || null,
@@ -75,7 +242,7 @@ export function submissionPrecheckWeekly(rows: any[], end: string, liveSince?: s
     rolling28Days: period(28),
     unknowns: {
       independentBuyers: { value: null, reason: 'account independence not established' },
-      qualifiedPriceExposure: { value: null, reason: 'no sellable offer or exposure instrumentation' },
+      qualifiedPriceExposure: { value: null, reason: 'no sellable offer, interest visibility only' },
       merchantRevenue: {
         value: null,
         reason: 'P1 does not charge and production merchant reconciliation is outside this report',

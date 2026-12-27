@@ -1,6 +1,8 @@
 import { getNoindexMetadata } from '@/lib/seo/indexing';
 import { record } from '@/lib/services/submissionPolicy';
+import { precheckView } from '@/lib/services/submissionPrecheck';
 import { effectivePrecheckState } from '@/lib/services/submissionPrecheckRules';
+import { issueLabelForState } from '@/components/submission/flow';
 import { getMySubmittedTools } from '@/app/actions/submissions';
 import { Link } from '@/app/navigation';
 
@@ -18,15 +20,16 @@ export default async function MySubmissions({ params: { locale } }: { params: { 
       <h1 className='text-3xl font-bold'>{zh ? '我的提交' : 'My submissions'}</h1>
       <p>
         {zh
-          ? '新稿只保存材料，不进入免费公开队列。补件在原记录继续，不需要付费升级。旧投稿和已付订单保留原权益；逾期付款订单请联系站长人工处理。'
-          : 'New drafts save materials without entering a free publication queue. Continue corrections on the original record without a paid upgrade. Legacy commitments and paid orders remain valid; contact the owner for manual handling of overdue paid orders.'}
+          ? '普通新稿仅提供一次性 US$9 收录，暂未开放付款。预检和原稿补件免费。旧投稿和已付订单权益保留，逾期由站长人工处理。'
+          : 'New listings cost US$9 once per product. Checkout is closed. Prechecks are free. Continue corrections on the original record without a paid upgrade. Legacy commitments and paid orders remain valid; contact the owner for manual handling of overdue paid orders.'}
       </p>
       {!result.success ? (
         <p role='alert'>{result.error}</p>
       ) : (
         result.tools.map((tool) => {
           const title = record(tool.title);
-          const precheck = record(record(tool.features).submission).precheck;
+          const saved = record(record(tool.features).submission).precheck;
+          const precheck = saved && precheckView(saved);
           const commercial = record(record(tool.features).submission).commercial || {};
           return (
             <article key={tool.id} className='space-y-2 rounded border p-4'>
@@ -38,14 +41,33 @@ export default async function MySubmissions({ params: { locale } }: { params: { 
               </p>
               {['draft', 'pending', 'rejected'].includes(tool.status) ? (
                 <Link href={`/submit?draft=${tool.id}`}>
-                  {zh ? '继续补件 / 编辑原记录' : 'Resume / edit original record'}
+                  {precheck?.intent?.active && effectivePrecheckState(precheck) === 'precheck_complete'
+                    ? zh
+                      ? '查看已登記意向 / 編輯'
+                      : 'View recorded interest / edit'
+                    : precheck?.result?.issues?.some((i: any) => i.field === 'imageUrl')
+                      ? zh
+                        ? '更換 Logo'
+                        : 'Replace logo'
+                      : precheck?.result?.holds?.some((i: any) => i.code === 'ownership_unverified')
+                        ? zh
+                          ? '驗證官網歸屬 / 查看結果'
+                          : 'Verify ownership / view result'
+                        : precheck?.result?.englishRemoteChecked
+                          ? zh
+                            ? '查看英文結果與平台待辦'
+                            : 'View English results and platform tasks'
+                          : zh
+                            ? '繼續編輯 / 檢查英文資料'
+                            : 'Continue editing / check English materials'}
                 </Link>
               ) : (
                 <Link href={`/ai/${tool.name}`}>{zh ? '查看公开页' : 'View listing'}</Link>
               )}
               {precheck ? (
                 <p>
-                  {effectivePrecheckState(precheck)} · {zh ? '预览到期：' : 'Preview expiry: '}
+                  {issueLabelForState(effectivePrecheckState(precheck), locale)} ·{' '}
+                  {zh ? '预览到期：' : 'Preview expiry: '}
                   {precheck.expiresAt || 'unavailable'}
                   {precheck.intent?.active && effectivePrecheckState(precheck) === 'precheck_complete'
                     ? zh

@@ -1,6 +1,8 @@
 /** P0 compatibility boundary, not the deployment timestamp. New markers always win. */
 export const SUBMISSION_POLICY_VERSION = 'owner-draft-2026-12-15';
 export const LEGACY_SUBMISSION_CUTOFF = '2026-12-15T06:00:00.000Z';
+// The trial records revocable interest only. Never reuse the legacy paid-review product.
+export const STANDARD_LISTING = { plan: 'listing_once', amountCents: 900, currency: 'USD' } as const;
 export const NEW_LISTING_SALES_ENABLED = false;
 export const NEW_FEATURED_SALES_ENABLED = false;
 export const record = (value: unknown): Record<string, any> =>

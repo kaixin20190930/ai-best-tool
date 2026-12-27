@@ -44,7 +44,9 @@ export default async function Page({
   const authQuery = new URLSearchParams({ redirect: resumeTarget }).toString();
   return (
     <main className='mx-auto max-w-3xl space-y-6 px-4 py-10'>
-      <h1 className='text-3xl font-bold'>{zh ? '工具材料与补件' : 'Product materials and corrections'}</h1>
+      <h1 className='text-3xl font-bold'>
+        {locale === 'tw' ? '提交產品或補件' : zh ? '提交产品或补件' : 'Submit or update a product'}
+      </h1>
       {searchParams?.draft && !user ? (
         <div>
           <p>

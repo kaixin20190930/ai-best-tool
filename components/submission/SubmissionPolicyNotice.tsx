@@ -1,6 +1,9 @@
-export default function SubmissionPolicyNotice({ locale }: { locale: string }) {
-  const zh = locale === 'cn' || locale === 'tw',
+import { Link } from '@/app/navigation';
+
+export default function SubmissionPolicyNotice({ locale, entry = false }: { locale: string; entry?: boolean }) {
+  const zh = locale !== 'en',
     tw = locale === 'tw';
+  const t = (en: string, cn: string, traditional: string) => (tw ? traditional : zh ? cn : en);
   const examples = [
     {
       lang: 'en',
@@ -36,31 +39,58 @@ export default function SubmissionPolicyNotice({ locale }: { locale: string }) {
   ];
   return (
     <section
-      className='space-y-3 rounded border border-cyan-200 bg-cyan-50 p-4'
-      aria-label='Free precheck and price-interest policy'
+      className='space-y-3 rounded-xl border border-cyan-200 bg-cyan-50 p-5 text-slate-900'
+      aria-labelledby='listing-plan'
     >
-      <h2 className='text-xl font-semibold'>
-        {zh
-          ? tw
-            ? '免費預檢與 USD $9 標價意向'
-            : '免费预检与 USD $9 标价意向'
-          : 'Free precheck and proposed USD $9 publishing interest'}
+      <h2 id='listing-plan' className='text-xl font-semibold'>
+        {t(
+          'Standard listing · US$9 once per product',
+          '标准收录 · 每个产品一次性 US$9',
+          '標準收錄 · 每個產品一次性 US$9',
+        )}
       </h2>
       <p>
-        {zh
-          ? '先免费检查和补齐材料，预览实际英文、简体中文和繁体中文原稿。拟议服务为单个合格产品的一份三语目录资料、稳定页面、官网入口及站内分类/检索入口；当前尚未开售，USD $9 仅用于意向验证，不是有效报价，不可结账。'
-          : 'Check and repair materials for free, then preview actual English, Simplified Chinese and Traditional Chinese drafts. The proposed one-time USD $9 service would cover one qualified product’s three-language directory listing, stable page, official-site link and category/search access. Publishing is not open: this is price-interest validation, not a valid quote or checkout approval.'}
+        {t(
+          'New submissions require payment to publish. Save, check and correct your draft for free. Checkout is closed. You can register interest after a complete precheck without being charged.',
+          '普通新投稿仅提供付费收录。保存、预检和补件免费。暂未开放付款，完整预检通过后可登记意向，不扣款。',
+          '一般新投稿僅提供付費收錄。儲存、預檢及補件免費。暫未開放付款，完整預檢通過後可登記意向，不扣款。',
+        )}
       </p>
       <p>
-        {zh
-          ? '仅对完整预检快照提供站内“Notify me here when $9 publishing opens”，可以撤回，不扣款、不默认订阅邮件，也不代表独立 QA 或发布已批准。无前排、排名、流量、dofollow、Google 收录或24小时/自动退款承诺。旧投稿和已付订单权益保留，逾期已付订单由站长人工处理。'
-          : 'A complete precheck snapshot can record cancellable on-site interest with “Notify me here when $9 publishing opens”. No charge or email subscription is created; independent QA and publication are still unapproved. No featured placement, ranking, traffic, dofollow, Google indexing, 24-hour delivery or automatic-refund promise. Legacy commitments and paid orders remain valid; overdue paid orders are handled manually by the owner.'}
+        {t(
+          'The plan covers a verified English, Simplified Chinese and Traditional Chinese profile, an official website link, on-site search and category access, and corrections.',
+          '方案包含英文、简中、繁中三版资料页、官网入口、站内搜索及分类展示和资料更正。',
+          '方案包含英文、簡中、繁中三版資料頁、官網入口、站內搜尋及分類展示和資料更正。',
+        )}{' '}
+        <Link className='underline' href='/ai/meshy'>
+          {t('View an independent editorial example', '查看独立选品样页', '查看獨立選品範例')}
+        </Link>
       </p>
-      <p>
-        {zh
-          ? '匿名仅进行本地材料检查；登录并验证邮箱后才能明确触发有界公开网址预检。保存不扣次数，缺翻译或内部 QA 会如实暂缓。'
-          : 'Anonymous visitors get local material checks only. Verified accounts explicitly start bounded public-URL checks. Saving uses no allowance; missing translations or internal QA remain honest holds.'}
-      </p>
+      {entry && (
+        <nav className='flex flex-wrap items-center gap-4 py-1'>
+          <Link className='rounded-lg bg-cyan-900 px-4 py-2 font-semibold text-white' href='/submit'>
+            {t('Start a free precheck', '免费预检新产品', '免費預檢新產品')}
+          </Link>
+          <Link className='underline' href='/profile/submissions'>
+            {t('Resume a draft or order', '继续原稿或查看订单', '繼續原稿或查看訂單')}
+          </Link>
+          <Link className='underline' href='/developer/listing#claim-form'>
+            {t('Claim or correct a listing', '认领或纠错', '認領或更正')}
+          </Link>
+        </nav>
+      )}
+      <details>
+        <summary className='cursor-pointer font-medium'>
+          {t('Review, coverage and existing rights', '审核、服务范围与存量权益', '審核、服務範圍與既有權益')}
+        </summary>
+        <p className='mt-2'>
+          {t(
+            'Independent review and a final preview must precede payment. You can withdraw interest at any time. It creates no order or email subscription. No guaranteed recommendation, ranking, traffic, dofollow link or Google indexing. Existing orders and submissions retain their original terms. Claims and corrections are free. The owner handles overdue payments manually without automatic refunds.',
+            '付款前须完成独立审核并确认最终预览。意向可撤回，不创建订单或订阅邮件。不承诺推荐、排名、流量、dofollow 或 Google 收录。原订单和旧投稿按原权益处理，认领及纠错免费。已付款未按期交付由站长人工处理，不自动退款。',
+            '付款前須完成獨立審核並確認最終預覽。意向可撤回，不建立訂單或訂閱郵件。不承諾推薦、排名、流量、dofollow 或 Google 收錄。原訂單和舊投稿按原權益處理，認領及更正免費。已付款未按期交付由站長人工處理，不自動退款。',
+          )}
+        </p>
+      </details>
       <details id='material-example'>
         <summary>
           {zh

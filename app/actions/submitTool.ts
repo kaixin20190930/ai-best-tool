@@ -10,6 +10,7 @@ import {
   productIdentity,
   publicationSourceEligible,
   record,
+  STANDARD_LISTING,
   SUBMISSION_POLICY_VERSION,
 } from '@/lib/services/submissionPolicy';
 import {
@@ -104,7 +105,7 @@ export async function submitTool(
             originalIdentity: identity,
             submittedByEmail: user.email,
             createdAt: now,
-            commercial: { plan: 'free', status: 'draft_only', requestedAt: now },
+            commercial: { ...STANDARD_LISTING, status: 'draft_only', paymentConfirmed: false },
           },
         };
     const submission = record(features.submission);

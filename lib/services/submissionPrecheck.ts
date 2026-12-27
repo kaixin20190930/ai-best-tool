@@ -2,7 +2,13 @@ import { createHash, randomUUID } from 'node:crypto';
 import type { PoolClient } from 'pg';
 
 import { SafeFetchError } from './intelligence/safeFetch';
-import { entityIdentitySql, productIdentity, record, SUBMISSION_POLICY_VERSION } from './submissionPolicy';
+import {
+  entityIdentitySql,
+  productIdentity,
+  record,
+  STANDARD_LISTING,
+  SUBMISSION_POLICY_VERSION,
+} from './submissionPolicy';
 import { fetchSubmissionResource, type SubmissionResource } from './submissionPrecheckFetch';
 import {
   effectivePrecheckState,
@@ -11,7 +17,6 @@ import {
   precheckMaterialIssues,
   PREVIEW_TTL_MS,
   translationIssues,
-  type PrecheckIssue,
   type PrecheckMaterials,
 } from './submissionPrecheckRules';
 
@@ -322,6 +327,10 @@ export async function runOwnedPrecheck(
       return precheckView(p);
     }
     if (!/^[a-f0-9-]{36}$/i.test(requestId)) throw new Error('A valid precheck request key is required.');
+    const attempt = createHash('sha256')
+      .update('check:' + requestId)
+      .digest('hex');
+    event(p, 'check_received', at, { attempt });
     let issues = precheckMaterialIssues(materials),
       holds = translationIssues(materials),
       state = 'needs_changes',
@@ -383,7 +392,7 @@ export async function runOwnedPrecheck(
             'This entity already has a listing, original record, or editorial candidate. Claim/correct the existing product; private record details are not disclosed.',
         },
       ];
-    } else if (!issues.length && !holds.length) {
+    } else if (!issues.length && holds.every((item) => item.code === 'translation_pending')) {
       if (isNewUserSubmission(row)) {
         const own = await client.query(
           `SELECT features FROM tools WHERE submitted_by=$1 AND features #>> '{submission,policyVersion}'=$2`,
@@ -630,6 +639,8 @@ export async function runOwnedPrecheck(
       evidence: evidence.map(({ text, ...safe }) => safe),
       checkedAt: at,
       publicationApproved: false,
+      englishRemoteChecked: charged && !platformFailure && state !== 'rejected' && evidence.length > 0,
+      checkStage: charged ? (platformFailure ? 'remote_incomplete' : 'english_public_evidence') : 'local',
     };
     if (charged && !platformFailure) {
       p.usage = [...usage(p, now), { at, entity: productIdentity(row.url), snapshotHash: expectedHash, requestId }];
@@ -646,7 +657,10 @@ export async function runOwnedPrecheck(
       state,
       codes: [...issues, ...holds].map((item) => item.code),
       charged: charged && !platformFailure,
+      attempt,
       serverElapsedMs: Date.now() - now,
+      flowVersion: 'submission-flow-2026-12-20',
+      englishRemoteChecked: charged && !platformFailure && state !== 'rejected' && evidence.length > 0,
     });
     if (
       p.intent?.active &&
@@ -720,8 +734,7 @@ export async function changeOwnedIntent(
           active: true,
           snapshotHash: hash,
           rulesVersion: PRECHECK_RULES_VERSION,
-          amountCents: 900,
-          currency: 'USD',
+          ...STANDARD_LISTING,
           confirmedAt: at,
           expiresAt: p.expiresAt,
         };
