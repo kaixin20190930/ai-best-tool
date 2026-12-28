@@ -46,10 +46,50 @@
     "gate": "R4 distribution decision and at least 14 days of valid signals; this does not block on-site evidence, comparison or recommendations"
   },
   "delivery": {
-    "updatedOn": "2026-12-27",
+    "updatedOn": "2026-12-28",
     "ownerAutomation": "ai-best-tool-cluster",
     "cooldownScope": "Only discretionary edits to the released paths; never a product-wide or cluster-wide stop",
     "items": [
+      {
+        "id": "coddy-scheduled-full-delivery",
+        "deliveryType": "new_tool",
+        "status": "production_verified",
+        "ownerAutomation": "ai-best-tool-cluster",
+        "trigger": {
+          "kind": "scheduled_heartbeat",
+          "automationId": "ai-best-tool-cluster",
+          "triggeredAt": "2026-12-28T09:43:27.880Z"
+        },
+        "toolId": "c64c16da-e07c-443a-8eda-fc5415c689aa",
+        "candidateId": "0df546a8-e72a-4e66-ad42-107b35e03595",
+        "publishedAt": "2026-12-28 11:54:34.010406+00",
+        "acceptedAt": "2026-12-28T11:56:01.240Z",
+        "completedOn": "2026-12-28",
+        "monitorPublishedOn": "2026-12-28",
+        "releasedOn": null,
+        "nextReviewDate": "2027-01-04",
+        "productionUrls": [
+          "https://aibesttool.com/ai/coddy",
+          "https://aibesttool.com/cn/ai/coddy",
+          "https://aibesttool.com/tw/ai/coddy"
+        ],
+        "assetCommit": "8d9fcda3a8555e2c128842429c02abfa458de544",
+        "contentCommit": "8d9fcda3a8555e2c128842429c02abfa458de544",
+        "contentSelectionHash": "9dca72d84dfc5744fef74443740240b9174fbb0f14b54eb78a7d4b5be579f8c4",
+        "deploymentId": "dpl_FREfVMpzee8A43YwWqDk7nnpZFVe",
+        "productionWrites": 5,
+        "writeBreakdown": {
+          "enqueue": 1,
+          "draftImport": 3,
+          "monitorPublication": 1,
+          "rollbackPostchecksIdempotentReplay": 0
+        },
+        "artifact": ".local/gsc/operations/daily-scheduled-delivery-2026-12-28.json",
+        "currentReviewAction": "Independent editorial selection. Three locales verified at published monitor/noindex, sitemap excluded. Original editorial illustration.",
+        "limits": [
+          "Free courses have energy and tutor limits. Plus and Pro differ. Exact paid amounts unverified. No account, exercise, AI or checkout test."
+        ]
+      },
       {
         "id": "photoroom-scheduled-full-delivery",
         "deliveryType": "new_tool",
@@ -311,7 +351,7 @@
         "publishedAt": "2026-12-21 09:31:38.782962+00",
         "acceptedAt": "2026-12-21T09:32:18.860442+00:00",
         "releasedOn": null,
-        "nextReviewDate": "2026-12-28",
+        "nextReviewDate": "2027-01-04",
         "productionUrls": [
           "https://aibesttool.com/ai/venice-ai",
           "https://aibesttool.com/cn/ai/venice-ai",
@@ -329,11 +369,20 @@
           "rollbackPostchecksIdempotentReplay": 0
         },
         "artifact": ".local/gsc/operations/daily-delivery-2026-12-21.json",
-        "currentReviewAction": "Dec21 independent weekly editorial selection delivered through original controlled preparation/publication, sole actual independent complete-object QA, exact READY asset deployment, original zero-write replay and once complete EN/CN/TW content/fees/limits/links/illustration/monitor-boundary acceptance. Sitemap156 exact unchanged; next same Tool factsDec28. Not index release, measured adoption or search growth.",
+        "currentReviewAction": "Rechecked web plans, API credit billing and provider data boundaries. No purchase or privacy enforcement test.",
         "limits": [
           "Website subscriptions and metered API credit access differ; Free access is not a free API entitlement. Pricing labels/annual toggle do not establish the selected checkout period,total or renewal; not a verified monthly quote.",
           "Privacy depends on selected Private/Anonymized model/provider and metadata/search/media exceptions. Broad content permissions, personal noncommercial baseline and additional API terms require chosen-use review; no blanket confidentiality/commercial-use or account/model tests."
-        ]
+        ],
+        "lastReviewedOn": "2026-12-28",
+        "latestMaintenanceCompletedOn": "2026-12-28",
+        "latestMaintenanceAcceptedAt": "2026-12-28T11:56:01.240Z",
+        "latestMaintenanceProductionWrites": 1,
+        "latestMaintenanceCommit": "8d9fcda3a8555e2c128842429c02abfa458de544",
+        "latestMaintenanceDeploymentId": "dpl_FREfVMpzee8A43YwWqDk7nnpZFVe",
+        "latestMaintenanceArtifact": ".local/gsc/operations/daily-scheduled-delivery-2026-12-28.json",
+        "nextAction": "Review Jan 4 or on material change. Preserve current index scope.",
+        "latestMaintenanceManifestSha256": "97bea34b991ec12f8808f96633885d1d9b21f1a56037350145bfb3030f905f6d"
       },
       {
         "id": "screenapp-scheduled-full-delivery",
@@ -721,7 +770,7 @@
         "publishedAt": "2026-12-14T09:10:34.316482+00:00",
         "acceptedAt": "2026-12-14T09:17:05.575867+00:00",
         "releasedOn": null,
-        "nextReviewDate": "2026-12-28",
+        "nextReviewDate": "2027-01-04",
         "productionUrls": [
           "https://aibesttool.com/ai/gauth",
           "https://aibesttool.com/cn/ai/gauth",
@@ -739,23 +788,24 @@
           "rollbackPostchecksReplay": 0
         },
         "artifact": ".local/gsc/operations/daily-delivery-2026-12-14.json",
-        "currentReviewAction": "Dec21 current home/EnglishAbout/terms review removed only unsupported current Pro/trial marketing clause from4 pricingSummary locales, retaining unknown fees/trial/quota. Accurate full body,6limits,trueTW,originalClaim/editorial dates and all other fields preserved. Original AP precise parameter SQL exact full-row lock/WHERE, current independent QA, actualrollback/commit1/protected full-row postcheck and once3-language acceptance; oldJP7month banner not current offer proof.",
+        "currentReviewAction": "Current English homepage offers a trial. Price, duration and eligibility remain unverified.",
         "limits": [
           "No account/checkout/answer accuracy/tutoring/availability/privacy or security test; no fixed free quota, paid quote or confidentiality guarantee.",
           "This week first accepted distinct new Tool; weekly5–7 is delivery capacity, not search growth.",
           "Sitemap156 exact set unchanged; Moxion independent boundary unresolved, no authorization inferred."
         ],
-        "lastReviewedOn": "2026-12-21",
-        "latestMaintenanceCompletedOn": "2026-12-21",
-        "latestMaintenanceArtifact": ".local/gsc/operations/daily-delivery-2026-12-21.json",
-        "latestMaintenanceCommit": "a5f1e7597109099146cf4c6bda887b059153f314",
-        "latestMaintenanceDeploymentId": "dpl_FdMk9N9Rgus9NBRnMEqbb1uGbfkS",
-        "latestMaintenanceAcceptedAt": "2026-12-21T09:32:18.633373+00:00",
+        "lastReviewedOn": "2026-12-28",
+        "latestMaintenanceCompletedOn": "2026-12-28",
+        "latestMaintenanceArtifact": ".local/gsc/operations/daily-scheduled-delivery-2026-12-28.json",
+        "latestMaintenanceCommit": "8d9fcda3a8555e2c128842429c02abfa458de544",
+        "latestMaintenanceDeploymentId": "dpl_FREfVMpzee8A43YwWqDk7nnpZFVe",
+        "latestMaintenanceAcceptedAt": "2026-12-28T11:56:01.240Z",
         "latestMaintenanceProductionWrites": 1,
-        "currentContentCommit": "a5f1e7597109099146cf4c6bda887b059153f314",
-        "currentDeployment": "dpl_FdMk9N9Rgus9NBRnMEqbb1uGbfkS",
-        "nextAction": "Same Tool actual due factsDec28 or material exception; no repeated intake/publication or index release.",
-        "latestMaintenancePatchSemanticSha256": "a8a3bdc656d04fdb5f2b529f64f47b748bba5e2d944f205bcc1d516c1e22165d"
+        "currentContentCommit": "8d9fcda3a8555e2c128842429c02abfa458de544",
+        "currentDeployment": "dpl_FREfVMpzee8A43YwWqDk7nnpZFVe",
+        "nextAction": "Review Jan 4 or on material change. Preserve current index scope.",
+        "latestMaintenancePatchSemanticSha256": "e51d4cfd23514a29071368bad86674ddde29717488d037388ebde3da99349162",
+        "latestMaintenanceManifestSha256": "97bea34b991ec12f8808f96633885d1d9b21f1a56037350145bfb3030f905f6d"
       },
       {
         "id": "duckai-scheduled-full-delivery",
@@ -1096,7 +1146,7 @@
         "publishedAt": "2026-12-07T12:21:21.529768+00:00",
         "acceptedAt": "2026-12-07T12:21:47.442Z",
         "releasedOn": null,
-        "nextReviewDate": "2026-12-28",
+        "nextReviewDate": "2027-01-04",
         "productionUrls": [
           "https://aibesttool.com/ai/qoder",
           "https://aibesttool.com/cn/ai/qoder",
@@ -1114,20 +1164,20 @@
           "idempotentReplay": 0
         },
         "artifact": ".local/gsc/operations/qoder-manual-delivery-2026-12-07.json",
-        "currentReviewAction": "Dec21 actual4official-source fee/model-credit/trial/privacy review retained correct full3-language body,prices,6limits and historicalClaim/editorial dates; only scoped freshness/maintenance/date. Same independent QA, original generic realrollback/commit1/postcheck0/protected postimage and once3-language content/boundary acceptance.",
-        "lastReviewedOn": "2026-12-21",
-        "latestMaintenanceCompletedOn": "2026-12-21",
-        "latestMaintenanceAcceptedAt": "2026-12-21T09:32:22.090233+00:00",
+        "currentReviewAction": "Rechecked client scope, included and purchased credits, expiry and usage conditions. No billing or execution test.",
+        "lastReviewedOn": "2026-12-28",
+        "latestMaintenanceCompletedOn": "2026-12-28",
+        "latestMaintenanceAcceptedAt": "2026-12-28T11:56:01.240Z",
         "latestMaintenanceProductionWrites": 1,
         "latestMaintenanceStatus": "production_verified",
-        "latestMaintenanceArtifact": ".local/gsc/operations/daily-delivery-2026-12-21.json",
-        "latestMaintenanceCommit": "a5f1e7597109099146cf4c6bda887b059153f314",
-        "latestMaintenanceDeploymentId": "dpl_FdMk9N9Rgus9NBRnMEqbb1uGbfkS",
-        "latestMaintenancePatchSha256": "6fc5a8e7a34d871d59cea1d28891d118b93f8190228818c06cd103630d2ddf86",
-        "currentContentCommit": "a5f1e7597109099146cf4c6bda887b059153f314",
-        "currentDeployment": "dpl_FdMk9N9Rgus9NBRnMEqbb1uGbfkS",
-        "nextAction": "Same Tool actual due factsDec28 or material exception; no repeated intake/publication or index release.",
-        "latestMaintenanceManifestSha256": "43a39c9bb3446f2d9f07403d5a8dfcb8b2d49997fce5d362235d292be8d65eed"
+        "latestMaintenanceArtifact": ".local/gsc/operations/daily-scheduled-delivery-2026-12-28.json",
+        "latestMaintenanceCommit": "8d9fcda3a8555e2c128842429c02abfa458de544",
+        "latestMaintenanceDeploymentId": "dpl_FREfVMpzee8A43YwWqDk7nnpZFVe",
+        "latestMaintenancePatchSha256": "fd0c9f899e7fe078982955c69e53406ad5f4d4c9e0e30a434abb8c104bcc5375",
+        "currentContentCommit": "8d9fcda3a8555e2c128842429c02abfa458de544",
+        "currentDeployment": "dpl_FREfVMpzee8A43YwWqDk7nnpZFVe",
+        "nextAction": "Review Jan 4 or on material change. Preserve current index scope.",
+        "latestMaintenanceManifestSha256": "97bea34b991ec12f8808f96633885d1d9b21f1a56037350145bfb3030f905f6d"
       },
       {
         "id": "automation-due-review-scheduled-2026-11-19",
@@ -1507,14 +1557,14 @@
         "status": "production_verified",
         "dueOn": "2026-11-15",
         "completedOn": "2026-11-15",
-        "nextReviewDate": "2026-12-28",
-        "lastReviewedOn": "2026-12-14",
-        "latestMaintenanceCompletedOn": "2026-12-14",
+        "nextReviewDate": "2027-01-04",
+        "lastReviewedOn": "2026-12-28",
+        "latestMaintenanceCompletedOn": "2026-12-28",
         "latestMaintenanceProductionWrites": 1,
         "ownerAutomation": "ai-best-tool-cluster",
-        "latestMaintenanceArtifact": ".local/gsc/operations/daily-delivery-2026-12-14.json",
-        "latestMaintenancePatchSha256": "6fc5a8e7a34d871d59cea1d28891d118b93f8190228818c06cd103630d2ddf86",
-        "currentReviewAction": "Dec14 actual four-official-source n8n pricing/editions/license/queue storage review. Accurate scope retained; only three existing review-date spans in EN/CN/ZH body plus maintenance metadata/nextDec28 updated. Original14day fact cadence, all account/deployment/performance limits and historical market/claim dates protected. Same sole QA, original exact preimage/realrollback/commit1/postcheck0 and complete protected postimage PASS; actual EN/CN/TW content and original index boundaries accepted once. No new Tool or index release.",
+        "latestMaintenanceArtifact": ".local/gsc/operations/daily-scheduled-delivery-2026-12-28.json",
+        "latestMaintenancePatchSha256": "b36e639e52bb5ef3c3d6902d0f3c3c9133c33004b60562039184328f13d3d582",
+        "currentReviewAction": "Business eligibility, execution billing, Community licensing and queue storage rechecked with four official sources. No hosting or payment test.",
         "toolId": "23bb3601-a5ac-42c3-bff3-64b06a063959",
         "artifact": "docs/N8N_FRESHNESS_SCHEDULED_2026-11-15_CN.md",
         "trigger": {
@@ -1529,11 +1579,11 @@
           "https://aibesttool.com/cn/ai/n8n",
           "https://aibesttool.com/tw/ai/n8n"
         ],
-        "nextAction": "Due actual official four-source maintenance and same independent exact-manifest QA completed. Public annual prices unchanged but actual checked date renewed; clarified internal-author client service/account connections versus outside-customer workflow configuration commercial license boundary and replaced stale detail license source. Only detail.en/cn/zh, maintenanceReview and next_review_date changed. Generic fresh preflight0/actual rollback0/commit1/postcheck0, exact protected postimage PASS. One EN/CN/TW actual sample passed realtitle/summary/full dated pricing and license detail/four official links/destination/no404/selfcanonical. Original EN/CN index and TW noindex/English detail fallback remain; same-day saved sitemap154 reused with original12:24Z time/hash, only n8n EN/CN included. No runtime/build/tsc/fulltests/GSC/Toolrepublish/index/TaskFit/relation changes, no new release/D+clock or automation. Historic staticNov1 and market/editorial dates protected, no account/performance/license permission test. Existing daily owner reviews scoped actual evidence Nov29 or earlier real change; all Nov19 Coverage/D14/tools/relations and ZapierNov20 nodes retained. Maintenance is not new Tool intake or measured growth.",
-        "latestMaintenanceAcceptedAt": "2026-12-14T09:17:04.361054+00:00",
+        "nextAction": "Review Jan 4 or on material change. Preserve current index scope.",
+        "latestMaintenanceAcceptedAt": "2026-12-28T11:56:01.240Z",
         "latestMaintenanceStatus": "production_verified",
-        "latestMaintenanceCommit": "87253e7a757c75ff9fc56a3d6a28e70f4345fa35",
-        "latestMaintenanceDeploymentId": "dpl_EDbvGPGWJVjtyUycgxaLsyZfqoNQ"
+        "latestMaintenanceCommit": "8d9fcda3a8555e2c128842429c02abfa458de544",
+        "latestMaintenanceDeploymentId": "dpl_FREfVMpzee8A43YwWqDk7nnpZFVe"
       },
       {
         "id": "zapier-conditional-comparison-scheduled",
@@ -1907,22 +1957,22 @@
         "status": "production_verified",
         "commit": "cc757dbff90fda0f20629592e31aa1b8035480f6",
         "artifact": "docs/PRODUCT_GROWTH_OPERATIONS_ACCEPTANCE_2026-11-12_CN.md",
-        "nextAction": "Dec28 merge n8n fact review with the two n8n-target relationships; mutual Lindy/Make nextJan2. Other prior overdue relations stay in original queue, not renewed by this unit.",
-        "lastReviewedOn": "2026-12-26",
-        "nextReviewDate": "2026-12-28",
+        "nextAction": "Review the four directions with shared eligible evidence on Jan 2 or on material change.",
+        "lastReviewedOn": "2026-12-28",
+        "nextReviewDate": "2027-01-02",
         "reviewStatus": "reviewed_production_verified",
         "reviewedRelations": {
           "lindy": {
-            "n8n": "2026-12-28",
+            "n8n": "2027-01-02",
             "make": "2027-01-02"
           },
           "make": {
-            "n8n": "2026-12-28",
+            "n8n": "2027-01-02",
             "lindy": "2027-01-02"
           }
         },
-        "currentContentCommit": "0905055704e8eedda89500802462cc0671b1969b",
-        "currentDeployment": "dpl_3vakLZK23nRq4hNHQWh9Bgujc526",
+        "currentContentCommit": "8d9fcda3a8555e2c128842429c02abfa458de544",
+        "currentDeployment": "dpl_FREfVMpzee8A43YwWqDk7nnpZFVe",
         "latestProductionWrites": 0,
         "verifiedUrls": [
           "https://aibesttool.com/ai/lindy",
@@ -1930,23 +1980,26 @@
           "https://aibesttool.com/tw/ai/lindy",
           "https://aibesttool.com/ai/make",
           "https://aibesttool.com/cn/ai/make",
-          "https://aibesttool.com/tw/ai/make"
+          "https://aibesttool.com/tw/ai/make",
+          "https://aibesttool.com/ai/n8n",
+          "https://aibesttool.com/cn/ai/n8n",
+          "https://aibesttool.com/tw/ai/n8n"
         ],
-        "currentReviewAction": "Dec26 four existing Lindy/Make→n8n/each-other reasons actually reviewed with current facts and valid original n8n support. Eight date literals plus two EN/CN current-term qualifications only; Make expiry/exhaustion unavailable, no false reversal. Fact commits/postchecks precede same-QA config deployment. Exact READY and once actual native localized full reasons/links/anchors with original canonical/robots/sitemap/keylinks PASS. TW reasons retain original EN fallback; no new Pipedream relation, Tool intake/Research/index write.",
-        "latestReviewCompletedOn": "2026-12-26",
-        "latestReviewCommit": "0905055704e8eedda89500802462cc0671b1969b",
-        "latestReviewDeploymentId": "dpl_3vakLZK23nRq4hNHQWh9Bgujc526",
-        "latestReviewArtifact": ".local/gsc/operations/daily-scheduled-delivery-2026-12-26.json",
+        "currentReviewAction": "Both n8n directions reviewed. Mutual Make and Lindy directions unchanged. TW uses English reasons. Index holds unchanged.",
+        "latestReviewCompletedOn": "2026-12-28",
+        "latestReviewCommit": "8d9fcda3a8555e2c128842429c02abfa458de544",
+        "latestReviewDeploymentId": "dpl_FREfVMpzee8A43YwWqDk7nnpZFVe",
+        "latestReviewArtifact": ".local/gsc/operations/daily-scheduled-delivery-2026-12-28.json",
         "latestReviewProductionWrites": 0,
-        "latestReviewAcceptedAt": "2026-12-26T10:13:03.891Z",
-        "configSha256": "ec50d992e19dac25a0f8c6799971541e73ca293ac8c38456df8156b03cc264f2",
+        "latestReviewAcceptedAt": "2026-12-28T11:56:01.240Z",
+        "configSha256": "837371c94f1623f3a2405cc2b66dba350f3d1ad5b1814937eff6ba92e63ad623",
         "relationshipReviewedOn": {
           "lindy": {
-            "n8n": "2026-12-26",
+            "n8n": "2026-12-28",
             "make": "2026-12-26"
           },
           "make": {
-            "n8n": "2026-12-26",
+            "n8n": "2026-12-28",
             "lindy": "2026-12-26"
           }
         },
@@ -3044,6 +3097,64 @@
         "nextReviewDate": null,
         "currentReviewAction": "Three legacy scope notices verified. Their Tool dates remain unchanged. Fourteen expired recommendations remain hidden because the scope pages lack a decision card and an eligible product identity.",
         "nextAction": "Resume affected directions only after separate identity and scope disposition, fresh facts and target eligibility approval. No daily renewal or index release."
+      },
+      {
+        "id": "honeydo-existing-tool-maintenance",
+        "deliveryType": "existing_tool_maintenance",
+        "toolId": "38b8635f-7d00-4809-813a-052af63c83bd",
+        "status": "production_verified",
+        "ownerAutomation": "ai-best-tool-cluster",
+        "trigger": {
+          "kind": "scheduled_heartbeat",
+          "automationId": "ai-best-tool-cluster",
+          "triggeredAt": "2026-12-28T09:43:27.880Z"
+        },
+        "productionWrites": 1,
+        "artifact": ".local/gsc/operations/daily-scheduled-delivery-2026-12-28.json",
+        "productionUrls": [
+          "https://aibesttool.com/ai/honeydo",
+          "https://aibesttool.com/cn/ai/honeydo",
+          "https://aibesttool.com/tw/ai/honeydo"
+        ],
+        "lastReviewedOn": "2026-12-28",
+        "nextReviewDate": "2027-01-04",
+        "latestMaintenanceCompletedOn": "2026-12-28",
+        "latestMaintenanceAcceptedAt": "2026-12-28T11:56:01.240Z",
+        "latestMaintenanceProductionWrites": 1,
+        "latestMaintenanceCommit": "8d9fcda3a8555e2c128842429c02abfa458de544",
+        "latestMaintenanceDeploymentId": "dpl_FREfVMpzee8A43YwWqDk7nnpZFVe",
+        "latestMaintenanceArtifact": ".local/gsc/operations/daily-scheduled-delivery-2026-12-28.json",
+        "currentReviewAction": "Clarified US free captures, auto-renewal and photo upload conditions. No recognition or account test.",
+        "nextAction": "Review Jan 4 or on material change. Preserve current index scope."
+      },
+      {
+        "id": "tattooai-design-existing-tool-maintenance",
+        "deliveryType": "existing_tool_maintenance",
+        "toolId": "b880e586-db24-4a51-b275-e4933229ca81",
+        "status": "production_verified",
+        "ownerAutomation": "ai-best-tool-cluster",
+        "trigger": {
+          "kind": "scheduled_heartbeat",
+          "automationId": "ai-best-tool-cluster",
+          "triggeredAt": "2026-12-28T09:43:27.880Z"
+        },
+        "productionWrites": 1,
+        "artifact": ".local/gsc/operations/daily-scheduled-delivery-2026-12-28.json",
+        "productionUrls": [
+          "https://aibesttool.com/ai/tattooai-design",
+          "https://aibesttool.com/cn/ai/tattooai-design",
+          "https://aibesttool.com/tw/ai/tattooai-design"
+        ],
+        "lastReviewedOn": "2026-12-28",
+        "nextReviewDate": "2027-01-04",
+        "latestMaintenanceCompletedOn": "2026-12-28",
+        "latestMaintenanceAcceptedAt": "2026-12-28T11:56:01.240Z",
+        "latestMaintenanceProductionWrites": 1,
+        "latestMaintenanceCommit": "8d9fcda3a8555e2c128842429c02abfa458de544",
+        "latestMaintenanceDeploymentId": "dpl_FREfVMpzee8A43YwWqDk7nnpZFVe",
+        "latestMaintenanceArtifact": ".local/gsc/operations/daily-scheduled-delivery-2026-12-28.json",
+        "currentReviewAction": "Clarified one-time credits and premium validity. No purchase, commercial clearance or output test.",
+        "nextAction": "Review Jan 4 or on material change. Preserve current index scope."
       }
     ]
   }
