@@ -21,14 +21,14 @@ export default function N8nPricingDecision({ locale }: { locale: string }) {
         { plan: 'Community', price: '软件免费', allowance: '自托管', fit: '有技术团队，愿意承担部署、安全、备份、升级与恢复' },
         { plan: 'Starter Cloud', price: '€20/月', allowance: '2,500 executions', fit: '小规模生产流程，希望由 n8n 托管' },
         { plan: 'Pro Cloud', price: '€50/月', allowance: '10,000 executions', fit: '执行量更高，需要 Cloud 的协作与管理能力' },
-        { plan: 'Business', price: '€667/月', allowance: '40,000 executions', fit: '仅自托管，需要更多团队治理能力' },
+        { plan: 'Business', price: '€667/月', allowance: '40,000 executions', fit: '少于 100 名员工的公司；仅自托管，需要更多团队治理能力' },
         { plan: 'Enterprise', price: '询价', allowance: '按合同', fit: '需要企业治理、支持，或 Cloud / 自托管选项' },
       ]
     : [
         { plan: 'Community', price: 'Free software', allowance: 'Self-hosted', fit: 'Technical teams ready to own deployment, security, backups, upgrades, and recovery' },
         { plan: 'Starter Cloud', price: '€20/mo', allowance: '2,500 executions', fit: 'Smaller production workflows with n8n managing the service' },
         { plan: 'Pro Cloud', price: '€50/mo', allowance: '10,000 executions', fit: 'Higher execution volume with Cloud collaboration and administration' },
-        { plan: 'Business', price: '€667/mo', allowance: '40,000 executions', fit: 'Self-hosted only, with stronger team governance needs' },
+        { plan: 'Business', price: '€667/mo', allowance: '40,000 executions', fit: 'Companies with fewer than 100 employees; self-hosted only, with stronger team governance needs' },
         { plan: 'Enterprise', price: 'Contact sales', allowance: 'Contract based', fit: 'Enterprise controls, support, or a Cloud / self-hosted choice' },
       ];
   const faqs = cn
@@ -36,13 +36,13 @@ export default function N8nPricingDecision({ locale }: { locale: string }) {
         ['n8n 是免费的吗？', 'Community Edition 软件可以免费自托管，但服务器、数据库、备份、监控、安全和维护都不是零成本。n8n Cloud 和付费自托管套餐另行收费。'],
         ['一次 execution 是什么？', 'Cloud 按完整工作流运行次数计费，而不是按节点数计费。高频定时任务、webhook 和逐消息触发的 AI 工作流都可能快速增加 execution 数。'],
         ['自托管一定比 Cloud 便宜吗？', '不一定。应把基础设施、升级、故障恢复、凭证安全和维护工时计入总成本；只有控制权或规模收益覆盖这些责任时，自托管才更划算。'],
-        ['Community Edition 可以用于商业项目吗？', '源码可见不等于 OSI 开源。Sustainable Use License 对收费托管、白标销售和部分嵌入场景有边界，具体用途应核对官方许可案例。'],
+        ['Community Edition 可以用于商业项目吗？', '源码可见不等于 OSI 开源。官方 FAQ 允许组织内部人员为客户构建、运行流程并连接客户账号，前提是客户不能改变逻辑；外部客户经编辑器、自有界面、API、MCP 或 AI 创建／配置流程则须商业许可。收费托管、白标及付费功能也有许可边界，具体用途应另核。'],
       ]
     : [
         ['Is n8n free?', 'The Community Edition software can be self-hosted for free, but servers, databases, backups, monitoring, security, and maintenance still cost money. n8n Cloud and paid self-hosted plans are separate.'],
         ['What counts as an execution?', 'Cloud billing counts a complete workflow run rather than individual nodes. Frequent schedules, webhooks, and message-triggered AI workflows can increase execution volume quickly.'],
         ['Is self-hosting always cheaper than Cloud?', 'No. Include infrastructure, upgrades, incident recovery, credential security, and maintenance time in total cost. Self-hosting wins only when control or scale offsets those responsibilities.'],
-        ['Can the Community Edition be used commercially?', 'Source-available does not mean OSI open source. The Sustainable Use License has boundaries around paid hosting, white-label resale, and some embedded uses; check the official examples for your case.'],
+        ['Can the Community Edition be used commercially?', 'Source-available does not mean OSI open source. The official FAQ permits internal authors to build and run client workflows and connect client accounts when clients cannot change the logic. Outside customers building or configuring workflows through an editor, custom UI, API, MCP or AI need commercial terms. Paid hosting, white-labeling and licensed features have separate boundaries; confirm the actual use.'],
       ];
 
   return (
@@ -66,7 +66,7 @@ export default function N8nPricingDecision({ locale }: { locale: string }) {
           </p>
         </div>
         <span className='w-fit rounded-full bg-emerald-50 px-3 py-1.5 text-xs font-semibold text-emerald-800 ring-1 ring-emerald-200'>
-          {cn ? '官方来源核查：2026-11-01' : 'Official sources checked: 2026-11-01'}
+          {cn ? '官方来源核查：2026-12-28' : 'Official sources checked: 2026-12-28'}
         </span>
       </div>
 
@@ -97,7 +97,7 @@ export default function N8nPricingDecision({ locale }: { locale: string }) {
         <article className='rounded-xl border border-cyan-100 bg-cyan-50/50 p-5'>
           <h3 className='font-bold text-slate-950'>{cn ? 'Cloud 成本怎么估' : 'How to estimate Cloud cost'}</h3>
           <ul className='mt-3 list-disc space-y-2 pl-5 text-sm leading-6 text-slate-700'>
-            <li>{cn ? '按成功与失败的完整 workflow runs 估算 execution 用量。' : 'Estimate complete workflow runs, including successful and failed runs.'}</li>
+            <li>{cn ? '按真实触发及执行日志估算完整 workflow runs，不按节点数计量，也不假设失败尝试一定不计费。' : 'Estimate complete workflow runs from triggers and execution logs, not node count; do not assume a failed attempt is necessarily unbilled.'}</li>
             <li>{cn ? '把定时、webhook 和聊天消息等不同触发方式分开建模。' : 'Model schedules, webhooks, and chat-message triggers separately.'}</li>
             <li>{cn ? '模型供应商 API 费用与 n8n AI Assistant credits 分开计算。' : 'Keep model-provider API charges separate from n8n AI Assistant credits.'}</li>
           </ul>
