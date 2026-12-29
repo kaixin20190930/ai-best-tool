@@ -1,5 +1,6 @@
 'use server';
 
+import { getTaskPageRouteDecision } from '@/lib/seo/taskPageApproval';
 import { getDecisionEvidenceBundle } from '@/lib/services/decision/evidence';
 import {
   getActiveDecisionTasks,
@@ -13,6 +14,7 @@ import {
   type DecisionFinderConstraints,
   type DecisionRecommendationRole,
 } from '@/lib/services/decision/rules';
+import getPublicTaskPage from '@/lib/services/decision/taskPage';
 
 export type DecisionFinderActionResult =
   | {
@@ -28,6 +30,7 @@ export type DecisionFinderActionResult =
           toolId: string;
           toolName: string;
           toolSlug: string;
+          meetingRationale?: Record<string, string>;
           matchedConditions: string[];
           unresolvedUnknowns: string[];
           evidenceClaimIds: string[];
@@ -126,6 +129,13 @@ export async function runDecisionFinderAction(input: {
       candidates,
       constraints: normalizeConstraints(input.constraints, activeTask),
     });
+    // The comparison has its own editorial and freshness gates, separate from a single match.
+    const meetingPage =
+      activeTask.slug === 'meeting-notes' &&
+      result.recommendations.length > 0 &&
+      getTaskPageRouteDecision('/tasks/meeting-notes') === 'approved'
+        ? await getPublicTaskPage(activeTask.slug, input.locale)
+        : null;
 
     return {
       success: true,
@@ -146,6 +156,7 @@ export async function runDecisionFinderAction(input: {
           toolId: recommendation.toolId,
           toolName: recommendation.toolName,
           toolSlug: toolsById.get(recommendation.toolId)?.slug || '',
+          meetingRationale: meetingPage?.tools.find((tool) => tool.identity.id === recommendation.toolId)?.rationale,
           matchedConditions: recommendation.matchedConditions,
           unresolvedUnknowns: recommendation.unresolvedUnknowns,
           evidenceClaimIds: recommendation.evidenceClaimIds,

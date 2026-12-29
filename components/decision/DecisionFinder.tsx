@@ -109,7 +109,11 @@ export default function DecisionFinder({
 
   useEffect(() => {
     const stored = readStoredState();
-    if (stored && tasks.some((task) => task.id === stored.taskId)) setState(stored);
+    const storedTask = tasks.find((task) => task.id === stored?.taskId);
+    if (stored && storedTask) {
+      // Restore meeting inputs only. A past result may outlive the evidence or page approval.
+      setState(storedTask.slug === 'meeting-notes' ? { ...stored, result: null } : stored);
+    }
     setHydrated(true);
     metrics.track((flowInstanceId) => ({
       eventName: 'find_tools_view',
@@ -585,6 +589,10 @@ export default function DecisionFinder({
             {state.result.recommendations.map((recommendation) => {
               const copy = roleCopy[recommendation.role];
               const Icon = copy.icon;
+              const rationale =
+                selectedTask?.slug === 'meeting-notes' && recommendation.meetingRationale
+                  ? localized(recommendation.meetingRationale, locale)
+                  : '';
               return (
                 <article
                   key={recommendation.role}
@@ -606,12 +614,30 @@ export default function DecisionFinder({
                       </span>
                     ) : null}
                   </div>
-                  <div className='mt-4 flex flex-wrap gap-2'>
-                    {recommendation.matchedConditions.map((condition) => (
-                      <span key={condition} className='rounded-full bg-slate-100 px-2.5 py-1 text-xs text-slate-700'>
-                        {condition.replace(/_/g, ' ')}
-                      </span>
-                    ))}
+                  {rationale && (
+                    <div className='mt-4 text-sm leading-6 text-slate-700'>
+                      <p>{rationale}</p>
+                      <Link
+                        href='/tasks/meeting-notes'
+                        prefetch={false}
+                        className='font-semibold text-cyan-800 underline'
+                      >
+                        {locale === 'tw'
+                          ? '比較三款工具的方案、限制與依據'
+                          : isChinese
+                            ? '对比三款工具的套餐、限制和依据'
+                            : 'Compare plans, limits and sources for all three tools'}
+                      </Link>
+                    </div>
+                  )}
+                  <div className='mt-4 flex flex-wrap gap-2 empty:hidden'>
+                    {recommendation.matchedConditions
+                      .filter((condition) => !rationale || !condition.startsWith('task_fit:'))
+                      .map((condition) => (
+                        <span key={condition} className='rounded-full bg-slate-100 px-2.5 py-1 text-xs text-slate-700'>
+                          {condition.replace(/_/g, ' ')}
+                        </span>
+                      ))}
                   </div>
                   {recommendation.unresolvedUnknowns.length > 0 ? (
                     <p className='mt-4 text-sm leading-6 text-amber-800'>
