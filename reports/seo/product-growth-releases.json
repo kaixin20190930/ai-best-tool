@@ -99,23 +99,54 @@
           "https://aibesttool.com/cn/find-tools",
           "https://aibesttool.com/tw/find-tools"
         ],
-        "currentContentCommit": "60eeea0a898a265b4131d122297c7376be3a0284",
-        "currentDeployment": "dpl_CsFEUQEcLBwEWWfHorKNAXNV6Qvy",
+        "currentContentCommit": "d9a9481fec946434c3cba828ff89f27cee4481f7",
+        "currentDeployment": "dpl_2yYtUKb6ctE215DM5NGeDMnEGy3U",
         "trigger": {
           "kind": "manual_user_request",
           "requestedOn": "2026-12-29"
         },
         "completedOn": "2026-12-29",
-        "acceptedAt": "2026-12-29T05:55:35.446Z",
-        "artifact": ".local/gsc/operations/daily-manual-delivery-2026-12-29.json",
+        "acceptedAt": "2026-12-29T08:22:57.328Z",
+        "artifact": ".local/gsc/operations/meeting-delivery-2026-12-29.json",
         "productionWrites": 0,
-        "nextReviewDate": "2026-12-30",
-        "currentReviewAction": "Meeting reference links and constraint checks verified in three locales with default and required-export inputs. Noindex and sitemap exclusion retained.",
+        "nextReviewDate": "2027-01-04",
+        "currentReviewAction": "Verified the default Fathom recommendation, reviewed rationale, localized comparison and tool links in three locales. Restored inputs do not restore a stale meeting card. Required export leaves three unverified candidates and no formal match.",
         "limits": [
-          "No qualified meeting recommendations. The separate task detail remains unavailable. No Task, Fit or claim writes.",
-          "English viewport overflow at 1200 px persists without the results panel."
+          "TW uses the existing Simplified Chinese rationale fallback. The English shell still overflows at 1200 px.",
+          "Finder stays noindex, follow and excluded from the sitemap. Shared evidence writes recorded only under meeting-notes-task-evidence."
         ],
-        "nextAction": "Resume the separate meeting evidence review when transactional access is available. Verify revised wording and matching before counting recommendations. Do not republish the three Tool records."
+        "nextAction": "Review the shared meeting evidence and both surfaces together on Jan 4 before expiry at 08:00 Shanghai on Jan 5. Retain the export hold until supporting evidence is available.",
+        "lastReviewedOn": "2026-12-29",
+        "reviewDueAt": "2027-01-05T00:00:00Z"
+      },
+      {
+        "id": "meeting-notes-task-evidence",
+        "deliveryType": "existing_page_experience",
+        "ownerAutomation": "ai-best-tool-cluster",
+        "trigger": {
+          "kind": "manual_user_request",
+          "requestedOn": "2026-12-29"
+        },
+        "completedOn": "2026-12-29",
+        "status": "production_verified",
+        "artifact": ".local/gsc/operations/meeting-delivery-2026-12-29.json",
+        "lastReviewedOn": "2026-12-29",
+        "nextReviewDate": "2027-01-04",
+        "reviewDueAt": "2027-01-05T00:00:00Z",
+        "nextAction": "Review the shared meeting evidence and both surfaces together on Jan 4 before expiry at 08:00 Shanghai on Jan 5. Retain the export hold until supporting evidence is available.",
+        "productionUrls": [
+          "https://aibesttool.com/tasks/meeting-notes",
+          "https://aibesttool.com/cn/tasks/meeting-notes",
+          "https://aibesttool.com/tw/tasks/meeting-notes"
+        ],
+        "currentContentCommit": "9bdacab7cead585065a3c29501ba459fff8e2170",
+        "currentDeployment": "dpl_HyPNLGjud7VJsCN7u7Sq9RGqubLM",
+        "acceptedAt": "2026-12-29T07:49:41.559Z",
+        "productionWrites": 30,
+        "currentReviewAction": "Restored the approved meeting task in three locales. Verified Fathom, Fireflies and Otter with seven official evidence links, conditions, plan limits and review dates. One source, seven claims, fourteen evidence links, three profiles, three fits and two task capabilities.",
+        "limits": [
+          "No Tool changes, new index release or sitemap additions. All three pages are self-canonical and noindex, follow. TW reuses the existing Chinese fallback."
+        ]
       },
       {
         "id": "coddy-scheduled-full-delivery",
