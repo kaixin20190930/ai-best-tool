@@ -79,7 +79,18 @@ assert.equal(groups[0].windows.length, 2);
 assert.equal(groups[0].windows[1].verifiedAt, duplicate.verifiedAt, 'older verification survives grouping');
 assert.equal(groups[0].windows[1].reviewDueAt, duplicate.reviewDueAt);
 assert.notEqual(groups[0].label, new URL(groups[0].sourceUrl).hostname, 'source purpose is visible');
-assert.equal(meetingNotesConstraints(model, true).length, 4);
+assert.equal(meetingNotesConstraints(model, true).length, 3, 'Otter quotas need the pricing source');
+const otter = model.tools.find((t) => t.evidence.some((e) => e.sourceUrl.startsWith('https://help.otter.ai/')))!;
+const pricing = { ...otter.evidence[0], sourceUrl: 'https://otter.ai/pricing' };
+const current = {
+  ...model,
+  tools: model.tools.map((t) => (t === otter ? { ...t, evidence: [...t.evidence, pricing] } : t)),
+};
+const checks = meetingNotesConstraints(current, true);
+assert.equal(checks.length, 4);
+assert.ok(checks.some((s) => s.includes('每个团队共享 400 分钟')));
+assert.ok(checks.some((s) => s.includes('25 段对话')));
+assert.ok(meetingNotesConstraints(current, false).some((s) => s.includes('first five calls each month')));
 assert.equal(
   meetingNotesConstraints({ ...model, tools: [] }, true).length,
   0,
@@ -106,7 +117,8 @@ assert.doesNotMatch(sql, /INSERT INTO|DELETE FROM|ALTER TABLE|CREATE TABLE|DISAB
 assert.doesNotMatch(sql, /review_due_at\s*=/, 'do not extend freshness');
 const route = readFileSync('app/[locale]/(with-footer)/tasks/[slug]/page.tsx', 'utf8');
 assert.match(route, /model.slug === 'meeting-notes'/);
-assert.match(route, /isMeetingNotes && isChinese \? '会议工具选择指南' : 'Task decision guide'/, 'other clusters keep their heading');
+assert.match(route, /let eyebrow = 'Task decision guide'/);
+assert.match(route, /if \(isMeetingNotes\) \{\s*eyebrow = isChinese \? '会议工具选择指南' : eyebrow/);
 assert.match(route, /请再次选择会议纪要任务/);
 assert.match(route, /按隐私和导出要求继续筛选/);
 assert.match(route, /indexable: false/);
