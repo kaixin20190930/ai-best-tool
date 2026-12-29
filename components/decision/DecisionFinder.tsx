@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, useTransition } from 'react';
 import { ArrowRight, CheckCircle2, CircleDollarSign, Loader2, RotateCcw, ShieldCheck, Sparkles } from 'lucide-react';
 
 import { createDecisionEventDispatcher, type DecisionEventDispatcher } from '@/lib/analytics/decisionEvents/client';
+import { getLocalizedToolPath } from '@/lib/config/toolRouteAliases';
 import type { DecisionTaskOption } from '@/lib/services/decision/repository';
 import type { DecisionFinderConstraints } from '@/lib/services/decision/rules';
 import { Button } from '@/components/ui/button';
@@ -13,6 +14,30 @@ import { Link } from '@/app/navigation';
 
 const STORAGE_KEY = 'aibesttool:decision-finder:v2';
 const STORAGE_TTL_MS = 24 * 60 * 60 * 1000;
+
+const meetingChecks = [
+  {
+    slug: 'fathom',
+    name: 'Fathom',
+    en: 'Will copying the transcript work, or do you need a downloadable file?',
+    cn: '复制转录文本是否够用？是否必须直接下载文件？',
+    tw: '複製逐字稿是否夠用？是否必須直接下載檔案？',
+  },
+  {
+    slug: 'fireflies',
+    name: 'Fireflies',
+    en: 'Do your workspace plan and admin permissions allow the export format you need?',
+    cn: '工作区套餐和管理员权限都允许导出所需格式吗？',
+    tw: '工作區方案和管理員權限都允許匯出所需格式嗎？',
+  },
+  {
+    slug: 'otter-ai',
+    name: 'Otter.ai',
+    en: 'Can your device handle a bilingual meeting? Is plain text enough for your notes?',
+    cn: '你的设备支持双语会议转录吗？纯文本能满足交付要求吗？',
+    tw: '你的裝置支援雙語會議轉錄嗎？純文字能滿足交付需求嗎？',
+  },
+];
 
 interface FinderState {
   taskId: string;
@@ -80,6 +105,7 @@ export default function DecisionFinder({
   const [hydrated, setHydrated] = useState(false);
   const [feedback, setFeedback] = useState<{ tone: 'success' | 'error'; message: string } | null>(null);
   const [isPending, startTransition] = useTransition();
+  const requestVersion = useRef(0);
 
   useEffect(() => {
     const stored = readStoredState();
@@ -100,12 +126,17 @@ export default function DecisionFinder({
   }, [hydrated, state]);
 
   const selectedTask = tasks.find((task) => task.id === state.taskId) || null;
+  const checks =
+    selectedTask?.slug === 'meeting-notes' && state.result?.taskId === selectedTask.id
+      ? meetingChecks.filter((item) => state.result?.meetingReviewSlugs?.includes(item.slug))
+      : [];
   const configuredFields = Array.isArray(selectedTask?.constraintSchema.fields)
     ? selectedTask.constraintSchema.fields.filter((field): field is string => typeof field === 'string')
     : [];
   const constraintEnabled = (field: string) => configuredFields.length === 0 || configuredFields.includes(field);
 
   const updateConstraints = (patch: Partial<DecisionFinderConstraints>) => {
+    requestVersion.current += 1;
     setState((current) => ({
       ...current,
       constraints: { ...current.constraints, ...patch },
@@ -121,14 +152,14 @@ export default function DecisionFinder({
     }
     const trackConstraint = (
       constraintKey:
-      | 'role'
-      | 'team_size'
-      | 'budget'
-      | 'budget_period'
-      | 'integrations'
-      | 'data_sensitivity'
-      | 'self_host'
-      | 'export',
+        | 'role'
+        | 'team_size'
+        | 'budget'
+        | 'budget_period'
+        | 'integrations'
+        | 'data_sensitivity'
+        | 'self_host'
+        | 'export',
       constraintValueCode: string,
     ) =>
       metrics.track((flowInstanceId) => ({
@@ -145,7 +176,11 @@ export default function DecisionFinder({
     if (constraintEnabled('team_size')) {
       trackConstraint('team_size', state.constraints.teamSizeBand || 'unknown');
     }
-    if (constraintEnabled('budget') && state.constraints.budgetMax !== null && state.constraints.budgetMax !== undefined) {
+    if (
+      constraintEnabled('budget') &&
+      state.constraints.budgetMax !== null &&
+      state.constraints.budgetMax !== undefined
+    ) {
       trackConstraint('budget', 'redacted');
       trackConstraint('budget_period', state.constraints.budgetPeriod || 'unknown');
     }
@@ -162,12 +197,14 @@ export default function DecisionFinder({
       trackConstraint('export', state.constraints.exportRequired ? 'required' : 'not_required');
     }
     setFeedback(null);
+    const version = ++requestVersion.current;
     startTransition(async () => {
       const response = await runDecisionFinderAction({
         taskId: state.taskId,
         locale,
         constraints: state.constraints,
       });
+      if (version !== requestVersion.current) return;
       if (!response.success) {
         setFeedback({
           tone: 'error',
@@ -205,15 +242,22 @@ export default function DecisionFinder({
           hasUnknown: response.data.recommendations.some((item) => item.unresolvedUnknowns.length > 0),
         }));
       }
-      setState((current) => ({ ...current, result: response.data }));
+      setState((current) =>
+        current.taskId === response.data.taskId ? { ...current, result: response.data } : current,
+      );
+      const noMatch = isChinese
+        ? '暂无符合全部条件的建议，请查看核验说明。'
+        : 'No verified match yet. See the checks below.';
+      const matched = isChinese ? '已根据已核验证据生成结果。' : 'Results generated from verified evidence.';
       setFeedback({
         tone: 'success',
-        message: isChinese ? '已根据已核验证据生成结果。' : 'Results generated from verified evidence.',
+        message: response.data.recommendations.length ? matched : noMatch,
       });
     });
   };
 
   const reset = () => {
+    requestVersion.current += 1;
     window.localStorage.removeItem(STORAGE_KEY);
     setState({ taskId: '', constraints: defaultConstraints, result: null });
     setFeedback(null);
@@ -284,6 +328,7 @@ export default function DecisionFinder({
                 key={task.id}
                 type='button'
                 onClick={() => {
+                  requestVersion.current += 1;
                   setState({ taskId: task.id, constraints: defaultConstraints, result: null });
                   setFeedback(null);
                   metrics.track((flowInstanceId) => ({
@@ -337,7 +382,8 @@ export default function DecisionFinder({
                 <select
                   value={state.constraints.teamSizeBand}
                   onChange={(event) =>
-                    updateConstraints({ teamSizeBand: event.target.value as DecisionFinderConstraints['teamSizeBand'] })}
+                    updateConstraints({ teamSizeBand: event.target.value as DecisionFinderConstraints['teamSizeBand'] })
+                  }
                   className='h-11 rounded-xl border border-slate-300 bg-white px-3 text-slate-950'
                 >
                   <option value='unknown'>{isChinese ? '暂不确定' : 'Not sure'}</option>
@@ -358,7 +404,8 @@ export default function DecisionFinder({
                     step='1'
                     value={state.constraints.budgetMax ?? ''}
                     onChange={(event) =>
-                      updateConstraints({ budgetMax: event.target.value ? Number(event.target.value) : null })}
+                      updateConstraints({ budgetMax: event.target.value ? Number(event.target.value) : null })
+                    }
                     placeholder={isChinese ? '不限制' : 'No cap'}
                     className='h-11 min-w-0 rounded-xl border border-slate-300 bg-white px-3 text-slate-950'
                   />
@@ -367,7 +414,8 @@ export default function DecisionFinder({
                     onChange={(event) =>
                       updateConstraints({
                         budgetPeriod: event.target.value as DecisionFinderConstraints['budgetPeriod'],
-                      })}
+                      })
+                    }
                     className='h-11 rounded-xl border border-slate-300 bg-white px-2 text-slate-950'
                   >
                     <option value='month'>{isChinese ? '每月' : 'Month'}</option>
@@ -385,7 +433,8 @@ export default function DecisionFinder({
                   onChange={(event) =>
                     updateConstraints({
                       dataSensitivity: event.target.value as DecisionFinderConstraints['dataSensitivity'],
-                    })}
+                    })
+                  }
                   className='h-11 rounded-xl border border-slate-300 bg-white px-3 text-slate-950'
                 >
                   <option value='low'>{isChinese ? '普通' : 'Low'}</option>
@@ -402,7 +451,8 @@ export default function DecisionFinder({
                   type='text'
                   value={(state.constraints.integrationKeys || []).join(', ')}
                   onChange={(event) =>
-                    updateConstraints({ integrationKeys: event.target.value.split(',').map((value) => value.trim()) })}
+                    updateConstraints({ integrationKeys: event.target.value.split(',').map((value) => value.trim()) })
+                  }
                   placeholder='Slack, Notion'
                   className='h-11 rounded-xl border border-slate-300 bg-white px-3 text-slate-950'
                 />
@@ -498,6 +548,37 @@ export default function DecisionFinder({
                 ? `有 ${state.result.needsVerification} 个候选仍需核验，${state.result.excluded} 个触发了硬性排除。`
                 : `${state.result.needsVerification} candidates need verification and ${state.result.excluded} hit a hard exclusion.`}
             </p>
+            {checks.length > 0 && (
+              <div className='mt-5 border-t border-amber-700/50 pt-4'>
+                <h3 className='font-semibold text-white'>
+                  {locale === 'tw'
+                    ? '錄音前先確認同意與分享範圍'
+                    : isChinese
+                      ? '录音前先确认同意与分享范围'
+                      : 'Check consent and sharing before recording'}
+                </h3>
+                <p className='mt-2 text-sm text-slate-300'>
+                  {locale === 'tw'
+                    ? '以下資料供查核，尚未確認符合你的條件。'
+                    : isChinese
+                      ? '以下资料供核对，尚未确认符合你的条件。'
+                      : 'Use these references to check your requirements. Suitability is still unverified.'}
+                </p>
+                <ul className='mt-3 space-y-3 text-sm leading-6 text-slate-200'>
+                  {checks.map((item) => (
+                    <li key={item.slug}>
+                      <a
+                        className='font-semibold text-cyan-300 underline underline-offset-4'
+                        href={getLocalizedToolPath(item.slug, locale)}
+                      >
+                        {item.name}
+                      </a>{' '}
+                      {locale === 'tw' ? item.tw : isChinese ? item.cn : item.en}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
           </div>
         ) : (
           <div className='mt-6 grid gap-4'>
@@ -556,7 +637,8 @@ export default function DecisionFinder({
                             resultId: state.result?.resultId || '',
                             toolId: recommendation.toolId,
                             entryPoint: 'finder_result',
-                          }))}
+                          }))
+                        }
                         className='text-sm font-semibold text-cyan-800 hover:text-cyan-950'
                       >
                         {isChinese ? '查看工具判断' : 'Open tool decision'} →

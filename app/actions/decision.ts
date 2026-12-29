@@ -16,28 +16,29 @@ import {
 
 export type DecisionFinderActionResult =
   | {
-    success: true;
-    data: {
-      resultId: string;
-      rulesVersion: string;
-      taskId: string;
-      recommendations: Array<{
-        role: DecisionRecommendationRole;
-        rankOrder: number;
-        toolId: string;
-        toolName: string;
-        toolSlug: string;
-        matchedConditions: string[];
-        unresolvedUnknowns: string[];
-        evidenceClaimIds: string[];
-        monthlyCost: number | null;
-        currency: string | null;
-      }>;
-      needsVerification: number;
-      excluded: number;
-      zeroReasonCode: 'no_published_fit' | 'no_candidate_after_rules' | null;
-    };
-  }
+      success: true;
+      data: {
+        resultId: string;
+        rulesVersion: string;
+        taskId: string;
+        meetingReviewSlugs?: string[];
+        recommendations: Array<{
+          role: DecisionRecommendationRole;
+          rankOrder: number;
+          toolId: string;
+          toolName: string;
+          toolSlug: string;
+          matchedConditions: string[];
+          unresolvedUnknowns: string[];
+          evidenceClaimIds: string[];
+          monthlyCost: number | null;
+          currency: string | null;
+        }>;
+        needsVerification: number;
+        excluded: number;
+        zeroReasonCode: 'no_published_fit' | 'no_candidate_after_rules' | null;
+      };
+    }
   | { success: false; code: string; message: string; retryable: boolean };
 
 const uuidPattern = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
@@ -59,8 +60,8 @@ function normalizeConstraints(input: DecisionFinderConstraints, task: DecisionTa
     currency: /^[A-Z]{3}$/.test(input.currency || '') ? input.currency : 'USD',
     integrationKeys: enabled('integrations')
       ? Array.from(
-        new Set((input.integrationKeys || []).map((value) => value.trim().toLowerCase()).filter(Boolean)),
-      ).slice(0, 20)
+          new Set((input.integrationKeys || []).map((value) => value.trim().toLowerCase()).filter(Boolean)),
+        ).slice(0, 20)
       : [],
     dataSensitivity: enabled('data_sensitivity') ? input.dataSensitivity || 'low' : 'low',
     selfHostRequired: enabled('self_host') && Boolean(input.selfHostRequired),
@@ -132,6 +133,13 @@ export async function runDecisionFinderAction(input: {
         resultId,
         rulesVersion: result.rulesVersion,
         taskId: result.taskId,
+        // Keep unresolved references separate from ranked results and never surface hard exclusions.
+        meetingReviewSlugs:
+          activeTask.slug === 'meeting-notes' && !result.recommendations.length
+            ? result.evaluations
+                .filter((entry) => entry.state === 'needs_verification')
+                .map((entry) => toolsById.get(entry.toolId)?.slug || '')
+            : undefined,
         recommendations: result.recommendations.map((recommendation) => ({
           role: recommendation.role,
           rankOrder: recommendation.rankOrder,
