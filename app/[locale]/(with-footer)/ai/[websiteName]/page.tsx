@@ -974,16 +974,16 @@ function getPriorityToolOfficialEvidence(websiteName: string, locale: string): P
           title: '论文覆盖、检索深度和研究边界',
           summary:
             '以下信息来自 Consensus 官方帮助中心；检索模式、论文数量和套餐额度会变化，严谨研究仍应复核原论文和正式数据库。',
-          checkedAt: '2026-09-01',
+          checkedAt: TOOL_MAINTENANCE_REVIEWS.consensus.checkedAt,
           facts: [
             {
               label: '语料范围',
               value:
-                '官方帮助中心记录的数据库覆盖超过 2.2 亿篇同行评审论文；能否查看或下载全文仍取决于开放获取或个人/机构订阅。',
+                '官方称数据库覆盖超过 4 亿篇同行评审论文。查看或下载全文仍取决于开放获取或个人、机构订阅。',
             },
             {
               label: '套餐边界',
-              value: 'Free 提供不限量 Papers 搜索，但 Pro、Deep Review、Study Snapshot 及 API/MCP 调用有不同月度额度。',
+              value: '免费版的论文检索有用量限制。网页端、API 和 MCP 共享每月额度，研究深度越高通常消耗越多。',
             },
             {
               label: '研究边界',
@@ -1000,7 +1000,7 @@ function getPriorityToolOfficialEvidence(websiteName: string, locale: string): P
               href: 'https://help.consensus.app/en/articles/10055108-consensus-research-database',
             },
             { label: '官方套餐说明', href: 'https://help.consensus.app/en/articles/10087865-subscription-plans' },
-            { label: '官方 Deep Review 使用说明', href: TOOL_MAINTENANCE_REVIEWS.consensus.sources[2] },
+            { label: '官方 Pro 用量说明', href: TOOL_MAINTENANCE_REVIEWS.consensus.sources[2] },
             { label: '独立同行评审', href: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC12318603/' },
           ],
         }
@@ -1009,17 +1009,17 @@ function getPriorityToolOfficialEvidence(websiteName: string, locale: string): P
           title: 'Paper coverage, search depth, and research boundaries',
           summary:
             'These facts come from the Consensus help center. Search modes, corpus size, and plan allowances can change; rigorous work must still verify source papers and formal databases.',
-          checkedAt: '2026-09-01',
+          checkedAt: TOOL_MAINTENANCE_REVIEWS.consensus.checkedAt,
           facts: [
             {
               label: 'Corpus scope',
               value:
-                'Official documentation lists more than 220 million peer-reviewed papers; viewing or downloading full text still depends on open access or personal and institutional subscriptions.',
+                'Consensus reports over 400 million peer-reviewed papers. Viewing or downloading the full text still depends on open access or a personal or institutional subscription.',
             },
             {
               label: 'Plan boundary',
               value:
-                'Free includes unlimited Papers searches, while Pro messages, Deep Reviews, Study Snapshots, and API or MCP calls have plan-specific allowances.',
+                'Free has limited paper searches. The web app, API and MCP share one monthly allowance. Higher research effort generally consumes more of it.',
             },
             {
               label: 'Research boundary',
@@ -1040,7 +1040,7 @@ function getPriorityToolOfficialEvidence(websiteName: string, locale: string): P
               label: 'Official plan guide',
               href: 'https://help.consensus.app/en/articles/10087865-subscription-plans',
             },
-            { label: 'Official Deep Review guide', href: TOOL_MAINTENANCE_REVIEWS.consensus.sources[2] },
+            { label: 'Official Pro usage guide', href: TOOL_MAINTENANCE_REVIEWS.consensus.sources[2] },
             { label: 'Independent peer-reviewed review', href: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC12318603/' },
           ],
         };

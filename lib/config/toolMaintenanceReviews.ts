@@ -1,21 +1,21 @@
 const TOOL_MAINTENANCE_REVIEWS = {
   consensus: {
     id: 'f15873ae-c6ef-4f0a-b811-b40c2aba76ab',
-    checkedAt: '2026-09-06',
-    nextReviewDate: '2026-10-06',
-    outcome: 'reviewed_no_change',
+    checkedAt: '2026-12-30',
+    nextReviewDate: '2027-01-06',
+    outcome: 'fact_updated',
     changeSummary:
-      'Current official plan, corpus, full-text and Deep Review facts remain aligned with the production profile.',
-    scope: 'Official plan, corpus, full-text and Deep Review boundaries; not a new market validation or hands-on test.',
-    unresolved: ['Independent review source requires browser verification; previous market validation date retained.'],
+      'Updated shared usage, paid overage conditions and the reported corpus size.',
+    scope: 'Official plans, monthly usage and full-text access. No new market validation or hands-on test.',
+    unresolved: ['Account allowances and retrieval accuracy untested. Prior market validation retained.'],
     note: {
-      en: 'Start with a question you already know and inspect the cited papers. On Free, a Deep Review also consumes a Pro message; a full-text checkmark indicates full-text analysis, not a right to download the article. Save the search terms and verify methods before reusing a conclusion.',
-      zh: '先用一个已有判断的问题试查，并逐条阅读引用。免费版 Deep Review 也会消耗一次 Pro 消息；全文勾选标记表示分析使用了全文，不代表获得论文下载权限。保留检索词，核对研究方法后再引用结论。',
+      en: 'Check the reset date under Settings > Usage before a large search. Pro and Deep allow extra usage billed monthly if enabled. It is off by default. Check the cited papers before reusing any conclusion.',
+      zh: '大规模检索前先在 Settings > Usage 核对重置日期。Pro 和 Deep 的额外用量默认关闭，启用后按月计费。引用结论前请核对原文。',
     },
     sources: [
       'https://help.consensus.app/en/articles/10087865-subscription-plans',
       'https://help.consensus.app/en/articles/10055108-consensus-research-database',
-      'https://help.consensus.app/en/articles/11740827-how-to-use-deep-review',
+      'https://help.consensus.app/en/articles/11408820-what-do-you-get-with-a-pro-subscription',
     ],
   },
   gamma: {

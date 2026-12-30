@@ -44,8 +44,8 @@ export const REVIEWED_TOOL_RELATIONSHIPS: Record<string, ReviewedToolRelationshi
     {
       "relatedToolSlug": "gumloop",
       "relationshipType": "overlaps",
-      "reviewedAt": "2026-12-27",
-      "reviewDueAt": "2027-01-03",
+      "reviewedAt": "2026-12-30",
+      "reviewDueAt": "2027-01-06",
       "rationale": {
         "cn": "当跨应用研究和写入需要逐工具允许、询问或拒绝时，比较 Gumloop，并先确认连接的是个人、团队还是代理账户。以网页线索提取和补全导出为主时，先评估 Bardeen。两者都有 AI。Gumloop 的模型、工具调用、计算和编排费用不能直接换算成 Bardeen 的动作输出行积分。用同一任务验证权限与写入审批，另核费用。未实测准确性、审批执行或无人值守可靠性。",
         "en": "Compare Gumloop for cross-app research and writes that need per-tool allow, ask or deny controls. Check whose connected account is used. Evaluate Bardeen for web lead extraction and enriched exports. Both offer AI. Gumloop model, tool, compute and orchestration costs cannot be converted directly into Bardeen action-output-row credits. Pilot the same job to verify permissions, approvals and fees. Accuracy, approval enforcement and unattended reliability were not tested."
@@ -68,8 +68,8 @@ export const REVIEWED_TOOL_RELATIONSHIPS: Record<string, ReviewedToolRelationshi
     {
       "relatedToolSlug": "activepieces",
       "relationshipType": "overlaps",
-      "reviewedAt": "2026-12-27",
-      "reviewDueAt": "2027-01-03",
+      "reviewedAt": "2026-12-30",
+      "reviewDueAt": "2027-01-06",
       "rationale": {
         "cn": "必须在自己的基础设施运行工作流时，比较 Activepieces，并确认版本许可、数据库、队列、备份与升级责任。希望直接托管时可保留 Zapier，Activepieces 也提供云服务。两者都有 AI。自托管核心不包含所有付费能力，Activepieces 的定价页与工作流说明对 API 权限口径不同。核对实际账户、Zapier 任务和模型费用，未实测成本或可靠性。",
         "en": "Compare Activepieces if workflows must run on your infrastructure. Verify the edition, license and who operates databases, queues, backups and upgrades. Stay with managed Zapier if it meets your needs without that work. Activepieces also offers cloud hosting. Both offer AI. The self-hosted core excludes some paid features, and Activepieces pricing and workflow guidance differ on API access. Check account permissions, Zapier tasks and model fees. Costs and reliability were not tested."
@@ -93,8 +93,8 @@ export const REVIEWED_TOOL_RELATIONSHIPS: Record<string, ReviewedToolRelationshi
     {
       "relatedToolSlug": "gumloop",
       "relationshipType": "overlaps",
-      "reviewedAt": "2026-12-27",
-      "reviewDueAt": "2027-01-03",
+      "reviewedAt": "2026-12-30",
+      "reviewDueAt": "2027-01-06",
       "rationale": {
         "cn": "需要按连接器区分读取与写入/删除、配置逐工具允许/询问/拒绝规则时比较 Gumloop；其写入审批预设也覆盖未知风险工具，应先确认使用个人、团队还是 Agent 持有的账号。偏好先明确触发、分支、循环及关键审批点时评估 Activepieces 流程。两者都有 Agent 与人工审批，不是能力二选一。用同一任务核对账号权限、审批及模型、工具、计算和编排费用；未实测成本或可靠性，配置审批不等于无人监督保证。",
         "en": "Compare Gumloop when you need connector read versus write/delete approval presets and per-tool allow/ask/deny rules. Its write-approval preset also covers unknown-risk tools; first check whether personal, team, or agent-owned accounts will be used. Evaluate Activepieces flows when you prefer explicit triggers, branches, loops, and key approval points. Both offer agents and human approvals, not mutually exclusive capabilities. Pilot the same task to check account permissions, approvals, and model, tool, compute, and orchestration charges. Cost and reliability have not been tested; configured approval does not guarantee safe unattended work."
@@ -174,11 +174,11 @@ export const REVIEWED_TOOL_RELATIONSHIPS: Record<string, ReviewedToolRelationshi
     {
       "relatedToolSlug": "gemini",
       "relationshipType": "alternative",
-      "reviewedAt": "2026-12-27",
-      "reviewDueAt": "2027-01-03",
+      "reviewedAt": "2026-12-30",
+      "reviewDueAt": "2027-01-06",
       "rationale": {
-        "cn": "如果工作依赖已连接的 Google 应用，可用一份能分享的文件比较 Gemini 和 Claude。若主要在 Claude 内写作或编程，先看切换后要开放哪些权限。两边的付费套餐都有限额，API 权益需另查。个人账号关闭 Gemini 历史记录也不保证立即删除数据。未实测同一任务的成本和质量。",
-        "en": "If your work depends on connected Google apps, compare Gemini with Claude on a file you can share. For writing or coding inside Claude, check which permissions a switch would require. Paid plans have usage limits. Check API access separately. Turning off Gemini History on a personal account does not guarantee immediate deletion. We have not tested cost or quality on the same task."
+        "cn": "工作依赖 Google 关联应用时，可用一份允许分享的文档试用 Gemini。个人账号在网页版接入应用需要登录并开启 History，关闭后聊天仍会随账号保留约两个月。若 Claude 项目已能完成任务，可保留原流程。两边付费仍有限额，未实测费用和质量。",
+        "en": "If you need connected Google apps, try Gemini on a document you can share. Personal web use of Connected Apps requires sign-in and History. Turning History off still leaves chats on the account for around two months. Stay with Claude if its projects cover the task. Both paid plans have limits. We have not compared cost or quality."
       }
     },
     relationship('gpt_4o', 'alternative', {
@@ -188,11 +188,11 @@ export const REVIEWED_TOOL_RELATIONSHIPS: Record<string, ReviewedToolRelationshi
     {
       "relatedToolSlug": "poe",
       "relationshipType": "overlaps",
-      "reviewedAt": "2026-12-27",
-      "reviewDueAt": "2027-01-03",
+      "reviewedAt": "2026-12-30",
+      "reviewDueAt": "2027-01-06",
       "rationale": {
-        "cn": "想在一个入口试用多个机器人，可比较 Poe。若依赖 Claude 原生文件和工作区权限，先保留原有流程。上传文件或付款前，核对具体机器人的隐私标识和算力点消耗。Poe 点数、Claude 订阅和 API 权益分别计算。未实测输出质量或单次任务成本。",
-        "en": "Choose Poe to try several bots in one place. Stay with Claude if you rely on its own files and workspace controls. Check the selected bot’s privacy shield and compute points before uploading files or paying. Poe points, a Claude subscription and API access have separate terms. We have not compared output quality or cost per task."
+        "cn": "想用同一个非敏感任务比较多个机器人时，可试 Poe。上传文件前请逐个核对点数消耗和隐私盾牌。若依赖 Claude 的项目文档或编程工具，可保留原流程。Poe 点数、Claude 订阅与 API 计费各有条款，未实测费用或输出质量。",
+        "en": "Try Poe to compare several bots on one non-sensitive task. Check the point cost and privacy shield for each bot before uploading a file. Stay with Claude if you depend on its project documents or coding tools. Poe points, Claude subscriptions and API billing have separate terms. We have not tested cost or output quality."
       }
     },
   ],
@@ -200,11 +200,11 @@ export const REVIEWED_TOOL_RELATIONSHIPS: Record<string, ReviewedToolRelationshi
     {
       "relatedToolSlug": "claude",
       "relationshipType": "alternative",
-      "reviewedAt": "2026-12-27",
-      "reviewDueAt": "2027-01-03",
+      "reviewedAt": "2026-12-30",
+      "reviewDueAt": "2027-01-06",
       "rationale": {
-        "cn": "需要在同一工作区处理文档或编程时，可试用 Claude。依赖 Google 应用的团队应先核对哪些资料要迁移、哪些连接要重新授权。分别比较付费限额、数据设置和 API 权益，工作或学校账号另看组织条款。未实测速度、质量和总成本。",
-        "en": "Try Claude for a document or coding task you can finish in its workspace. If you need connected Google apps, check what you would have to move or reconnect. Compare paid usage limits, data settings and API access separately. Work and school accounts can have different terms. We have not benchmarked speed, quality or total cost."
+        "cn": "若项目内上传文档或用 Claude Code 就能完成任务，可比较 Claude。若迁移文件或重新接入 Google 应用需另行审批，先保留 Gemini 作为对照。请比较套餐用量并另查 API 费用，工作或学校账号须核对组织政策。未实测速度、质量或费用。",
+        "en": "Try Claude if a project with uploaded documents or Claude Code covers your task. Keep Gemini in the comparison if moving files or reconnecting Google apps would require new approvals. Compare paid allowances and check API billing separately. Work and school accounts can have different policies. We have not measured speed, quality or cost."
       }
     },
     relationship('gpt_4o', 'alternative', {
@@ -248,21 +248,21 @@ export const REVIEWED_TOOL_RELATIONSHIPS: Record<string, ReviewedToolRelationshi
     {
       "relatedToolSlug": "claude",
       "relationshipType": "overlaps",
-      "reviewedAt": "2026-12-27",
-      "reviewDueAt": "2027-01-03",
+      "reviewedAt": "2026-12-30",
+      "reviewDueAt": "2027-01-06",
       "rationale": {
-        "cn": "需要 Claude 原生文档或编程工具时，建议直接比较 Claude。若常切换机器人，Poe 更方便集中试用，但同名模型的功能和隐私条款可能不同。把 Claude 套餐限额及独立 API 条款与具体机器人的点数消耗、数据权限分开核对。未实测性价比或可靠性。",
-        "en": "Compare Claude directly if you need its native document and coding tools. Poe is useful for switching bots, but matching model names do not guarantee the same features or privacy terms. Check Claude’s plan limits and separate API terms against the bot’s point cost and data access. We have not measured value or reliability."
+        "cn": "依赖项目文档或 Claude Code 时，可直接比较 Claude。如果主要在不同机器人间切换，先看 Poe 的点数记录和机器人权限。模型同名不代表功能相同，付款前请核对 Claude 用量限制及独立 API 费用。未实测单次任务成本或可靠性。",
+        "en": "Consider Claude directly when you need project files or Claude Code. If you mostly switch between bots, compare Poe’s point history and bot permissions first. A matching model name does not establish the same features. Check Claude usage limits and separate API charges before paying. We have not measured cost per task or reliability."
       }
     },
     {
       "relatedToolSlug": "gemini",
       "relationshipType": "overlaps",
-      "reviewedAt": "2026-12-27",
-      "reviewDueAt": "2027-01-03",
+      "reviewedAt": "2026-12-30",
+      "reviewDueAt": "2027-01-06",
       "rationale": {
-        "cn": "任务集中在 Google 账号和已连接的应用时，可考虑 Gemini。经常切换机器人时，保留 Poe 作为对照。比较具体机器人的点数消耗和隐私设置，以及 Gemini 账号的限额与数据保留政策。付费仍有限额，关闭历史记录也不保证立即删除。未实测质量或实际花费。",
-        "en": "Consider Gemini for tasks tied to your Google account and connected apps. Keep Poe in the comparison if you switch between bots. Compare Poe’s per-bot point costs and privacy settings with Gemini’s account limits and data retention. Paid use has limits and turning off History does not guarantee immediate deletion. We have not tested quality or spending."
+        "cn": "任务依赖 Google 关联应用时，可比较 Gemini。个人账号在网页版使用关联应用需要登录并开启 History。若必须关闭 History 或经常切换机器人，可对照 Poe 各机器人的点数和隐私盾牌。两边付费都不保证无限使用，未实测质量或费用。",
+        "en": "Consider Gemini for work tied to connected Google apps. Personal web access to Connected Apps requires sign-in and History. If you need to keep History off or switch bots often, compare Poe’s per-bot points and privacy shield. Neither paid plan guarantees unlimited use. We have not tested quality or spending."
       }
     },
   ],

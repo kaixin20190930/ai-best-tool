@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="t d">
+<title id="t">Reviewing a highlighted passage</title><desc id="d">An editorial illustration of a magnifier resting over lines in a document.</desc>
+<defs><linearGradient id="sky" x2="1" y2="1"><stop stop-color="#112643"/><stop offset="1" stop-color="#134a52"/></linearGradient><pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="1.6" fill="#a4e6d8" opacity=".32"/></pattern></defs>
+<rect width="1200" height="675" fill="url(#sky)"/><rect width="1200" height="675" fill="url(#grid)"/>
+<circle cx="608" cy="337" r="297" fill="#61ebc2" opacity=".09"/>
+<g transform="rotate(-7 541 336)"><rect x="351" y="126" width="400" height="466" rx="23" fill="#08233b" opacity=".55"/><rect x="332" y="102" width="400" height="466" rx="23" fill="#f7faf5"/>
+<path d="M385 163h160" stroke="#163e51" stroke-width="21" stroke-linecap="round"/>
+<path d="M385 225h289M385 265h212M385 415h288M385 455h244M385 495h146" stroke="#9eb7bc" stroke-width="13" stroke-linecap="round"/>
+<rect x="368" y="298" width="312" height="87" rx="11" fill="#ffcf65"/><path d="M385 321h263M385 360h203" stroke="#76511c" stroke-width="13" stroke-linecap="round"/></g>
+<path d="M781 424l122 115" stroke="#092a3d" stroke-width="58" stroke-linecap="round"/><path d="M801 443l100 95" stroke="#64dfc0" stroke-width="35" stroke-linecap="round"/>
+<circle cx="686" cy="333" r="138" fill="#08263d" fill-opacity=".14" stroke="#092a3d" stroke-width="30"/><circle cx="686" cy="333" r="132" fill="#abfce8" fill-opacity=".25" stroke="#68e7c8" stroke-width="15"/><path d="M719 237q51 15 64 67" fill="none" stroke="#fff" stroke-linecap="round" stroke-width="12"/></svg>
