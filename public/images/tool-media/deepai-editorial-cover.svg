@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="t d">
+  <title id="t">One idea, two landscapes</title>
+  <desc id="d">An editorial illustration of a written prompt and two overlapping mountain prints in dusk and sunrise colors.</desc>
+  <defs>
+    <linearGradient id="night" x2="1" y2="1"><stop stop-color="#131d40"/><stop offset="1" stop-color="#393168"/></linearGradient>
+    <linearGradient id="dusk" x2="0" y2="1"><stop stop-color="#5644a0"/><stop offset="1" stop-color="#dc99e4"/></linearGradient>
+    <linearGradient id="dawn" x2="0" y2="1"><stop stop-color="#f78a78"/><stop offset="1" stop-color="#ffd48b"/></linearGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#night)"/>
+  <circle cx="703" cy="340" r="300" fill="#a59cf9" opacity=".1"/>
+  <g fill="none" stroke="#898bd1" opacity=".38">
+    <ellipse cx="633" cy="342" rx="540" ry="199" transform="rotate(-17 633 342)"/>
+    <ellipse cx="633" cy="342" rx="540" ry="208" transform="rotate(-17 633 342)"/>
+  </g>
+  <g transform="translate(396 152) rotate(-13)">
+    <rect x="6" y="16" width="366" height="388" rx="19" fill="#0b1333" opacity=".35"/>
+    <rect width="366" height="388" rx="19" fill="#e6e5ff"/>
+    <path fill="url(#dusk)" d="M20 20h326v324H20z"/>
+    <circle cx="130" cy="124" r="53" fill="#ffeece"/>
+    <path fill="#7354af" d="M20 246l89-87 70 65 77-115 90 107v128H20z"/>
+    <path fill="#3f3583" d="M20 212l113 68 128-101 85 77v88H20z"/>
+    <path fill="#262755" d="M20 312l77-34 76 28 173-49v87H20z"/>
+  </g>
+  <g transform="translate(678 150) rotate(10)">
+    <rect x="7" y="18" width="366" height="388" rx="19" fill="#100f30" opacity=".4"/>
+    <rect width="366" height="388" rx="19" fill="#fffae9"/>
+    <path fill="url(#dawn)" d="M20 20h326v324H20z"/>
+    <circle cx="130" cy="124" r="53" fill="#fff2b3"/>
+    <path fill="#df645c" d="M20 246l89-87 70 65 77-115 90 107v128H20z"/>
+    <path fill="#a64768" d="M20 212l113 68 128-101 85 77v88H20z"/>
+    <path fill="#5e3767" d="M20 312l77-34 76 28 173-49v87H20z"/>
+  </g>
+  <g transform="translate(166 267)">
+    <path fill="#0d1530" opacity=".35" d="M30 12h214q30 0 30 30v112q0 30-30 30H102l-72 51v-51Q0 184 0 154V42Q0 12 30 12"/>
+    <path fill="#94e7d9" d="M30 0h214q30 0 30 30v112q0 30-30 30H102l-72 51v-51Q0 172 0 142V30Q0 0 30 0"/>
+    <path stroke="#1e3c58" stroke-width="14" stroke-linecap="round" d="M42 49h134M42 86h190M42 123h96"/>
+  </g>
+  <path fill="#ffe293" d="M354 106q3 36 37 39-34 3-37 39-3-36-37-39 34-3 37-39M1034 461q4 38 39 41-35 4-39 42-4-38-39-42 35-3 39-41"/>
+  <circle cx="288" cy="191" r="6" fill="#f8ac91"/><circle cx="1068" cy="435" r="7" fill="#93e8d8"/>
+</svg>

@@ -288,11 +288,11 @@ export const REVIEWED_TOOL_RELATIONSHIPS: Record<string, ReviewedToolRelationshi
     {
       "relatedToolSlug": "fastimage-ai-sketch-to-image",
       "relationshipType": "complements",
-      "reviewedAt": "2026-12-27",
-      "reviewDueAt": "2026-12-31",
+      "reviewedAt": "2027-01-01",
+      "reviewDueAt": "2027-01-08",
       "rationale": {
-        "cn": "想先用草图试构图，再到 Shutterstock 选购授权素材，可单独试用 Fast Image AI。套餐卡显示零值，长期免费额度仍需核对试用条款和账号限制。Shutterstock 的图库下载与生成积分分开计算，赔偿保障还需确认套餐和图像审核条件。未实测集成与实际花费，也未核实生成图权利。",
-        "en": "Try Fast Image AI to explore a sketch before licensing final assets through Shutterstock. Check the trial terms and your account quota. Zero prices on the plan cards do not establish ongoing free use. Shutterstock counts stock downloads and generation credits separately. Check plan and review requirements for indemnification. We have not verified integration, output rights or actual cost."
+        "cn": "想先用草图探索构图时，可单独评估 Fast Image AI，再到 Shutterstock 选购授权素材。试用说明和显示为零的套餐卡无法确认长期额度或实际费用。图库下载与 AI 积分分别核对。未实测两者集成，也未核实生成图权利。",
+        "en": "Consider Fast Image AI for a sketch study before licensing final stock through Shutterstock. Trial terms and zero-valued plan cards leave ongoing quotas and charges unclear. Check stock downloads separately from AI credits. We have not tested integration or verified rights to generated images."
       }
     },
   ],
@@ -304,11 +304,11 @@ export const REVIEWED_TOOL_RELATIONSHIPS: Record<string, ReviewedToolRelationshi
     {
       "relatedToolSlug": "shutterstock",
       "relationshipType": "complements",
-      "reviewedAt": "2026-12-27",
-      "reviewDueAt": "2026-12-31",
+      "reviewedAt": "2027-01-01",
+      "reviewDueAt": "2027-01-08",
       "rationale": {
-        "cn": "草图进入交付阶段，需要授权图库或 GenAI 编辑时，可比较 Shutterstock。图库下载额度与生成积分分开核算，赔偿保障需确认所选套餐和图像审核条件。图库许可不会自动覆盖自己的草图。Fast Image AI 的长期额度和费用仍未核实。未实测集成或成图质量。",
-        "en": "Consider Shutterstock when your sketch needs licensed stock or GenAI editing for final delivery. Check stock downloads separately from generation credits and confirm the plan and image review required for indemnification. A stock license does not clear rights to your own sketch. Fast Image AI’s ongoing quota and price remain unverified. We have not tested integration or output quality."
+        "cn": "草图确定后，若需要授权图库素材或 GenAI 编辑，可比较 Shutterstock。图库下载与 AI 积分须分开核对。生成图的赔偿保障取决于套餐包含人工审核且图片获批。图库许可不会自动覆盖原草图。Fast Image AI 的实际费用仍待核实，未实测集成或成图质量。",
+        "en": "Consider Shutterstock when a sketch needs licensed stock or GenAI editing. Check stock downloads and AI credits separately. Image indemnification requires a plan with human review and an approved image. A stock license does not clear the original sketch. Fast Image AI charges remain unverified. We did not test integration or quality."
       }
     },
   ],

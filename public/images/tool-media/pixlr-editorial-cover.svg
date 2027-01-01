@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="t d">
+  <title id="t">Checking the edge of a cutout</title>
+  <desc id="d">An editorial illustration of a coral teacup crossing from a colored photograph onto a transparency grid. Its handle reveals the pattern underneath.</desc>
+  <defs>
+    <linearGradient id="base" x2="1" y2="1"><stop stop-color="#10213e"/><stop offset="1" stop-color="#164754"/></linearGradient>
+    <linearGradient id="glaze" x2=".9" y2=".3"><stop stop-color="#ffbd86"/><stop offset=".6" stop-color="#fb795d"/><stop offset="1" stop-color="#db4947"/></linearGradient>
+    <pattern id="grid" width="56" height="56" patternUnits="userSpaceOnUse"><rect width="56" height="56" fill="#fcf8ee"/><path fill="#dce7e6" d="M0 0h28v28H0zM28 28h28v28H28z"/></pattern>
+    <clipPath id="half"><path d="M164 94h477l-97 486H164z"/></clipPath>
+  </defs>
+  <rect width="1200" height="675" fill="url(#base)"/>
+  <circle cx="614" cy="340" r="322" fill="#5ce4bb" opacity=".08"/>
+  <g transform="rotate(-5 591 340)">
+    <rect x="221" y="128" width="800" height="472" rx="40" fill="#071931" opacity=".65"/>
+    <rect x="197" y="101" width="800" height="472" rx="40" fill="url(#grid)"/>
+    <g clip-path="url(#half)"><rect x="197" y="101" width="800" height="472" rx="40" fill="#56c9b7"/><circle cx="372" cy="267" r="97" fill="#ffd66f"/>
+      <path d="M197 391Q331 351 442 382T616 410V573H237Q197 573 197 533Z" fill="#257887"/></g>
+    <ellipse cx="588" cy="478" rx="197" ry="31" fill="#092947" opacity=".23"/>
+    <path d="M735 293C891 230 885 435 688 413" stroke="#be373f" stroke-width="48" fill="none"/>
+    <path d="M735 285C891 222 885 427 688 405" stroke="#fc8e65" stroke-width="34" fill="none"/>
+    <path d="M408 261H757C748 373 709 481 594 481C469 481 420 393 408 261Z" fill="url(#glaze)"/>
+    <ellipse cx="582.5" cy="261" rx="174.5" ry="42" fill="#ffe1b4"/>
+    <ellipse cx="582.5" cy="264" rx="150" ry="28" fill="#753341"/>
+    <path d="M464 320Q473 379 518 411" stroke="#fff1ca" stroke-width="18" stroke-linecap="round" fill="none" opacity=".8"/>
+    <path d="M639 103 546 572" stroke="#10213e" stroke-width="7" stroke-dasharray="11 13"/>
+    <path d="M652 73 644 111M542 563 534 601" stroke="#fff7da" stroke-linecap="round" stroke-width="12"/>
+  </g>
+  <path d="M923 134V69m-32 32h64M253 542v69m-34-34h68" fill="none" stroke="#effffb" stroke-width="10" stroke-linecap="round"/>
+</svg>
