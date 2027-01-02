@@ -5,7 +5,14 @@ import { useSearchParams } from 'next/navigation';
 
 import { submissionMaterialGaps } from '@/lib/services/submissionMaterials';
 import { precheckMaterialIssues } from '@/lib/services/submissionPrecheckRules';
-import { evidenceLabels, issueLabel, issueLabelForState, trackFlow, whenVisible } from '@/components/submission/flow';
+import {
+  evidenceLabels,
+  focusField,
+  issueLabel,
+  issueLabelForState,
+  trackFlow,
+  whenVisible,
+} from '@/components/submission/flow';
 import SubmissionPolicyNotice from '@/components/submission/SubmissionPolicyNotice';
 import SubmissionPrecheckPanel from '@/components/submission/SubmissionPrecheckPanel';
 import { precheckOwnSubmission } from '@/app/actions/submissionPrecheck';
@@ -60,12 +67,19 @@ export default function SubmitForm({
   const cn = locale === 'cn',
     tw = locale === 'tw',
     zh = cn || tw;
+  const t = (en: string, simplified: string, traditional: string) => (tw ? traditional : cn ? simplified : en);
+  const restoring = authenticated && !legacyReviewEligible && ['archived', 'withdrawn'].includes(precheck?.state);
+  const interacted = useRef(false);
+  const invalid = useRef(false);
+  const loginAttempt = useRef<string>();
   const localId = search.get('localDraft');
   const entry = !authenticated ? 'guest' : initialDraft ? 'resume' : localId ? 'restored' : 'new';
   const [shown, setShown] = useState<{ attempt: string; ms: number }>();
   const outcomeRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    return legacyReviewEligible ? undefined : whenVisible(primaryRef.current, () => trackFlow('visible', entry));
+    if (legacyReviewEligible) return;
+    trackFlow('arrived', entry);
+    return whenVisible(primaryRef.current, () => trackFlow('visible', entry));
   }, [entry, legacyReviewEligible]);
   useEffect(() => {
     if (shown && !dirty && !busy)
@@ -73,25 +87,48 @@ export default function SubmitForm({
   }, [shown, entry, dirty, busy]);
 
   useEffect(() => {
-    if (initialDraft || !localId || !/^[a-f0-9-]{36}$/i.test(localId)) return;
+    if (initialDraft || !localId) return;
     try {
+      if (!/^[a-f0-9-]{36}$/i.test(localId)) throw new Error();
       const saved = JSON.parse(localStorage.getItem(`submission:v1:${localId}`) || 'null');
-      if (saved?.version === 1) {
-        setValues({ ...blank, ...saved.values, toolId: undefined });
-        setMessage(
-          locale === 'en'
-            ? 'Draft restored. Confirm Save & check when ready; no check has started.'
-            : '原稿已恢復，確認後再檢查；尚未發起檢查。',
-        );
-        requestAnimationFrame(() => primaryRef.current?.focus());
+      if (saved?.version !== 1 || typeof saved.values?.url !== 'string' || typeof saved.values?.website !== 'string')
+        throw new Error();
+      if (authenticated) {
+        loginAttempt.current = saved.attempt;
+        trackFlow('login_return', entry, saved.attempt);
       }
+      setValues({ ...blank, ...saved.values, toolId: undefined });
+      setMessage(
+        authenticated
+          ? t(
+              'Draft restored. Confirm before checking. No check has started.',
+              '草稿已恢复，请确认后检查。尚未发起检查。',
+              '草稿已恢復，請確認後檢查。尚未發起檢查。',
+            )
+          : t(
+              'Draft restored locally. Sign in to continue.',
+              '已恢复本机草稿，请登录继续。',
+              '已恢復本機草稿，請登入繼續。',
+            ),
+      );
+      if (authenticated) trackFlow('restored', entry, saved.attempt);
+      requestAnimationFrame(() => primaryRef.current?.focus());
     } catch {
-      /* Corrupt local draft never submits automatically. */
+      if (authenticated) trackFlow('restore_failed', entry);
+      setError(
+        t(
+          'No local copy found. Retry in the same browser or resume a saved draft.',
+          '未找到本机副本。请在原浏览器重试或继续已保存的原稿。',
+          '找不到本機副本。請在原瀏覽器重試或繼續已儲存的原稿。',
+        ),
+      );
     }
-  }, [initialDraft, localId]);
+  }, [initialDraft, localId, authenticated]);
+  const missing = legacyReviewEligible ? [] : precheckMaterialIssues(values);
+  const firstMissing = missing[0]?.field;
   const gaps = legacyReviewEligible
     ? submissionMaterialGaps(values)
-    : Array.from(new Set(precheckMaterialIssues(values).map((item) => issueLabel(item.field, locale))));
+    : Array.from(new Set(missing.map((item) => issueLabel(item.field, locale))));
   async function checkSaved(id: string, snapshot: any, revision: number) {
     if (!snapshot?.snapshotHash || editRevision.current !== revision) return;
     setError('');
@@ -130,19 +167,22 @@ export default function SubmitForm({
     event.preventDefault();
     if (saveLock.current) return;
     const action = (event.nativeEvent as SubmitEvent).submitter?.getAttribute('value');
-    const shouldCheck = !legacyReviewEligible && action !== 'save';
+    const shouldCheck = !legacyReviewEligible && !restoring && action !== 'save';
+    const flowAttempt = legacyReviewEligible ? undefined : crypto.randomUUID();
     setError('');
     setMessage('');
-    if (!legacyReviewEligible) trackFlow(!authenticated ? 'sign_in' : shouldCheck ? 'primary' : 'save_only', entry);
+    if (authenticated && !legacyReviewEligible) trackFlow(shouldCheck ? 'primary' : 'save_only', entry, flowAttempt);
     setShown(undefined);
     if (!authenticated) {
       const id = localId && /^[a-f0-9-]{36}$/i.test(localId) ? localId : crypto.randomUUID();
       try {
         localStorage.setItem(
           `submission:v1:${id}`,
-          JSON.stringify({ version: 1, values: { ...values, toolId: undefined } }),
+          JSON.stringify({ version: 1, attempt: flowAttempt, values: { ...values, toolId: undefined } }),
         );
       } catch {
+        trackFlow('storage_failed', entry);
+        focusResult();
         setError(
           zh
             ? '浏览器无法保存草稿，请先登录后填写。'
@@ -151,7 +191,9 @@ export default function SubmitForm({
         return;
       }
       const target = `/${locale}/submit?localDraft=${id}`;
-      window.location.assign(`/login?${new URLSearchParams({ redirect: target })}`);
+      trackFlow('sign_in', entry, flowAttempt);
+      window.history.replaceState(window.history.state, '', target);
+      window.location.assign(`/${locale}/login?${new URLSearchParams({ redirect: target })}`);
       return;
     }
     const submittedRevision = editRevision.current;
@@ -160,12 +202,19 @@ export default function SubmitForm({
     setBusy(true);
     try {
       const requestReview = action === 'review';
-      const result = await submitTool({ ...submittedValues, requestReview });
+      const result = await submitTool({
+        ...submittedValues,
+        requestReview,
+        flowAttempt,
+        loginAttempt: loginAttempt.current,
+      });
       if (!result.success) {
-        if (!legacyReviewEligible) trackFlow('save_failed', entry);
+        if (!legacyReviewEligible) trackFlow('save_failed', entry, flowAttempt);
         setError(result.error || 'Unable to save');
         return;
       }
+      if (!legacyReviewEligible) trackFlow('save_succeeded', entry, flowAttempt);
+      loginAttempt.current = undefined;
       setValues((current) => ({ ...current, toolId: result.toolId }));
       const stillCurrent = editRevision.current === submittedRevision;
       if (stillCurrent) {
@@ -185,7 +234,14 @@ export default function SubmitForm({
               ? '草稿已保存。可在「我的提交」继续补件。'
               : 'Draft saved. Resume it in My submissions.',
       );
-      if (shouldCheck && stillCurrent && result.precheck)
+      if (
+        shouldCheck &&
+        !result.restored &&
+        stillCurrent &&
+        result.precheck &&
+        !result.precheck.feedback &&
+        !['archived', 'withdrawn'].includes(result.precheck.state)
+      )
         await checkSaved(result.toolId!, result.precheck, submittedRevision);
       try {
         if (localId) localStorage.removeItem(`submission:v1:${localId}`);
@@ -229,26 +285,44 @@ export default function SubmitForm({
   return (
     <form
       onSubmit={save}
+      onInvalidCapture={(e) => {
+        if (legacyReviewEligible || invalid.current) return;
+        invalid.current = true;
+        queueMicrotask(() => {
+          invalid.current = false;
+        });
+        trackFlow((e.target as HTMLElement).id === 'submission-url' ? 'blocked_url' : 'blocked_name', entry);
+      }}
       onChange={() => {
+        if (!legacyReviewEligible && !interacted.current) {
+          interacted.current = true;
+          trackFlow('started', entry);
+        }
         setShown(undefined);
         setMessage('');
         editRevision.current++;
         setDirty(true);
       }}
-      className={`space-y-5 ${className || ''}`}
+      className={`min-w-0 space-y-3 [overflow-wrap:anywhere] [&_fieldset]:min-w-0 [&_select]:max-w-full ${className || ''}`}
     >
       {legacyReviewEligible ? (
         <p>{zh ? '原单补件免费，保留原有权益。' : 'Your original terms apply. Corrections are free.'}</p>
       ) : (
-        <SubmissionPolicyNotice locale={locale} />
+        <div className='space-y-1 rounded-lg border border-cyan-200 bg-cyan-50 p-3 text-sm text-slate-900'>
+          <p className='font-semibold'>
+            {t(
+              'Standard listing · US$9 once per product. Free precheck. Checkout is closed. No charge today.',
+              '标准收录每款一次性 US$9。免费预检，暂未开放付款，不扣款。',
+              '標準收錄每款一次性 US$9。免費預檢，暫未開放付款，不扣款。',
+            )}
+          </p>
+          <Link className='underline' href='/ai/meshy'>
+            {t('Independent editorial example', '独立选品样页', '獨立選品範例')}
+          </Link>
+          {' · '}
+          {t('No traffic, ranking or indexing guarantee.', '不保证流量、排名或索引。', '不保證流量、排名或索引。')}
+        </div>
       )}
-      <p>
-        {tw
-          ? '填寫官網與產品名稱即可儲存。檢查時請提供英文說明、來源和圖片，簡繁翻譯可稍後核對。'
-          : cn
-            ? '填写官网与产品名称即可保存。检查时请提供英文说明、来源和图片，简繁翻译可稍后核对。'
-            : 'Start with a website and name. For a check, add English details, evidence and images. Chinese translations can wait.'}
-      </p>
       {(['url', 'website'] as const).map((key) => (
         <label key={key} htmlFor={'submission-' + key} className='block space-y-1'>
           <span>{labels[key]}</span>
@@ -261,6 +335,140 @@ export default function SubmitForm({
           />
         </label>
       ))}
+      {!legacyReviewEligible && (
+        <p className='text-sm'>
+          {authenticated
+            ? t(
+                'With just these two fields, we save and list missing materials. A complete English draft lets us read public URLs. Limit per 7 days: 2 products, 3 remote checks each. Saving and platform errors use no checks.',
+                '只填两项会保存并列出缺项。英文材料齐备后检查公开网址。每 7 天最多 2 款，每款 3 次远程检查。保存和平台失败不扣次。',
+                '只填兩項會儲存並列出缺項。英文資料齊備後檢查公開網址。每 7 天最多 2 款，每款 3 次遠端檢查。儲存和平台失敗不扣次。',
+              )
+            : t(
+                'Your draft stays in this browser until you sign in and choose to save.',
+                '先保存在本浏览器。登录后由你确认保存和检查。',
+                '先儲存在本瀏覽器。登入後由你確認儲存和檢查。',
+              )}
+        </p>
+      )}
+      <div className='flex flex-wrap gap-2'>
+        <button
+          type='submit'
+          ref={primaryRef}
+          name='intent'
+          value={legacyReviewEligible || restoring ? 'save' : 'check'}
+          disabled={busy}
+          className='scroll-mt-24 rounded bg-cyan-800 p-3 font-semibold text-white'
+        >
+          {busy
+            ? zh
+              ? '保存中…'
+              : 'Saving…'
+            : restoring
+              ? t('Restore draft without checking', '恢复原稿，暂不检查', '恢復原稿，暫不檢查')
+              : authenticated
+                ? zh
+                  ? legacyReviewEligible
+                    ? '保存原稿'
+                    : tw
+                      ? '儲存並檢查英文資料'
+                      : '保存并检查英文资料'
+                  : legacyReviewEligible
+                    ? 'Save draft'
+                    : 'Save & check my listing'
+                : zh
+                  ? tw
+                    ? '保留草稿並登入'
+                    : '保留草稿并登录'
+                  : 'Keep draft and sign in'}
+        </button>
+        {authenticated && !legacyReviewEligible && !restoring && (
+          <button type='submit' name='intent' value='save' disabled={busy} className='rounded border p-3'>
+            {zh ? (tw ? '僅儲存草稿' : '仅保存草稿') : 'Save draft'}
+          </button>
+        )}
+        {legacyReviewEligible ? (
+          <button
+            type='submit'
+            disabled={busy || gaps.length > 0}
+            name='intent'
+            value='review'
+            className='rounded border p-3'
+          >
+            {zh ? '材料齐备，恢复原审核' : 'Materials complete: resume legacy review'}
+          </button>
+        ) : null}{' '}
+      </div>
+      <div ref={resultRef} tabIndex={-1} className='scroll-mt-24 space-y-3' aria-live='polite'>
+        {error ? (
+          <p role='alert' className='text-red-700'>
+            {error}
+          </p>
+        ) : null}
+        {error && !authenticated && (
+          <Link className='underline' href={'/login?' + new URLSearchParams({ redirect: '/' + locale + '/submit' })}>
+            {t('Sign in first', '先登录', '先登入')}
+          </Link>
+        )}
+        {message ? <p role='status'>{message}</p> : null}
+        {!dirty && precheck?.state === 'draft' && firstMissing && (
+          <p>
+            {t(
+              'Materials still needed. No review decision yet. If a fact is unknown, say what you could not verify.',
+              '材料待补，尚未审核。无法核实的事实请标明未知。',
+              '資料待補，尚未審核。無法核實的事實請標明未知。',
+            )}{' '}
+            {Array.from(new Set(missing.map((item) => item.field))).map((field) => (
+              <button
+                key={field}
+                className='mr-3 underline'
+                type='button'
+                onClick={() => focusField('submission-' + field)}
+              >
+                {field === firstMissing && t('Continue with ', '继续填写', '繼續填寫')}
+                {issueLabel(field, locale)}
+              </button>
+            ))}
+          </p>
+        )}
+        {shown && !dirty && (
+          <div ref={outcomeRef} className='font-semibold'>
+            {tw ? '檢查結果' : cn ? '检查结果' : 'Check result'} · {issueLabelForState(precheck?.state, locale)}
+          </div>
+        )}
+        {!legacyReviewEligible && values.toolId && precheck ? (
+          <SubmissionPrecheckPanel
+            id={values.toolId}
+            precheck={precheck}
+            dirty={dirty}
+            locale={locale}
+            entry={entry}
+            parentBusy={busy}
+            onRun={async () => {
+              if (saveLock.current) return;
+              saveLock.current = true;
+              setBusy(true);
+              setShown(undefined);
+              try {
+                await checkSaved(values.toolId!, precheck, editRevision.current);
+              } finally {
+                saveLock.current = false;
+                setBusy(false);
+              }
+            }}
+            onChange={(next) =>
+              setPrecheck((current: any) =>
+                current?.snapshotHash && next.snapshotHash !== current.snapshotHash ? current : next,
+              )
+            }
+          />
+        ) : null}
+      </div>
+      <nav className='flex flex-wrap gap-x-4 gap-y-2 text-sm underline'>
+        <Link href='/profile/submissions'>{t('Resume a draft', '继续原稿', '繼續原稿')}</Link>
+        <Link href='/developer/listing#claim-form'>
+          {t('Claim or correct a listing for free', '免费认领或纠错', '免費認領或更正')}
+        </Link>
+      </nav>
       <details
         className='space-y-4 rounded-lg border p-4'
         open={Boolean(initialDraft || localId || legacyReviewEligible)}
@@ -309,7 +517,7 @@ export default function SubmitForm({
           {zh ? '分类' : 'Category'}
           <select
             id='submission-categoryId'
-            className='ml-2 rounded border p-2'
+            className='block rounded border p-2'
             value={values.categoryId}
             onChange={(event) => setValues({ ...values, categoryId: event.target.value })}
           >
@@ -325,7 +533,7 @@ export default function SubmitForm({
           {zh ? '工具定价类型' : 'Product pricing'}
           <select
             id='submission-pricing'
-            className='ml-2 rounded border p-2'
+            className='block rounded border p-2'
             value={values.pricing}
             onChange={(event) => setValues({ ...values, pricing: event.target.value })}
           >
@@ -444,97 +652,13 @@ export default function SubmitForm({
         </ul>
       </details>
       {!legacyReviewEligible && (
-        <p>
-          {zh
-            ? tw
-              ? '檢查僅讀取所填公開網址。儲存不扣次，每 7 天最多 2 個產品，每個產品 3 次遠端檢查，平台失敗不扣次。'
-              : '检查只读访问所填公开网址。保存不扣次，每 7 天最多 2 个产品，每个产品 3 次远程检查，平台失败不扣次。'
-            : 'Checking reads your public URLs. Saving uses no allowance; two products per seven days, three remote checks per entity. Platform failures use no allowance.'}
-        </p>
+        <details>
+          <summary className='cursor-pointer'>
+            {t('Listing terms and material examples', '收录条款与材料示例', '收錄條款與資料範例')}
+          </summary>
+          <SubmissionPolicyNotice locale={locale} />
+        </details>
       )}
-      <button
-        type='submit'
-        ref={primaryRef}
-        name='intent'
-        value={legacyReviewEligible ? 'save' : 'check'}
-        disabled={busy}
-        className='rounded bg-cyan-800 p-3 text-white'
-      >
-        {busy
-          ? zh
-            ? '保存中…'
-            : 'Saving…'
-          : authenticated
-            ? zh
-              ? legacyReviewEligible
-                ? '保存原稿'
-                : tw
-                  ? '儲存並檢查英文資料'
-                  : '保存并检查英文资料'
-              : legacyReviewEligible
-                ? 'Save draft'
-                : 'Save & check my listing'
-            : zh
-              ? '保留草稿并登录 / 注册'
-              : 'Keep draft and sign in / register'}
-      </button>
-      {authenticated && !legacyReviewEligible && (
-        <button type='submit' name='intent' value='save' disabled={busy} className='ml-3 rounded border p-3'>
-          {zh ? (tw ? '僅儲存草稿' : '仅保存草稿') : 'Save draft'}
-        </button>
-      )}
-      {legacyReviewEligible ? (
-        <button
-          type='submit'
-          disabled={busy || gaps.length > 0}
-          name='intent'
-          value='review'
-          className='ml-3 rounded border p-3'
-        >
-          {zh ? '材料齐备，恢复原审核' : 'Materials complete: resume legacy review'}
-        </button>
-      ) : null}{' '}
-      <div ref={resultRef} tabIndex={-1} className='scroll-mt-24 space-y-3' aria-live='polite'>
-        {error ? (
-          <p role='alert' className='text-red-700'>
-            {error}
-          </p>
-        ) : null}
-        {message ? <p role='status'>{message}</p> : null}
-        {shown && !dirty && (
-          <div ref={outcomeRef} className='font-semibold'>
-            {tw ? '檢查結果' : cn ? '检查结果' : 'Check result'} · {issueLabelForState(precheck?.state, locale)}
-          </div>
-        )}
-        {!legacyReviewEligible && values.toolId && precheck ? (
-          <SubmissionPrecheckPanel
-            id={values.toolId}
-            precheck={precheck}
-            dirty={dirty}
-            locale={locale}
-            entry={entry}
-            parentBusy={busy}
-            onRun={async () => {
-              if (saveLock.current) return;
-              saveLock.current = true;
-              setBusy(true);
-              setShown(undefined);
-              try {
-                await checkSaved(values.toolId!, precheck, editRevision.current);
-              } finally {
-                saveLock.current = false;
-                setBusy(false);
-              }
-            }}
-            onChange={(next) =>
-              setPrecheck((current: any) =>
-                current?.snapshotHash && next.snapshotHash !== current.snapshotHash ? current : next,
-              )
-            }
-          />
-        ) : null}
-      </div>
-      <Link href='/profile/submissions'>{zh ? '我的提交' : 'My submissions'}</Link>
     </form>
   );
 }

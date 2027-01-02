@@ -4,8 +4,13 @@ import { NextRequest, NextResponse } from 'next/server';
 import { createHash } from 'node:crypto';
 import { query } from '@/db/neon/client';
 
+import { getAdminEmails } from '@/lib/auth/admin';
 import { SUBMISSION_POLICY_VERSION } from '@/lib/services/submissionPolicy';
-import { PRECHECK_RULES_VERSION } from '@/lib/services/submissionPrecheckRules';
+import {
+  currentFeedback,
+  effectivePrecheckState,
+  PRECHECK_RULES_VERSION,
+} from '@/lib/services/submissionPrecheckRules';
 import { createClient } from '@/lib/supabase/server';
 
 type CommerceViewType = 'pricing_view' | 'submit_view';
@@ -52,6 +57,16 @@ export async function POST(request: NextRequest) {
         !uuid(tab) ||
         !['guest', 'restored', 'new', 'resume'].includes(entry) ||
         ![
+          'arrived',
+          'started',
+          'blocked_url',
+          'blocked_name',
+          'storage_failed',
+          'login_return',
+          'restored',
+          'restore_failed',
+          'save_succeeded',
+          'corrections_visible',
           'visible',
           'primary',
           'save_only',
@@ -68,14 +83,26 @@ export async function POST(request: NextRequest) {
         return bad();
       const digest = (s: string) => createHash('sha256').update(s).digest('hex');
       const metadata: Record<string, unknown> = { flow: 'listing-v1', entry, step, session: digest('tab:' + tab) };
+      if (['cn', 'tw', 'en'].includes(body.language) && ['small', 'large'].includes(body.device)) {
+        metadata.language = body.language;
+        metadata.device = body.device;
+        metadata.version = 'abt-0102';
+      }
+      if (/bot|crawler|spider|headless|playwright/i.test(request.headers.get('user-agent') || ''))
+        return NextResponse.json({ ok: true });
       if (attempt) metadata.attempt = digest('check:' + attempt);
       if (Number.isFinite(elapsed)) metadata.elapsedMs = Math.round(Math.max(0, Math.min(elapsed, 120000)));
-      if (step === 'interest_visible') {
+      if (step === 'interest_visible' || step === 'corrections_visible') {
         if (!uuid(offer?.id) || typeof offer.hash !== 'string' || !/^[a-f0-9]{64}$/.test(offer.hash)) return bad();
         const {
           data: { user },
         } = await (await createClient()).auth.getUser();
         if (!user?.email_confirmed_at) return bad();
+        if (
+          getAdminEmails().includes(user.email?.toLowerCase() || '') ||
+          /test|qa|@example[.]|localhost/i.test(user.email || '')
+        )
+          return NextResponse.json({ ok: true });
         const owned = await query(
           `SELECT features #> '{submission,precheck}' AS p FROM tools WHERE id=$1 AND submitted_by=$2 AND status='draft'
           AND features #>> '{submission,source}'='user' AND features #>> '{submission,policyVersion}'=$3`,
@@ -85,13 +112,33 @@ export async function POST(request: NextRequest) {
         if (
           !p ||
           p.state !== 'precheck_complete' ||
+          p.rulesVersion !== PRECHECK_RULES_VERSION ||
           p.snapshotHash !== offer.hash ||
           p.result?.snapshotHash !== offer.hash ||
           p.result?.rulesVersion !== PRECHECK_RULES_VERSION ||
           !(Date.parse(p.expiresAt) > Date.now())
         )
           return bad();
-        metadata.snapshot = digest('offer:' + offer.id + ':' + offer.hash);
+        if (step === 'corrections_visible') {
+          const feedback = currentFeedback(p);
+          if (
+            !feedback ||
+            feedback.outcome !== 'needs_changes' ||
+            feedback.round !== offer.round ||
+            feedback.checkedAt !== offer.checkedAt
+          )
+            return bad();
+          metadata.review = digest(
+            'review:' + offer.id + ':' + offer.hash + ':' + feedback.checkedAt + ':' + feedback.round,
+          );
+        } else {
+          if (
+            effectivePrecheckState(p) !== 'precheck_complete' ||
+            (p.intent?.active && !p.intent.requiresReconfirmation)
+          )
+            return bad();
+          metadata.snapshot = digest('offer:' + offer.id + ':' + offer.hash);
+        }
         metadata.account = digest('submission-account:' + user.id);
       }
       await query('INSERT INTO analytics(event_type,metadata,timestamp) VALUES ($1,$2,NOW())', [

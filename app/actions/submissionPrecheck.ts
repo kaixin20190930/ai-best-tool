@@ -4,7 +4,12 @@ import { revalidatePath } from 'next/cache';
 import { getPool } from '@/db/neon/client';
 
 import { requireAuth } from '@/lib/auth/middleware';
-import { changeOwnedIntent, PrecheckPolicyError, runOwnedPrecheck } from '@/lib/services/submissionPrecheck';
+import {
+  changeOwnedIntent,
+  ownerPrecheck,
+  PrecheckPolicyError,
+  runOwnedPrecheck,
+} from '@/lib/services/submissionPrecheck';
 import { LISTING_INTENT_ENABLED, PRECHECK_ENABLED } from '@/lib/services/submissionPrecheckRules';
 
 const uuid = /^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i;
@@ -17,7 +22,7 @@ export async function precheckOwnSubmission(id: string, hash: string, requestId:
     try {
       const precheck = await runOwnedPrecheck(client, user, id, hash, requestId);
       revalidatePath('/profile/submissions');
-      return { success: true, precheck };
+      return { success: true, precheck: ownerPrecheck(precheck) };
     } finally {
       client.release();
     }
@@ -44,7 +49,7 @@ export async function updateSubmissionInterest(id: string, hash: string, operati
     try {
       const precheck = await changeOwnedIntent(client, user.id, id, hash, operation);
       revalidatePath('/profile/submissions');
-      return { success: true, precheck };
+      return { success: true, precheck: ownerPrecheck(precheck) };
     } finally {
       client.release();
     }

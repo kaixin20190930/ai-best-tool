@@ -198,9 +198,28 @@ export function translationIssues(input: PrecheckMaterials): PrecheckIssue[] {
   }
   return issues;
 }
+export function currentFeedback(p: any, now = Date.now()) {
+  const review = p?.feedback;
+  if (
+    !review ||
+    p.state !== 'precheck_complete' ||
+    !(Date.parse(p.expiresAt) > now) ||
+    review.expiresAt !== p.expiresAt ||
+    review.checkedAt !== p.checkedAt ||
+    review.rulesVersion !== PRECHECK_RULES_VERSION ||
+    p.rulesVersion !== review.rulesVersion ||
+    review.snapshotHash !== p.snapshotHash ||
+    p.result?.snapshotHash !== p.snapshotHash ||
+    p.result?.rulesVersion !== p.rulesVersion ||
+    p.result?.checkedAt !== p.checkedAt
+  )
+    return undefined;
+  return review;
+}
 export function effectivePrecheckState(precheck: any, now = Date.now()): PrecheckState {
   if (precheck?.state === 'withdrawn') return 'withdrawn';
   if (precheck?.expiresAt && Date.parse(precheck.expiresAt) <= now) return 'archived';
+  if (currentFeedback(precheck, now)?.outcome === 'needs_changes') return 'needs_changes';
   return precheck?.state || 'draft';
 }
 export const INTENT_DISCLOSURE =

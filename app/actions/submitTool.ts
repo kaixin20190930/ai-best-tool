@@ -20,6 +20,8 @@ import {
   findEntityConflict,
   isNewUserSubmission,
   normalizePrecheckInput,
+  ownerDraftRow,
+  ownerPrecheck,
   precheckView,
   preparePrecheckSave,
 } from '@/lib/services/submissionPrecheck';
@@ -27,6 +29,8 @@ import { effectivePrecheckState, type PrecheckMaterials } from '@/lib/services/s
 
 export interface SubmitToolInput extends PrecheckMaterials {
   toolId?: string;
+  flowAttempt?: string;
+  loginAttempt?: string;
   requestReview?: boolean;
   submissionPlan?: 'free' | 'standard_paid';
   fastTrack?: boolean;
@@ -39,11 +43,19 @@ export async function getOwnSubmissionDraft(toolId: string) {
     `SELECT id, title, url, category_id, content, detail, tags, pricing, image_url, thumbnail_url, status, features, submitted_by, created_at FROM tools WHERE id=$1 AND submitted_by=$2 AND status IN ('draft','pending','rejected')`,
     [toolId, user.id],
   );
-  return result.rows[0] || null;
+  return ownerDraftRow(result.rows[0]) || null;
 }
 export async function submitTool(
   input: SubmitToolInput,
-): Promise<{ success: boolean; error?: string; toolId?: string; gaps?: string[]; status?: string; precheck?: any }> {
+): Promise<{
+  success: boolean;
+  error?: string;
+  toolId?: string;
+  gaps?: string[];
+  status?: string;
+  restored?: boolean;
+  precheck?: any;
+}> {
   const client = await getPool().connect();
   try {
     const user = await requireAuth();
@@ -136,7 +148,10 @@ export async function submitTool(
       thumbnailUrl: input.thumbnailUrl?.trim() || '',
       ...extra,
     };
-    const nextPrecheck = preparePrecheckSave(existing, canonicalMaterials, now);
+    const nextPrecheck = preparePrecheckSave(existing, canonicalMaterials, now, {
+      attempt: input.flowAttempt,
+      login: input.loginAttempt,
+    });
     const inactive = ['archived', 'withdrawn', 'rejected', 'duplicate'];
     const previousState = effectivePrecheckState(record(record(record(existing?.features).submission).precheck));
     if (
@@ -188,7 +203,14 @@ export async function submitTool(
     }
     await client.query('COMMIT');
     revalidatePath('/profile/submissions');
-    return { success: true, toolId: id, gaps, status, precheck: precheckView(features.submission.precheck) };
+    return {
+      success: true,
+      toolId: id,
+      restored: ['archived', 'withdrawn'].includes(previousState),
+      gaps,
+      status,
+      precheck: ownerPrecheck(precheckView(features.submission.precheck)),
+    };
   } catch (error) {
     await client.query('ROLLBACK');
     return { success: false, error: error instanceof Error ? error.message : 'Unable to save draft.' };

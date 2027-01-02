@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from 'react';
 import { effectivePrecheckState, INTENT_DISCLOSURE } from '@/lib/services/submissionPrecheckRules';
 import { precheckOwnSubmission, updateSubmissionInterest } from '@/app/actions/submissionPrecheck';
 
-import { issueLabel, issueLabelForState, trackFlow, whenVisible } from './flow';
+import { focusField, issueLabel, issueLabelForState, trackFlow, whenVisible } from './flow';
 
 export default function SubmissionPrecheckPanel({
   id,
@@ -43,6 +43,21 @@ export default function SubmissionPrecheckPanel({
         ]),
       ).values(),
     ) as any[];
+  const t = (en: string, cn: string, tw: string) => (locale === 'tw' ? tw : zh ? cn : en);
+  const correctionRef = useRef<HTMLHeadingElement>(null);
+  const review = !['archived', 'withdrawn'].includes(state) ? precheck.feedback : undefined;
+  const corrections = review?.outcome === 'needs_changes' ? review.issues : [];
+  useEffect(() => {
+    if (!dirty && !parentBusy && corrections.length)
+      return whenVisible(correctionRef.current, () =>
+        trackFlow('corrections_visible', entry, undefined, undefined, {
+          id,
+          hash: precheck.snapshotHash,
+          round: review.round,
+          checkedAt: review.checkedAt,
+        }),
+      );
+  }, [dirty, parentBusy, corrections.length, id, entry, precheck.snapshotHash, review?.round, review?.checkedAt]);
   const offerRef = useRef<HTMLButtonElement>(null);
   const showInterest = precheck?.newUserPolicy && state === 'precheck_complete' && !dirty;
   useEffect(() => {
@@ -118,9 +133,69 @@ export default function SubmissionPrecheckPanel({
           ? zh
             ? '材料已修改：先保存，旧结果与意向不适用于新稿。'
             : 'Materials changed: save first; old results and interest do not approve this version.'
-          : issueLabelForState(state, locale)}
+          : review?.outcome === 'passed'
+            ? t(
+                'Independent review complete. Checkout remains closed.',
+                '独立审核已通过，暂未开放付款。',
+                '獨立審核已通過，暫未開放付款。',
+              )
+            : issueLabelForState(state, locale)}
       </p>
-      {!dirty && issues.length > 0 && (
+      {corrections.length > 0 && (
+        <div className='space-y-2'>
+          <h3 ref={correctionRef} className='font-semibold'>
+            {t('Independent review · corrections', '独立审核需补件', '獨立審核需補件')} ({corrections.length})
+          </h3>
+          {corrections.map((item: { code: string; field: string; locale: string }) => {
+            const target = (item.locale === 'en' ? 'submission' : item.locale) + '-' + item.field;
+            return (
+              <div key={target}>
+                <strong>
+                  {item.locale.toUpperCase()} · {issueLabel(item.field, locale)}
+                </strong>
+                <p>
+                  {item.code === 'fact_scope'
+                    ? t(
+                        'The retention claim is too broad. For each data type, give the retention period, when it starts, exceptions and an official source.',
+                        '保存期限的适用范围不清。请按数据类型写明期限、起算点和例外，并附官方依据。',
+                        '保存期限的適用範圍不清。請按資料類型寫明期限、起算點和例外，並附官方依據。',
+                      )
+                    : t(
+                        'Media rights are unclear. Document permission for both the logo and screenshot with a public source, or replace them with authorized images.',
+                        '素材授权依据不足。请说明 Logo 与截图的使用许可，附公开授权链接，或替换成有权使用的素材。',
+                        '素材授權依據不足。請說明 Logo 與截圖的使用許可，附公開授權連結，或換成有權使用的素材。',
+                      )}
+                </p>
+                <button type='button' className='underline' onClick={() => focusField(target)}>
+                  {t('Edit this field', '修改此项', '修改此項')}
+                </button>
+                {item.code === 'fact_scope' && item.locale === 'en' && (
+                  <p>
+                    {t(
+                      'Check related storage claims in your English pricing notes. Distinguish the provider’s policy from verified deletion.',
+                      '请一并核对英文费用说明中的存储表述，区分官方政策和已验证的删除行为。',
+                      '請一併核對英文費用說明中的儲存敘述，區分官方政策和已驗證的刪除行為。',
+                    )}{' '}
+                    <button type='button' className='underline' onClick={() => focusField('submission-pricingNotes')}>
+                      {issueLabel('pricingNotes', locale)}
+                    </button>
+                  </p>
+                )}
+              </div>
+            );
+          })}
+        </div>
+      )}
+      {['archived', 'withdrawn'].includes(state) && (
+        <p>
+          {t(
+            'No charge. Save this original draft to restore it, then check the new version. Previous interest is not renewed.',
+            '未扣款。请主动保存原稿以恢复，再检查新版本。旧意向不会自动恢复。',
+            '未扣款。請主動儲存原稿以恢復，再檢查新版本。舊意向不會自動恢復。',
+          )}
+        </p>
+      )}
+      {!dirty && !['archived', 'withdrawn'].includes(state) && issues.length > 0 && (
         <ul className='space-y-2'>
           {issues.map((item) => {
             const field = item.field === 'media' ? 'imageUrl' : item.field;
@@ -163,17 +238,7 @@ export default function SubmissionPrecheckPanel({
                       : 'Provide specific information that meets the field requirements.'
                     : item.message}
                 {(correct || ownership) && (
-                  <button
-                    type='button'
-                    className='ml-2 underline'
-                    onClick={() => {
-                      const target = document.getElementById('submission-' + field);
-                      const details = target?.closest('details');
-                      if (details) details.open = true;
-                      target?.scrollIntoView({ block: 'center' });
-                      target?.focus({ preventScroll: true });
-                    }}
-                  >
+                  <button type='button' className='ml-2 underline' onClick={() => focusField('submission-' + field)}>
                     {ownership ? (zh ? '查看验证方法' : 'See instructions') : zh ? '修改此项' : 'Fix this field'}
                   </button>
                 )}
@@ -184,7 +249,14 @@ export default function SubmissionPrecheckPanel({
       )}
       <button
         type='button'
-        disabled={busy || parentBusy || dirty || !precheck?.snapshotHash || ['archived', 'withdrawn'].includes(state)}
+        disabled={
+          busy ||
+          parentBusy ||
+          dirty ||
+          !!review ||
+          !precheck?.snapshotHash ||
+          ['archived', 'withdrawn'].includes(state)
+        }
         onClick={run}
         className='rounded bg-cyan-800 p-3 text-white'
       >
@@ -245,7 +317,7 @@ export default function SubmissionPrecheckPanel({
           </ul>
         </details>
       ) : null}
-      {!dirty && precheck?.result?.englishRemoteChecked ? (
+      {!dirty && !review && !['archived', 'withdrawn'].includes(state) && precheck?.result?.englishRemoteChecked ? (
         <p>
           {zh
             ? '英文公开资料已检查，简繁译文和官网归属请查看上方结果。'
@@ -256,14 +328,20 @@ export default function SubmissionPrecheckPanel({
         <summary>{zh ? '意向與權益說明' : 'Interest and rights terms'}</summary>
         <p>{INTENT_DISCLOSURE}</p>
       </details>
-      {showInterest ? (
+      {showInterest || (!dirty && precheck.canCancelInterest) ? (
         <>
-          {precheck.intent?.active ? (
+          {(precheck.canCancelInterest || precheck.intent?.active) && (
             <>
               <p>
-                {zh
-                  ? '已保存站内意向，未订阅邮件、未创建订单。'
-                  : 'On-site interest saved; no email subscription or order created.'}
+                {!showInterest || !precheck.intent?.active
+                  ? t(
+                      'Your previous interest is on file but does not qualify. No charge.',
+                      '原意向留档，已不计入合格意向。未扣款。',
+                      '原意向留存，已不計入合格意向。未扣款。',
+                    )
+                  : zh
+                    ? '已保存站内意向，未订阅邮件、未创建订单。'
+                    : 'On-site interest saved; no email subscription or order created.'}
               </p>
               <button
                 type='button'
@@ -274,7 +352,8 @@ export default function SubmissionPrecheckPanel({
                 {zh ? '撤回意向' : 'Cancel interest'}
               </button>
             </>
-          ) : (
+          )}
+          {showInterest && !precheck.intent?.active && (
             <button
               type='button'
               disabled={busy || parentBusy}
@@ -282,11 +361,17 @@ export default function SubmissionPrecheckPanel({
               onClick={() => intent('confirm')}
               className='rounded border p-3'
             >
-              {locale === 'tw'
-                ? '登記一次性 US$9 收錄意向（不扣款）'
-                : zh
-                  ? '登记一次性 US$9 收录意向（不扣款）'
-                  : 'Register interest in a one-time US$9 listing · No charge'}
+              {precheck.intent?.requiresReconfirmation
+                ? t(
+                    'Reconfirm US$9 interest · No charge',
+                    '再次确认 US$9 意向（不扣款）',
+                    '再次確認 US$9 意向（不扣款）',
+                  )
+                : locale === 'tw'
+                  ? '登記一次性 US$9 收錄意向（不扣款）'
+                  : zh
+                    ? '登记一次性 US$9 收录意向（不扣款）'
+                    : 'Register interest in a one-time US$9 listing · No charge'}
             </button>
           )}
         </>

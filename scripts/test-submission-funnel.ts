@@ -4,7 +4,9 @@ import { readFileSync } from 'node:fs';
 import { Client, Pool } from 'pg';
 import ts from 'typescript';
 
+import { returnSubmissionReview, reviewSnapshot, type ReviewReturn } from '../lib/services/admin/submissionFeedback';
 import {
+  productIdentity,
   publicationSourceEligible,
   record,
   STANDARD_LISTING,
@@ -13,7 +15,9 @@ import {
 import {
   changeOwnedIntent,
   normalizePrecheckInput,
+  ownerDraftRow,
   precheckMaterialsFromRow,
+  precheckView,
   preparePrecheckSave,
   runOwnedPrecheck,
 } from '../lib/services/submissionPrecheck';
@@ -98,6 +102,7 @@ async function insert(id: string, userId: string, input = good(`${id}.example`),
         ? { submittedByEmail: 'legacy@fixture.invalid', commercial: { plan: 'free' }, materials: { input: extra } }
         : {
             source: 'user',
+            originalIdentity: productIdentity(input.url),
             policyVersion: SUBMISSION_POLICY_VERSION,
             submittedByEmail: 'shadow@fixture.invalid',
             materials: { input: extra },
@@ -324,6 +329,168 @@ async function main() {
     );
     await setPrecheck(tool, { ...active, expiresAt: '2026-01-01T00:00:00Z' });
     await assert.rejects(change('confirm'), /complete/);
+    // Isolated reviewer, snapshots and local browser events only.
+    process.env.ADMIN_EMAILS = 'reviewer@fixture.invalid';
+    const reviewer = {
+      id: randomUUID(),
+      email: 'reviewer@fixture.invalid',
+      email_confirmed_at: new Date().toISOString(),
+    };
+    const original = await insert(randomUUID(), randomUUID());
+    const uid = original.submitted_by;
+    const initial = await invoke(original.id, uid, fetcher(original.features.submission.precheck.ownershipChallenge));
+    const submission = async (
+      input: ReviewReturn,
+      actor = reviewer,
+      delivery?: Parameters<typeof returnSubmissionReview>[3],
+    ) => {
+      const client = await pool.connect();
+      try {
+        return await returnSubmissionReview(client, actor, input, delivery);
+      } finally {
+        client.release();
+      }
+    };
+    const feedback: ReviewReturn = {
+      ownerId: uid,
+      toolId: original.id,
+      reviewerId: reviewer.id,
+      identity: productIdentity(original.url),
+      snapshotHash: initial.snapshotHash,
+      rulesVersion: initial.rulesVersion,
+      checkedAt: initial.checkedAt,
+      expiresAt: initial.expiresAt,
+      reportSha256: hash('synthetic-review'),
+      confirmDisclosure: true,
+      round: 1,
+      outcome: 'needs_changes',
+      issues: [
+        { code: 'fact_scope', locale: 'cn' },
+        { code: 'media_rights', locale: 'en' },
+      ],
+    };
+    const interest = async (op: 'confirm' | 'cancel' | 'withdraw', current = initial) => {
+      const client = await pool.connect();
+      try {
+        return await changeOwnedIntent(client, uid, original.id, current.snapshotHash, op);
+      } finally {
+        client.release();
+      }
+    };
+    await interest('confirm');
+    const beforeReturn = await row(original.id);
+    assert.equal(reviewSnapshot(beforeReturn, reviewer.id)?.snapshotHash, feedback.snapshotHash);
+    assert.equal(reviewSnapshot(beforeReturn, uid), null);
+    const trial = {
+      rollback: true,
+      qaActor: 'collaboration-agent:/test/fixture',
+      disclosureSha256: hash('synthetic-disclosure'),
+      expectedRowHash: hash(JSON.stringify(beforeReturn)),
+    };
+    await assert.rejects(submission(feedback, reviewer, { ...trial, expectedRowHash: hash('stale') }), /changed/);
+    assert.equal((await submission(feedback, reviewer, trial)).rolledBack, true);
+    assert.deepEqual(await row(original.id), beforeReturn);
+    for (const change of [
+      { ownerId: randomUUID() },
+      { reportSha256: 'x' },
+      { checkedAt: 'stale' },
+      { rulesVersion: 'old' },
+      { snapshotHash: hash('stale') },
+      { identity: 'other' },
+      { reviewerId: randomUUID() },
+      { confirmDisclosure: false },
+      { issues: [{ code: 'private', locale: 'en' }] },
+    ])
+      await assert.rejects(submission({ ...feedback, ...change } as ReviewReturn));
+    await assert.rejects(submission(feedback, { ...reviewer, email: 'unauthorized@fixture.invalid' }));
+    await assert.rejects(submission({ ...feedback, reviewerId: uid }, { ...reviewer, id: uid }));
+    const replay = await Promise.all([submission(feedback), submission(feedback)]);
+    assert.equal(replay.filter((x) => x.applied).length, 1);
+    const passed: ReviewReturn = { ...feedback, outcome: 'passed', issues: [], reportSha256: hash('other') };
+    await assert.rejects(submission(passed), /conflict/);
+    const returned = await row(original.id);
+    const saved = returned.features.submission.precheck;
+    const view = precheckView(ownerDraftRow(returned).features.submission.precheck);
+    assert.equal(saved.state, 'precheck_complete');
+    assert.equal(view.state, 'needs_changes');
+    assert.equal(view.feedback.issues.length, 2);
+    assert(!view.intent.active && view.canCancelInterest && !view.checkoutEnabled && !view.publicationApproved);
+    assert(!JSON.stringify(ownerDraftRow(returned)).includes(reviewer.id));
+    assert(!JSON.stringify(view).includes(feedback.reportSha256));
+    const countBefore = calls;
+    assert.equal((await invoke(original.id, uid, mock)).state, 'needs_changes');
+    assert.equal(calls, countBefore);
+    await assert.rejects(interest('confirm'), /complete/);
+    const weeklyEnd = new Date(Date.now() + 32 * 3600000).toISOString().slice(0, 10);
+    const reportAfter = submissionPrecheckWeekly([returned], weeklyEnd, undefined, [
+      {
+        timestamp: new Date().toISOString(),
+        metadata: {
+          session: 'synthetic',
+          step: 'corrections_visible',
+          review: hash('review:' + original.id + ':' + saved.snapshotHash + ':' + initial.checkedAt + ':1'),
+        },
+      },
+    ]);
+    assert.equal(reportAfter.currentWeek.reviewReturns.visibleInWindow?.numerator, 1);
+    assert.equal(reportAfter.currentWeek.reviewReturns.sevenDayRecheck.rate, null);
+    const priorWeek = structuredClone(returned);
+    const daysAgo = (days: number) => new Date(Date.now() - days * 86400000).toISOString();
+    const reviewEvent = saved.events.find((e: any) => e.kind === 'review_returned');
+    priorWeek.features.submission.precheck.events = [
+      { ...reviewEvent, at: daysAgo(9) },
+      { at: daysAgo(6), key: 'edit', kind: 'draft_saved', snapshotHash: 'changed' },
+      { at: daysAgo(5), key: 'check', kind: 'remote_completed', snapshotHash: 'changed' },
+    ];
+    const followup = submissionPrecheckWeekly([priorWeek], weeklyEnd);
+    assert.deepEqual(followup.previousWeek.reviewReturns.sevenDayRecheck, { numerator: 1, denominator: 1, rate: 1 });
+    assert.equal(followup.currentWeek.reviewReturns.correctionRounds, 0);
+    assert.equal(reportAfter.currentWeek.newPolicyConfirmedDuringPeriodStillActiveAtRead, 0);
+    assert.equal(reportAfter.currentWeek.newPolicyConfirmedDuringPeriodWithCurrentReviewPass, 0);
+    await submission({ ...passed, round: 2 });
+    const revised = precheckView((await row(original.id)).features.submission.precheck);
+    assert.equal(revised.state, 'precheck_complete');
+    assert(revised.canCancelInterest && revised.intent.requiresReconfirmation && !revised.intent.active);
+    assert.equal((await interest('confirm')).intent.active, true);
+    assert.equal((await interest('cancel')).canCancelInterest, false);
+    const old = await row(original.id),
+      updated = precheckMaterialsFromRow(old);
+    updated.translations!.cn!.limitations += ' 已核对期限起算点。';
+    const revision = preparePrecheckSave(old, updated);
+    assert.notEqual(revision.snapshotHash, feedback.snapshotHash);
+    assert(!revision.feedback && !revision.intent.active && !revision.result);
+    old.features.submission.materials.input = normalizePrecheckInput(updated);
+    old.features.submission.precheck = revision;
+    await setup.query(`UPDATE ${schema}.tools SET features=$1 WHERE id=$2`, [old.features, original.id]);
+    await assert.rejects(submission({ ...passed, round: 2 }), /eligible/);
+    const second = await invoke(original.id, uid, fetcher(revision.ownershipChallenge));
+    assert.equal(second.state, 'precheck_complete');
+    assert(!second.intent.active);
+    const next = {
+      ...passed,
+      snapshotHash: second.snapshotHash,
+      checkedAt: second.checkedAt,
+      expiresAt: second.expiresAt,
+    };
+    await submission(next);
+    const accepted = await interest('confirm', second);
+    assert(!accepted.publicationApproved && !accepted.checkoutEnabled);
+    const acceptedReport = submissionPrecheckWeekly([await row(original.id)], weeklyEnd);
+    assert.equal(acceptedReport.currentWeek.newPolicyConfirmedDuringPeriodWithCurrentReviewPass, 1);
+    assert.equal(acceptedReport.currentWeek.reviewReturns.distinctOriginalDrafts, 1);
+    await interest('withdraw', second);
+    await assert.rejects(submission(next), /eligible/);
+    const withdrawn = await row(original.id);
+    const restored = preparePrecheckSave(withdrawn, updated);
+    assert.equal(restored.state, 'draft');
+    assert(!restored.feedback && !restored.intent.active && !restored.result);
+    assert.equal(withdrawn.features.submission.reviewFeedbackHistory.length, 3);
+    const expired = { ...second, expiresAt: '2026-12-01T00:00:00Z' };
+    await setPrecheck(original.id, expired);
+    await assert.rejects(submission({ ...next, expiresAt: expired.expiresAt }), /eligible/);
+    assert.equal(precheckView(expired).state, 'archived');
+    assert.equal(preparePrecheckSave(await row(original.id), updated).state, 'draft');
+    assert(!publicationSourceEligible(withdrawn));
     const bad = good('logo.example');
     delete bad.translations;
     bad.imageUrl = 'https://logo.example/favicon.ico';
@@ -389,6 +556,8 @@ async function main() {
         status: 'PASS',
         scope:
           'one-time USD9 intent and withdrawal, current eligibility, expiry, ownership, usage cap, telemetry, translation-only with/without ownership, original request replay once, favicon local no fetch, no incomplete intent, 2old+2new cohort, historical rules retained',
+        reviewReturn:
+          'synthetic only: concurrent replay, conflict, authority, private fields, translation edit, one original, updated intent, expiry, withdrawal',
         network: 'mocked',
         database: 'isolated local schema',
       }),

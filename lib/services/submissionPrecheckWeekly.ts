@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto';
 
 import { LEGACY_SUBMISSION_CUTOFF, record, SUBMISSION_POLICY_VERSION } from './submissionPolicy';
-import { effectivePrecheckState, PRECHECK_RULES_VERSION } from './submissionPrecheckRules';
+import { currentFeedback, effectivePrecheckState, PRECHECK_RULES_VERSION } from './submissionPrecheckRules';
 
 export function submissionPrecheckWeekly(
   rows: any[],
@@ -25,6 +25,7 @@ export function submissionPrecheckWeekly(
     if (!/^[a-f0-9]{64}$/i.test(record(submission.precheck).snapshotHash || '')) return 'unknown';
     return liveSince && created < Date.parse(liveSince) ? 'transition_draft' : 'new_policy_new_draft';
   }
+  const followupThrough = Math.min(endAt, Date.now());
   function period(days: number, until = endAt) {
     const start = until - days * 86400000,
       accounts = new Set<string>(),
@@ -70,7 +71,29 @@ export function submissionPrecheckWeekly(
       const n = Array.from(base).filter((x) => next.has(x)).length;
       return { numerator: n, denominator: base.size, rate: base.size ? n / base.size : null };
     }
-    const currentInterest = new Set<string>();
+    const currentInterest = new Set<string>(),
+      reviewedInterest = new Set<string>(),
+      saved = new Set<string>(),
+      loginSaves = new Set<string>();
+    const savedOnClient = actions('save_succeeded');
+    const corrections = new Set<string>(),
+      visible = new Set<string>(),
+      mature = new Set<string>(),
+      rechecked = new Set<string>(),
+      reviewedDrafts = new Set<string>();
+    const seenReview = new Set(
+      ui.filter((x) => x.metadata.step === 'corrections_visible' && x.metadata.review).map((x) => x.metadata.review),
+    );
+    let missingSaveKey = 0;
+    const uiGroups: Record<string, Record<string, Set<string>>> = {};
+    for (const { metadata: m } of ui) {
+      const key =
+        m.version === 'abt-0102' && ['en', 'cn', 'tw'].includes(m.language) && ['small', 'large'].includes(m.device)
+          ? [m.version, m.language, m.device, m.entry].join('/')
+          : 'previous_or_unknown';
+      const group = (uiGroups[key] ||= {});
+      (group[m.step] ||= new Set()).add(m.session);
+    }
     const originalEditorial = editorial.filter(
       (item) => Date.parse(item.created_at) >= start && Date.parse(item.created_at) < until,
     );
@@ -101,17 +124,21 @@ export function submissionPrecheckWeekly(
         const intent = p.intent;
         if (
           intent?.active &&
+          !intent.requiresReconfirmation &&
           intent.rulesVersion === PRECHECK_RULES_VERSION &&
           intent.snapshotHash === p.snapshotHash &&
           effectivePrecheckState(p) === 'precheck_complete' &&
           Date.parse(intent.confirmedAt) >= start &&
           Date.parse(intent.confirmedAt) < until
-        )
+        ) {
           currentInterest.add(account);
+          if (row.status === 'draft' && currentFeedback(p)?.outcome === 'passed') reviewedInterest.add(account);
+        }
         const matching = offerViews.get(offerKey(p.snapshotHash));
         if (matching !== undefined) exposed.add(account);
         if (
           intent?.active &&
+          !intent.requiresReconfirmation &&
           intent.rulesVersion === PRECHECK_RULES_VERSION &&
           intent.snapshotHash === p.snapshotHash &&
           effectivePrecheckState(p) === 'precheck_complete' &&
@@ -130,6 +157,33 @@ export function submissionPrecheckWeekly(
         )
           continue;
         if (!Number.isFinite(at)) continue;
+        if (isNew && event.kind === 'draft_saved') {
+          if (event.attempt) saved.add(event.attempt);
+          else missingSaveKey++;
+          if (event.loginAttempt) loginSaves.add(event.loginAttempt);
+        }
+        if (isNew && event.kind === 'review_returned') {
+          reviewedDrafts.add(row.id);
+          if (event.outcome === 'needs_changes') {
+            const key = createHash('sha256')
+              .update('review:' + row.id + ':' + event.snapshotHash + ':' + event.checkedAt + ':' + event.round)
+              .digest('hex');
+            corrections.add(key);
+            if (seenReview.has(key)) visible.add(key);
+            const deadline = at + 7 * 86400000;
+            if (deadline <= followupThrough) {
+              mature.add(key);
+              const edited = new Set<string>();
+              for (const next of p.events) {
+                const t = Date.parse(next.at);
+                if (!(t > at && t <= deadline) || next.snapshotHash === event.snapshotHash) continue;
+                if (next.kind === 'draft_saved') edited.add(next.snapshotHash);
+                if (edited.has(next.snapshotHash) && ['local_check', 'remote_completed'].includes(next.kind))
+                  rechecked.add(key);
+              }
+            }
+          }
+        }
         if (isNew && event.attempt && event.kind === 'check_received') received.add(event.attempt);
         if (isNew && event.snapshotHash) {
           const seenAt = offerViews.get(offerKey(event.snapshotHash));
@@ -157,7 +211,7 @@ export function submissionPrecheckWeekly(
       if (included)
         group.publicationStates[row.status || 'unknown'] = (group.publicationStates[row.status || 'unknown'] || 0) + 1;
       if (p.createdAt && Date.parse(p.createdAt) >= start && Date.parse(p.createdAt) < until) {
-        const state = effectivePrecheckState(p, until);
+        const state = effectivePrecheckState(p, Math.min(until, Date.now()));
         states[state] = (states[state] || 0) + 1;
       }
     }
@@ -166,12 +220,39 @@ export function submissionPrecheckWeekly(
       endExclusive: new Date(until).toISOString(),
       windowComplete: until <= Date.now(),
       // UI signals start at deployment. No backfill, and current validity is not a historical snapshot.
+      reviewReturns: {
+        distinctOriginalDrafts: reviewedDrafts.size,
+        correctionRounds: corrections.size,
+        visibleInWindow: ui.length ? ratio(corrections, visible) : null,
+        followupThrough: new Date(followupThrough).toISOString(),
+        sevenDayRecheck: ratio(mature, rechecked),
+        waitingForWindow: corrections.size - mature.size,
+        basis:
+          'Retained in-app review events by draft and checked version. Visibility is measured, not proof of reading. The first-ten roster remains in the private ledger.',
+      },
+      savedVersions: {
+        withAttempt: saved.size,
+        withoutAttempt: missingSaveKey,
+        matchedClientReceipts: ui.length ? ratio(saved, savedOnClient) : null,
+      },
       submissionFlow: ui.length
         ? {
             firstObservedAt: ui[0].timestamp,
             sessionsByStep: Object.fromEntries(
               Array.from(new Set(ui.map((x) => String(x.metadata.step)))).map((step) => [step, sessions(step).size]),
             ),
+            observedTabsByVersionLanguageViewportEntry: Object.fromEntries(
+              Object.entries(uiGroups).map(([key, group]) => [
+                key,
+                Object.fromEntries(Object.entries(group).map(([step, ids]) => [step, ids.size])),
+              ]),
+            ),
+            startedAfterArrival: ratio(sessions('arrived'), sessions('started')),
+            visibleAfterArrival: ratio(sessions('arrived'), sessions('visible')),
+            loginReturnAfterStart: ratio(actions('sign_in'), actions('login_return')),
+            restoredAfterReturn: ratio(actions('login_return'), actions('restored')),
+            changedDraftAfterRestore: ratio(actions('restored'), loginSaves),
+            clientReceiptWithChangedDraft: ratio(savedOnClient, saved),
             primaryAfterVisible: ratio(sessions('visible', false), sessions('primary', false)),
             signInAfterVisible: ratio(sessions('visible', true), sessions('sign_in', true)),
             receivedAfterCheck: ratio(clicked, received),
@@ -179,7 +260,7 @@ export function submissionPrecheckWeekly(
             intentConfirmedAfterView: ratio(exposed, confirmed),
             stillActiveAtReadAfterView: ratio(exposed, active),
             basis:
-              'Observed tabs and request keys, then matched new-policy accounts and snapshots. No sellable exposure. Missing client events may undercount.',
+              'Within-window tab and attempt matches only. Saved versions exclude unchanged saves. Missing client events, anonymous internal traffic and cross-window returns remain uncertain. No sellable exposure.',
           }
         : null,
       independentEditorialCreated: {
@@ -192,6 +273,7 @@ export function submissionPrecheckWeekly(
       chargedRemoteAttempts,
       onSiteInterestAccounts: intentAccounts.size,
       newPolicyConfirmedDuringPeriodStillActiveAtRead: currentInterest.size,
+      newPolicyConfirmedDuringPeriodWithCurrentReviewPass: reviewedInterest.size,
       events,
       currentRetainedStatesForCreatedCohort: states,
       reasonCounts: reasons,
@@ -249,7 +331,7 @@ export function submissionPrecheckWeekly(
       },
       ownerMinutes: { value: null, reason: 'not timed' },
       allHumanMinutes: { value: null, reason: 'not timed' },
-      independentQa: { value: null, reason: 'no first-ten real snapshot QA represented' },
+      independentQa: { value: null, reason: 'review returns do not establish the full private first-ten roster' },
       history:
         'bounded per-object audit history; pre-save anonymous abandonment, capacity blocks and rejected pre-save duplicate attempts are unavailable',
     },

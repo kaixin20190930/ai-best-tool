@@ -11,6 +11,7 @@ import {
 } from './submissionPolicy';
 import { fetchSubmissionResource, type SubmissionResource } from './submissionPrecheckFetch';
 import {
+  currentFeedback,
   effectivePrecheckState,
   PRECHECK_RULES_VERSION,
   PRECHECK_WINDOW_MS,
@@ -116,6 +117,13 @@ export function precheckMaterialsFromRow(row: any): PrecheckMaterials {
     ...normalizePrecheckInput(extra as PrecheckMaterials),
   };
 }
+// Local hints only. Reading a saved draft never starts a remote check or renews its preview.
+export function draftMissingFields(row: any): string[] {
+  if (row.status !== 'draft' || !isNewUserSubmission(row)) return [];
+  const p = row.features.submission.precheck;
+  if (!p || effectivePrecheckState(p) !== 'draft') return [];
+  return Array.from(new Set(precheckMaterialIssues(precheckMaterialsFromRow(row)).map((issue) => issue.field)));
+}
 function event(p: any, kind: string, now: string, detail: Record<string, unknown> = {}) {
   if (
     kind === 'precheck_limited' &&
@@ -207,7 +215,12 @@ export async function findEntityConflict(
   );
   return Boolean(candidates.rows.length);
 }
-export function preparePrecheckSave(existing: any, materials: PrecheckMaterials, now = new Date().toISOString()): any {
+export function preparePrecheckSave(
+  existing: any,
+  materials: PrecheckMaterials,
+  now = new Date().toISOString(),
+  flow?: { attempt?: string; login?: string },
+): any {
   const previous = record(record(record(existing?.features).submission).precheck),
     hash = snapshotHash(materials);
   if (
@@ -226,6 +239,8 @@ export function preparePrecheckSave(existing: any, materials: PrecheckMaterials,
     createdAt: previous.createdAt || now,
     expiresAt: new Date(Date.parse(now) + PREVIEW_TTL_MS).toISOString(),
     result: undefined,
+    checkedAt: undefined,
+    feedback: undefined,
     intent: previous.intent ? { ...previous.intent, active: false, invalidatedAt: now } : undefined,
     history: [
       ...(previous.history || []),
@@ -234,19 +249,32 @@ export function preparePrecheckSave(existing: any, materials: PrecheckMaterials,
         : []),
     ].slice(-20),
   };
-  event(state, 'draft_saved', now);
+  const attemptKey = (s?: string) =>
+    typeof s === 'string' && /^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/i.test(s)
+      ? createHash('sha256')
+          .update('check:' + s)
+          .digest('hex')
+      : undefined;
+  event(state, 'draft_saved', now, { attempt: attemptKey(flow?.attempt), loginAttempt: attemptKey(flow?.login) });
   return state;
 }
 export function precheckView(p: any, now = Date.now()): any {
   p = record(p);
+  const feedback = currentFeedback(p, now);
   return {
     ...p,
     state: effectivePrecheckState(p, now),
+    feedback,
+    result: feedback
+      ? { ...p.result, holds: p.result.holds.filter((x: any) => x.code !== 'independent_qa_pending') }
+      : p.result,
+    canCancelInterest: Boolean(p.intent?.active && p.intent.snapshotHash === p.snapshotHash),
     intent: p.intent
       ? {
           ...p.intent,
           active: Boolean(
             p.intent.active &&
+              !p.intent.requiresReconfirmation &&
               p.intent.rulesVersion === PRECHECK_RULES_VERSION &&
               p.intent.snapshotHash === p.snapshotHash &&
               effectivePrecheckState(p, now) === 'precheck_complete',
@@ -317,6 +345,11 @@ export async function runOwnedPrecheck(
       throw new Error(
         'This preview is archived or withdrawn. Save the original record to start a new material version.',
       );
+    if (currentFeedback(p)) {
+      // The saved verdict stays attached until materials change. No new remote attempt on replay.
+      await client.query('COMMIT');
+      return precheckView(p);
+    }
     const prior = [...(p.requests || []), ...(p.usage || [])].find(
       (item: any) => (item.id || item.requestId) === requestId,
     );
@@ -709,6 +742,7 @@ export async function changeOwnedIntent(
     if (!row || !['draft', 'rejected'].includes(row.status)) throw new Error('Original draft unavailable.');
     const p = record(record(record(row.features).submission).precheck),
       at = new Date(now).toISOString();
+    if (p.snapshotHash !== hash) throw new Error('Draft changed. Reload the current version.');
     if (operation === 'confirm' && !isNewUserSubmission(row))
       throw new Error(
         'Legacy commitments retain their original rights; no new listing-price interest is requested for this original record.',
@@ -718,6 +752,8 @@ export async function changeOwnedIntent(
       (p.snapshotHash !== hash ||
         snapshotHash(precheckMaterialsFromRow(row)) !== hash ||
         effectivePrecheckState(p, now) !== 'precheck_complete' ||
+        p.rulesVersion !== PRECHECK_RULES_VERSION ||
+        p.result?.snapshotHash !== hash ||
         p.result?.rulesVersion !== PRECHECK_RULES_VERSION ||
         p.result?.holds?.some((item: any) => item.code !== 'independent_qa_pending'))
     )
@@ -729,7 +765,12 @@ export async function changeOwnedIntent(
       return precheckView(p, now);
     }
     if (operation === 'confirm') {
-      if (!p.intent?.active || p.intent.snapshotHash !== hash || p.intent.rulesVersion !== PRECHECK_RULES_VERSION) {
+      if (
+        !p.intent?.active ||
+        p.intent.requiresReconfirmation ||
+        p.intent.snapshotHash !== hash ||
+        p.intent.rulesVersion !== PRECHECK_RULES_VERSION
+      ) {
         p.intent = {
           active: true,
           snapshotHash: hash,
@@ -752,4 +793,16 @@ export async function changeOwnedIntent(
     await client.query('ROLLBACK');
     throw error;
   }
+}
+
+// Only the owner-facing projection crosses a Server Action boundary.
+export function ownerPrecheck(p: any) {
+  if (!p) return p;
+  const { events, usage, requests, lastRejection, appeals, history, ...view } = p;
+  return view;
+}
+export function ownerDraftRow(row: any) {
+  if (!row?.features?.submission) return row;
+  const { reviewFeedbackHistory, precheck, ...submission } = row.features.submission;
+  return { ...row, features: { ...row.features, submission: { ...submission, precheck: ownerPrecheck(precheck) } } };
 }

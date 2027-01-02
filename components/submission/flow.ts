@@ -4,9 +4,10 @@ export function trackFlow(
   entry: string,
   request?: string,
   elapsed?: number,
-  offer?: { id: string; hash: string },
+  offer?: { id: string; hash: string; round?: number; checkedAt?: string },
 ) {
   try {
+    if (document.querySelector('[data-skip-submission-flow="true"]')) return;
     let tab = sessionStorage.getItem('listing:tab');
     if (!tab) {
       tab = crypto.randomUUID();
@@ -17,7 +18,17 @@ export function trackFlow(
       headers: { 'Content-Type': 'application/json' },
       referrerPolicy: 'no-referrer',
       keepalive: true,
-      body: JSON.stringify({ eventType: 'submission_flow', step, entry, tab, request, elapsed, offer }),
+      body: JSON.stringify({
+        language: location.pathname.match(/^\/(cn|tw)\//)?.[1] || 'en',
+        device: window.innerWidth < 768 ? 'small' : 'large',
+        eventType: 'submission_flow',
+        step,
+        entry,
+        tab,
+        request,
+        elapsed,
+        offer,
+      }),
     }).catch(() => {});
   } catch {
     /* Storage restrictions cannot block a submission. */
@@ -27,12 +38,18 @@ export function trackFlow(
 export function whenVisible(element: HTMLElement | null, report: () => void) {
   if (!element || typeof IntersectionObserver === 'undefined') return;
   let timer: ReturnType<typeof setTimeout>;
+  const visibilityChange = () => {
+    clearTimeout(timer);
+    observer.unobserve(element);
+    if (document.visibilityState === 'visible') observer.observe(element);
+  };
   const observer = new IntersectionObserver(
     ([event]) => {
       clearTimeout(timer);
       if (event.intersectionRatio >= 0.5 && document.visibilityState === 'visible')
         timer = setTimeout(() => {
           if (document.visibilityState === 'visible') {
+            document.removeEventListener('visibilitychange', visibilityChange);
             report();
             observer.disconnect();
           }
@@ -40,8 +57,10 @@ export function whenVisible(element: HTMLElement | null, report: () => void) {
     },
     { threshold: 0.5 },
   );
+  document.addEventListener('visibilitychange', visibilityChange);
   observer.observe(element);
   return () => {
+    document.removeEventListener('visibilitychange', visibilityChange);
     clearTimeout(timer);
     observer.disconnect();
   };
@@ -114,4 +133,12 @@ export function issueLabelForState(state: string, locale: string) {
     rejected: ['Rejected', '未通过', '未通過'],
   };
   return (labels[state] || labels.draft)[locale === 'tw' ? 2 : locale === 'cn' ? 1 : 0];
+}
+
+export function focusField(id: string) {
+  const target = document.getElementById(id);
+  const details = target?.closest('details');
+  if (details) details.open = true;
+  target?.scrollIntoView({ block: 'center' });
+  target?.focus({ preventScroll: true });
 }
