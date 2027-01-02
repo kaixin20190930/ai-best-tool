@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="t d">
+  <title id="t">Reading across sources</title>
+  <desc id="d">An editorial illustration of three marked passages connected by colored threads to one short note.</desc>
+  <defs>
+    <linearGradient id="desk" x2="1" y2="1"><stop stop-color="#143d4a"/><stop offset="1" stop-color="#121f39"/></linearGradient>
+    <pattern id="grain" width="36" height="36" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="1.5" fill="#ccfcdf" opacity=".16"/></pattern>
+  </defs>
+  <rect width="1200" height="675" fill="url(#desk)"/>
+  <rect width="1200" height="675" fill="url(#grain)"/>
+  <circle cx="613" cy="338" r="300" fill="#89dbc6" opacity=".08"/>
+  <g transform="rotate(-6 377 330)">
+    <rect x="193" y="104" width="385" height="476" rx="17" fill="#0b172e" opacity=".5"/>
+    <rect x="181" y="91" width="385" height="476" rx="17" fill="#a4cfca"/>
+    <rect x="162" y="110" width="385" height="476" rx="17" fill="#ecf2dc"/>
+    <path fill="#ff927a" d="M452 110h43v88l-22-19-21 19z"/>
+    <path d="M214 171h151" stroke="#243a4e" stroke-width="22" stroke-linecap="round"/>
+    <path d="M213 223h247m-247 74h201m-201 37h255m-255 74h219m-219 37h239m-239 74h145" fill="none" stroke="#91aaae" stroke-width="11" stroke-linecap="round"/>
+    <path fill="#f8c957" d="M198 241h254v32H198z"/>
+    <path fill="#41c6b2" d="M198 352h291v32H198z"/>
+    <path fill="#ff9179" d="M198 463h241v32H198z"/>
+    <path d="M214 257h220m-220 111h256m-256 111h209" fill="none" stroke="#304456" stroke-width="10" stroke-linecap="round"/>
+  </g>
+  <g transform="rotate(5 851 328)">
+    <rect x="707" y="198" width="322" height="312" rx="18" fill="#071725" opacity=".45"/>
+    <rect x="699" y="181" width="322" height="312" rx="18" fill="#fff8e5"/>
+    <path d="M760 246h105" stroke="#243a4e" stroke-width="19" stroke-linecap="round"/>
+    <path d="M795 307h163m-163 54h125m-125 54h148" fill="none" stroke="#567080" stroke-width="14" stroke-linecap="round"/>
+    <circle cx="927" cy="184" r="21" fill="#173744" opacity=".18"/>
+    <circle cx="925" cy="178" r="18" fill="#ef715d"/>
+    <circle cx="920" cy="172" r="5" fill="#ffd7a5"/>
+  </g>
+  <g fill="none" stroke-linecap="round" stroke-width="7">
+    <path d="M444 234C635 205 599 280 763 299" stroke="#eeb639"/>
+    <path d="M492 355C584 386 658 324 758 353" stroke="#13b9a2"/>
+    <path d="M451 469C605 517 621 394 753 407" stroke="#f77a63"/>
+  </g>
+  <g stroke="#fffaee" stroke-width="4">
+    <g fill="#eeb639"><circle cx="444" cy="234" r="13"/><circle cx="763" cy="299" r="13"/></g>
+    <g fill="#13b9a2"><circle cx="492" cy="355" r="13"/><circle cx="758" cy="353" r="13"/></g>
+    <g fill="#f77a63"><circle cx="451" cy="469" r="13"/><circle cx="753" cy="407" r="13"/></g>
+  </g>
+</svg>
